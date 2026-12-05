@@ -1,0 +1,4 @@
+package com.sonhodoce.model;
+
+public class Funcionario extends Usuario {
+}
