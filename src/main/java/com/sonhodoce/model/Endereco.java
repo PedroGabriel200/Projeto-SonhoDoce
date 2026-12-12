@@ -7,6 +7,7 @@ public class Endereco {
     private String bairro;
     private String cidade;
     private String estado;
+    private String usuario_id;
 
     public Endereco(String logradouro, String numeroCasa, String bairro, String cidade, String estado){
         this.logradouro = logradouro;
