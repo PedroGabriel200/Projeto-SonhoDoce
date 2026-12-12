@@ -9,4 +9,12 @@ public class Funcionario extends Usuario {
         this.cargo = cargo;
         this.nivelAcesso = nivelAcesso;
     }
+
+    public boolean isGerente(){
+        if (this.nivelAcesso  == NivelAcesso.GERENTE){
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
