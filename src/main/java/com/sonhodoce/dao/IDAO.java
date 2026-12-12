@@ -11,7 +11,7 @@ public interface IDAO<T, ID> {
 
     List<T> listarTodos();
 
-    T atualizar(ID id, T entidade);
+    void atualizar(int id, T entidade);
 
     void deletar(ID id);
 }
