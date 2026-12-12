@@ -1,5 +1,6 @@
 package com.sonhodoce.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Usuario {
@@ -19,6 +20,7 @@ public abstract class Usuario {
         this.email = email;
         this.senhaHash = senhaHash;
         this.ativo = ativo;
+        this.telefones = new ArrayList<>();
     }
 
     public int getId() {
