@@ -36,7 +36,10 @@ public class TelefoneDAO implements IDAO<Telefone, Long>{
 
     @Override
     public void salvar(Telefone telefone){
-        String sql = "INSERT INTO telefone (ddd, numero, tipo) VALUES (?,?,?)";
+        salvar(telefone, telefone.getId_usuario());
+    }
+    public void salvar(Telefone telefone, String id){
+        String sql = "INSERT INTO telefone (ddd, numero, tipo, usuario_id) VALUES (?,?,?,?)";
         try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, telefone.getDdd());
