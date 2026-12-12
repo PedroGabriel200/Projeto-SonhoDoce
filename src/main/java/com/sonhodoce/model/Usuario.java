@@ -72,4 +72,12 @@ public abstract class Usuario {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
+
+    protected boolean verificarSenha(String hashSenhaFornecido){
+        if(hashSenhaFornecido.equals(this.senhaHash)){
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
