@@ -22,6 +22,7 @@ public abstract class Usuario {
         this.senhaHash = senhaHash;
         this.ativo = ativo;
         this.telefones = new ArrayList<>();
+        this.enderecos = new ArrayList<>();
     }
 
     public int getId() {
