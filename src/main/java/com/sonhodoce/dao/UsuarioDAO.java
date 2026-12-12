@@ -23,6 +23,16 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             statement.setString(4, usuario.getEmail());
             statement.setString(5, usuario.getSenhaHash());
             statement.executeUpdate();
+
+            ResultSet resultSet = statement.getGeneratedKeys();
+
+            if(resultSet.next()){
+                String idGerado = resultSet.getString(1);
+                TelefoneDAO telefoneDAO = new TelefoneDAO();
+                for(Telefone telefone : usuario.getTelefones()){
+                    telefoneDAO.salvar(telefone, idGerado);
+                }
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao salvar o usuário:" + e.getMessage());
         }
