@@ -45,4 +45,12 @@ public class Telefone {
     public void setTipo(String tipo) {
         this.tipo = tipo;
     }
+
+    public String getId_usuario() {
+        return id_usuario;
+    }
+
+    public void setId_usuario(String id_usuario) {
+        this.id_usuario = id_usuario;
+    }
 }
