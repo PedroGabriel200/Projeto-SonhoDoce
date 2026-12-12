@@ -11,4 +11,8 @@ public class Cliente extends Usuario {
     public boolean isFidelizado() {
         return fidelizado;
     }
+
+    public void setFidelizado(boolean fidelizado) {
+        this.fidelizado = fidelizado;
+    }
 }
