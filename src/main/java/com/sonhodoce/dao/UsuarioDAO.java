@@ -49,14 +49,14 @@ public class TelefoneDAO implements IDAO<Telefone, Long>{
     public void salvar(Telefone telefone){
         salvar(telefone, telefone.getId_usuario());
     }
-    public void salvar(Telefone telefone, String id){
+    public void salvar(Telefone telefone, String usuario_id){
         String sql = "INSERT INTO telefone (ddd, numero, tipo, usuario_id) VALUES (?,?,?,?)";
         try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, telefone.getDdd());
             statement.setString(2, telefone.getNumero());
             statement.setString(3, telefone.getTipo());
-            statement.setString(4,telefone.getId_usuario());
+            statement.setString(4, usuario_id);
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
@@ -74,7 +74,7 @@ public class EnderecoDAO implements IDAO<Endereco, Long>{
     public void salvar(Endereco endereco){
         salvar(endereco, endereco.getUsuario_id());
     }
-    public void salvar(Endereco endereco, String id){
+    public void salvar(Endereco endereco, String usuario_id){
         String sql = "INSERT INTO endereco (logradouro, numeroCasa, bairro, cidade, estado, usuario_id) VALUES (?,?,?,?,?,?)";
         try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
@@ -83,7 +83,7 @@ public class EnderecoDAO implements IDAO<Endereco, Long>{
             statement.setString(3, endereco.getBairro());
             statement.setString(4, endereco.getCidade());
             statement.setString(5, endereco.getEstado());
-            statement.setString(6, endereco.getUsuario_id());
+            statement.setString(6, usuario_id);
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
