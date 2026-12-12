@@ -1,12 +1,10 @@
 package com.sonhodoce.dao;
 
+import com.sonhodoce.model.Telefone;
 import com.sonhodoce.model.Usuario;
 import org.springframework.stereotype.Component;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
@@ -15,10 +13,10 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     private String senha_db = "1234";
 
     @Override
-    public void salvar(Usuario usuario){
+    public void salvar(Usuario usuario) throws SQLException{
         String sql = "INSERT INTO usuario (nome, cpf, dataNascimento, email, senhaHash, ativo) VALUES (?,?,?,?,?,?)";
-
-        try(PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, usuario.getNome());
             statement.setString(2, usuario.getCpf());
             statement.setString(3, usuario.getDataNascimento());
