@@ -7,7 +7,7 @@ public interface IDAO<T, ID> {
 
     void salvar(T entidade);
 
-    Optional<T> buscarPorId(ID id);
+    Optional<T> buscarPorId(int id);
 
     List<T> listarTodos();
 
