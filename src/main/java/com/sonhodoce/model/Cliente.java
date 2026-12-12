@@ -3,4 +3,8 @@ package com.sonhodoce.model;
 public class Cliente extends Usuario {
     private boolean fidelizado;
 
+    public Cliente(String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo, boolean fidelizado){
+        super(nome, cpf, dataNascimento, email, senhaHash);
+        this.fidelizado = fidelizado;
+    }
 }
