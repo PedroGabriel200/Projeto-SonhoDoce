@@ -12,6 +12,7 @@ public class Telefone {
         this.ddd = ddd;
         this.numero = numero;
         this.tipo = tipo;
+        this.id_usuario = id_usuario;
     }
 
     public int getId() {
