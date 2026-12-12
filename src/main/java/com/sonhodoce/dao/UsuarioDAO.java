@@ -42,6 +42,7 @@ public class TelefoneDAO implements IDAO<Telefone, Long>{
             statement.setString(1, telefone.getDdd());
             statement.setString(2, telefone.getNumero());
             statement.setString(3, telefone.getTipo());
+            statement.setString(4,telefone.getId_usuario());
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
