@@ -5,7 +5,7 @@ import java.util.Optional;
 
 public interface IDAO<T, ID> {
 
-    T salvar(T entidade);
+    void salvar(T entidade);
 
     Optional<T> buscarPorId(ID id);
 
