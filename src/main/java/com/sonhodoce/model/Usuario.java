@@ -12,6 +12,7 @@ public abstract class Usuario {
     private String senhaHash;
     private boolean ativo;
     private List<Telefone> telefones;
+    private List<Endereco> enderecos;
 
     public Usuario(String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
         this.nome = nome;
