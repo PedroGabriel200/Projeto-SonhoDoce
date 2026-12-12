@@ -7,4 +7,12 @@ public class Endereco {
     private String bairro;
     private String cidade;
     private String estado;
+
+    public Endereco(String logradouro, String numeroCasa, String bairro, String cidade, String estado){
+        this.logradouro = logradouro;
+        this.numeroCasa = numeroCasa;
+        this.bairro = bairro;
+        this.cidade = cidade;
+        this.estado = estado;
+    }
 }
