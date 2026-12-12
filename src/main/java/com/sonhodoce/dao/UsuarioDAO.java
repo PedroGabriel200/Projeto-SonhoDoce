@@ -10,9 +10,9 @@ import java.sql.Statement;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
-    private Connection conexao;
-
-    
+    private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
+    private String usuario_db = "root";
+    private String senha_db = "1234";
 
     @Override
     public void salvar(Usuario usuario){
