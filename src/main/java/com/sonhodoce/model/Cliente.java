@@ -7,4 +7,8 @@ public class Cliente extends Usuario {
         super(nome, cpf, dataNascimento, email, senhaHash);
         this.fidelizado = fidelizado;
     }
+
+    public boolean isFidelizado() {
+        return fidelizado;
+    }
 }
