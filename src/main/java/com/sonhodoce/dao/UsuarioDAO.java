@@ -33,6 +33,11 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 for(Telefone telefone : usuario.getTelefones()){
                     telefoneDAO.salvar(telefone, idGerado);
                 }
+
+                EnderecoDAO enderecoDAO = new EnderecoDAO();
+                for(Endereco endereco : usuario.getEnderecos()){
+                    enderecoDAO.salvar(endereco, idGerado);
+                }
             }
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao salvar o usuário:" + e.getMessage());
