@@ -13,7 +13,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     private String senha_db = "1234";
 
     @Override
-    public void salvar(Usuario usuario) throws SQLException{
+    public void salvar(Usuario usuario){
         String sql = "INSERT INTO usuario (nome, cpf, dataNascimento, email, senhaHash, ativo) VALUES (?,?,?,?,?,?)";
         try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
