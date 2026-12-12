@@ -13,5 +13,5 @@ public interface IDAO<T, ID> {
 
     void atualizar(int id, T entidade);
 
-    void deletar(ID id);
+    void deletar(int id);
 }
