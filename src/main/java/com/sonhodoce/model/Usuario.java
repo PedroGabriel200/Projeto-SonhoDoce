@@ -1,5 +1,7 @@
 package com.sonhodoce.model;
 
+import java.util.List;
+
 public abstract class Usuario {
     private int id;
     private String nome;
@@ -8,6 +10,7 @@ public abstract class Usuario {
     private String email;
     private String senhaHash;
     private boolean ativo;
+    private List<Telefone> telefones;
 
     public Usuario(String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
         this.nome = nome;
