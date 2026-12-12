@@ -5,6 +5,7 @@ public class Telefone {
     private String ddd;
     private String numero;
     private String tipo;
+    private String id_usuario; //CHAVE ESTRANGEIRA
 
     public Telefone(int id, String ddd, String numero, String tipo){
         this.id = id;
