@@ -81,6 +81,22 @@ public abstract class Usuario {
         this.ativo = ativo;
     }
 
+    public List<Telefone> getTelefones() {
+        return telefones;
+    }
+
+    public void setTelefones(List<Telefone> telefones) {
+        this.telefones = telefones;
+    }
+
+    public List<Endereco> getEnderecos() {
+        return enderecos;
+    }
+
+    public void setEnderecos(List<Endereco> enderecos) {
+        this.enderecos = enderecos;
+    }
+
     protected boolean verificarSenha(String hashSenhaFornecido){
         if(hashSenhaFornecido.equals(this.senhaHash)){
             return true;
