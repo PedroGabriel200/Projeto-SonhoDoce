@@ -64,4 +64,12 @@ public class Endereco {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+    public String getUsuario_id() {
+        return usuario_id;
+    }
+
+    public void setUsuario_id(String usuario_id) {
+        this.usuario_id = usuario_id;
+    }
 }
