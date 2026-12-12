@@ -12,9 +12,7 @@ import java.sql.Statement;
 public class UsuarioDAO implements IDAO<Usuario, Long> {
     private Connection conexao;
 
-    public UsuarioDAO(Connection conexao){
-        this.conexao = conexao;
-    }
+    
 
     @Override
     public void salvar(Usuario usuario){
