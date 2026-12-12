@@ -9,12 +9,13 @@ public abstract class Usuario {
     private String senhaHash;
     private boolean ativo;
 
-    public Usuario(String nome, String cpf, String dataNascimento, String email, String senhaHash){
+    public Usuario(String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
         this.nome = nome;
         this.cpf = cpf;
         this.dataNascimento = dataNascimento;
         this.email = email;
         this.senhaHash = senhaHash;
+        this.ativo = ativo;
     }
 
     public int getId() {
