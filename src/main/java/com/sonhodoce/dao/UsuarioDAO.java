@@ -205,6 +205,17 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
             return enderecos;
         }
+
+        public void deletarPorUsuario(int usuario_id){
+            String sql = "DELETE FROM endereco WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, usuario_id);
+                statement.executeUpdate();
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao apagar os endereços:" + e.getMessage());
+            }
+        }
     }
 
     private static class ClienteDAO implements IDAO<Cliente, Long>{
