@@ -348,7 +348,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         @Override
         public Optional<Endereco> buscarPorId(int id){
-            String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco WHERE id = ?";
+            String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco WHERE id_endereco = ?";
             try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
