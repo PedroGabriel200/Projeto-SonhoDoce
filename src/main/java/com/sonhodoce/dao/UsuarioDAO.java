@@ -52,6 +52,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
     }
 
+    @Override
     public Optional<Usuario> buscarPorId(int id){
         String sql = """
                 SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo,
@@ -90,6 +91,28 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
     }
 
+    @Override
+    public List<Usuario> listarTodos(){
+        String sql = "SELECT id FROM usuario";
+        List<Usuario> usuarios = new ArrayList<>();
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql)){
+            ResultSet resultSet = statement.executeQuery();
+            while(resultSet.next()){
+                int id = resultSet.getInt("id");
+                Optional<Usuario> resultado = buscarPorId(id);
+
+                if (resultado.isPresent()) {
+                    Usuario usuario = resultado.get();
+                    usuarios.add(usuario);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao buscar os usuarios:" + e.getMessage());
+        }
+        return usuarios;
+    }
+
     private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
         private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
@@ -120,9 +143,9 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
-                ResultSet resultset = statement.executeQuery();
-                while(resultset.next()){
-                    telefones.add(new Telefone(resultset.getInt("id_telefone"),resultset.getString("ddd"),resultset.getString("numero"),resultset.getString("tipo"),resultset.getInt("usuario_id")));
+                ResultSet resultSet = statement.executeQuery();
+                while(resultSet.next()){
+                    telefones.add(new Telefone(resultSet.getInt("id_telefone"),resultSet.getString("ddd"),resultSet.getString("numero"),resultSet.getString("tipo"),resultSet.getInt("usuario_id")));
                 }
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao buscar os telefones:" + e.getMessage());
@@ -162,9 +185,9 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
-                ResultSet resultset = statement.executeQuery();
-                while(resultset.next()){
-                    enderecos.add(new Endereco(resultset.getInt("id_endereco"),resultset.getString("logradouro"),resultset.getString("numeroCasa"),resultset.getString("bairro"),resultset.getString("cidade"),resultset.getString("estado"),resultset.getInt("usuario_id")));
+                ResultSet resultSet = statement.executeQuery();
+                while(resultSet.next()){
+                    enderecos.add(new Endereco(resultSet.getInt("id_endereco"),resultSet.getString("logradouro"),resultSet.getString("numeroCasa"),resultSet.getString("bairro"),resultSet.getString("cidade"),resultSet.getString("estado"),resultSet.getInt("usuario_id")));
                 }
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao buscar os endereços:" + e.getMessage());
