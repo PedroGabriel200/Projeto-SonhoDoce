@@ -473,7 +473,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 if(!resultSet.next()){
                     return Optional.empty();
                 }
-                Cliente cliente = new Cliente(resultSet.getInt("id_usuario"), resultSet.getString("nome"),
+                Cliente cliente = new Cliente(resultSet.getInt("id_cliente"), resultSet.getString("nome"),
                         resultSet.getString("cpf"), resultSet.getString("dataNascimento"),
                         resultSet.getString("email"), resultSet.getString("senhaHash"),
                         resultSet.getBoolean("ativo"), resultSet.getBoolean("fidelizado"));
