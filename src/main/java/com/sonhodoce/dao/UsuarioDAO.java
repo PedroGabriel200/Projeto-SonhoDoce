@@ -214,6 +214,18 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
         }
 
+        public void atualizar(Cliente cliente){
+            String sql = "UPDATE cliente SET fidelizado = ? WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setBoolean(1, cliente.isFidelizado());
+                statement.setInt(2, cliente.getId());
+                statement.executeUpdate();
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao atualizar o cliente:" + e.getMessage());
+            }
+        }
+
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
