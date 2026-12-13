@@ -113,6 +113,45 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         return usuarios;
     }
 
+    @Override
+    public void atualizar(int id, Usuario usuario){
+        String sql = "UPDATE usuario SET nome = ?, cpf = ?, dataNascimento = ?, email = ?, senhaHash = ?, ativo = ? WHERE id = ?";
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+            statement.setString(1, usuario.getNome());
+            statement.setString(2, usuario.getCpf());
+            statement.setString(3, usuario.getDataNascimento());
+            statement.setString(4, usuario.getEmail());
+            statement.setString(5, usuario.getSenhaHash());
+            statement.setBoolean(6, usuario.isAtivo());
+            statement.setInt(7, id);
+            int linhasAfetadas = statement.executeUpdate();
+
+            if(linhasAfetadas == 0){
+                throw new RuntimeException("Não foi possivel encontrar o usuário de id: "+id+" no banco de dados!");
+            }
+            usuario.setId(id);
+
+            if(usuario instanceof Cliente){
+                Cliente cliente = (Cliente)usuario;
+                clienteDAO.atualizar(cliente);
+            } else if (usuario instanceof Funcionario) {
+                Funcionario funcionario = (Funcionario)usuario;
+                funcionarioDAO.atualizar(funcionario);
+            }
+            telefoneDAO.deletarPorUsuario(id);
+            for(Telefone telefone : usuario.getTelefones()){
+                telefoneDAO.salvar(telefone,id);
+            }
+            enderecoDAO.deletarPorUsuario(id);
+            for(Endereco endereco : usuario.getEnderecos()){
+                enderecoDAO.salvar(endereco,id);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao atualizar o usuário:" + e.getMessage());
+        }
+    }
+
     private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
         private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
