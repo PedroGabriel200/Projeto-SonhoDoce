@@ -256,6 +256,27 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
             return telefones;
         }
+
+        @Override
+        public void atualizar(int id, Telefone telefone){
+            String sql = "UPDATE telefone SET ddd = ?, numero = ?, tipo = ? WHERE id_telefone = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setString(1,telefone.getDdd());
+                statement.setString(2, telefone.getNumero());
+                statement.setString(3, telefone.getTipo());
+                statement.setInt(4, id);
+                int linhasAfetadas = statement.executeUpdate();
+
+                if(linhasAfetadas == 0){
+                    throw new RuntimeException("O Telefone " + id + " não foi encontrado para atualizar");
+                }
+                telefone.setId(id);
+                
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao atualizar o telefone:" + e.getMessage());
+            }
+        }
     }
 
     private static class EnderecoDAO implements IDAO<Endereco, Long>{
