@@ -587,5 +587,34 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao apagar o funcionario:" + e.getMessage());
             }
         }
+
+        @Override
+        public Optional<Funcionario> buscarPorId(int id){
+            String sql = """
+                SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo, f.cargo, f.nivelAcesso
+                FROM funcionario f
+                INNER JOIN usuario u ON u.id = f.usuario_id
+                WHERE f.usuario_id = ?
+            """;
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, id);
+                ResultSet resultSet = statement.executeQuery();
+                if(!resultSet.next()){
+                    return Optional.empty();
+                }
+                Funcionario funcionario = new Funcionario(resultSet.getInt("id"), resultSet.getString("nome"),
+                        resultSet.getString("cpf"), resultSet.getString("dataNascimento"),
+                        resultSet.getString("email"), resultSet.getString("senhaHash"),
+                        resultSet.getBoolean("ativo"), resultSet.getString("cargo"),
+                        NivelAcesso.valueOf(resultSet.getString("nivelAcesso")));
+
+                funcionario.setTelefones(new TelefoneDAO().listarPorUsuario(funcionario.getId()));
+                funcionario.setEnderecos(new EnderecoDAO().listarPorUsuario(funcionario.getId()));
+                return Optional.of(funcionario);
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao buscar o funcionário:" + e.getMessage());
+            }
+        }
     }
 }
