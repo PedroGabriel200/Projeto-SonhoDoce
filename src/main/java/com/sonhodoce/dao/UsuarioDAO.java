@@ -272,7 +272,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                     throw new RuntimeException("O Telefone " + id + " não foi encontrado para atualizar");
                 }
                 telefone.setId(id);
-                
+
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao atualizar o telefone:" + e.getMessage());
             }
