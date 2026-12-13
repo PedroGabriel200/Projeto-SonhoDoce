@@ -5,9 +5,9 @@ public class Telefone {
     private String ddd;
     private String numero;
     private String tipo;
-    private String id_usuario; //CHAVE ESTRANGEIRA
+    private int id_usuario; //CHAVE ESTRANGEIRA
 
-    public Telefone(int id, String ddd, String numero, String tipo, String id_usuario){
+    public Telefone(int id, String ddd, String numero, String tipo, int id_usuario){
         this.id = id;
         this.ddd = ddd;
         this.numero = numero;
@@ -47,11 +47,11 @@ public class Telefone {
         this.tipo = tipo;
     }
 
-    public String getId_usuario() {
+    public int getId_usuario() {
         return id_usuario;
     }
 
-    public void setId_usuario(String id_usuario) {
+    public void setId_usuario(int id_usuario) {
         this.id_usuario = id_usuario;
     }
 }

@@ -7,14 +7,16 @@ public class Endereco {
     private String bairro;
     private String cidade;
     private String estado;
-    private String usuario_id;
+    private int usuario_id;
 
-    public Endereco(String logradouro, String numeroCasa, String bairro, String cidade, String estado){
+    public Endereco(int id, String logradouro, String numeroCasa, String bairro, String cidade, String estado, int usuario_id){
+        this.id = id;
         this.logradouro = logradouro;
         this.numeroCasa = numeroCasa;
         this.bairro = bairro;
         this.cidade = cidade;
         this.estado = estado;
+        this.usuario_id = usuario_id;
     }
 
     public int getId() {
@@ -65,11 +67,11 @@ public class Endereco {
         this.estado = estado;
     }
 
-    public String getUsuario_id() {
+    public int getUsuario_id() {
         return usuario_id;
     }
 
-    public void setUsuario_id(String usuario_id) {
+    public void setUsuario_id(int usuario_id) {
         this.usuario_id = usuario_id;
     }
 }
