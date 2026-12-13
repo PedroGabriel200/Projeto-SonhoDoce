@@ -152,6 +152,26 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
     }
 
+    @Override
+    public void deletar(int id){
+        telefoneDAO.deletarPorUsuario(id);
+        enderecoDAO.deletarPorUsuario(id);
+        clienteDAO.deletarPorUsuario(id);
+        funcionarioDAO.deletarPorUsuario(id);
+
+        String sql = "DELETE FROM usuario WHERE id = ?";
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql)){
+            statement.setInt(1,id);
+            int linhasAfetadas = statement.executeUpdate();
+            if(linhasAfetadas == 0){
+                throw new RuntimeException("Não foi possivel encontrar e deletar o usuário de id: "+id+" no banco de dados!");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao apagar o usuario:" + e.getMessage());
+        }
+    }
+
     private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
         private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
