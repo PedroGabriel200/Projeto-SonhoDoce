@@ -29,7 +29,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             statement.setString(3, usuario.getDataNascimento());
             statement.setString(4, usuario.getEmail());
             statement.setString(5, usuario.getSenhaHash());
-            statement.setString(6, String.valueOf(usuario.isAtivo()));
+            statement.setBoolean(6, usuario.isAtivo());
             statement.executeUpdate();
 
             ResultSet resultSet = statement.getGeneratedKeys();
