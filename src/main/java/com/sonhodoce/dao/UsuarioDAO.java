@@ -362,6 +362,22 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao buscar o endereço:" + e.getMessage());
             }
         }
+
+        @Override
+        public List<Endereco> listarTodos(){
+            String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco";
+            List<Endereco> enderecos = new ArrayList<>();
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                ResultSet resultSet = statement.executeQuery();
+                while(resultSet.next()){
+                    enderecos.add(new Endereco(resultSet.getInt("id_endereco"),resultSet.getString("logradouro"),resultSet.getString("numeroCasa"),resultSet.getString("bairro"),resultSet.getString("cidade"),resultSet.getString("estado"),resultSet.getInt("usuario_id")));
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao listar os endereços:" + e.getMessage());
+            }
+            return enderecos;
+        }
     }
 
     private static class ClienteDAO implements IDAO<Cliente, Long>{
