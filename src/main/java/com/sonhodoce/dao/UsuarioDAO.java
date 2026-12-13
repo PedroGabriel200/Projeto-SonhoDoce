@@ -378,6 +378,27 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
             return enderecos;
         }
+
+        @Override
+        public void atualizar(int id, Endereco endereco){
+            String sql = "UPDATE endereco SET logradouro = ?, numeroCasa = ?, bairro = ?, cidade = ?, estado = ? WHERE id_endereco = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setString(1, endereco.getLogradouro());
+                statement.setString(2, endereco.getNumeroCasa());
+                statement.setString(3, endereco.getBairro());
+                statement.setString(4, endereco.getCidade());
+                statement.setString(5, endereco.getEstado());
+                statement.setInt(6, id);
+                int linhasAfetadas = statement.executeUpdate();
+                if(linhasAfetadas == 0){
+                    throw new RuntimeException("O Endereço " + id + " não foi encontrado para atualizar");
+                }
+                endereco.setId(id);
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao atualizar o endereço:" + e.getMessage());
+            }
+        }
     }
 
     private static class ClienteDAO implements IDAO<Cliente, Long>{
