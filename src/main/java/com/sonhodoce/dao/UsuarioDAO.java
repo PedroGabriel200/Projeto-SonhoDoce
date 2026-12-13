@@ -616,5 +616,33 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao buscar o funcionário:" + e.getMessage());
             }
         }
+
+        @Override
+        public List<Funcionario> listarTodos(){
+            String sql = """
+                SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo, f.cargo, f.nivelAcesso
+                FROM funcionario f
+                INNER JOIN usuario u ON u.id = f.usuario_id
+            """;
+            List<Funcionario> funcionarios = new ArrayList<>();
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                ResultSet resultSet = statement.executeQuery();
+                while(resultSet.next()){
+                    Funcionario funcionario = new Funcionario(resultSet.getInt("id"), resultSet.getString("nome"),
+                            resultSet.getString("cpf"), resultSet.getString("dataNascimento"),
+                            resultSet.getString("email"), resultSet.getString("senhaHash"),
+                            resultSet.getBoolean("ativo"), resultSet.getString("cargo"),
+                            NivelAcesso.valueOf(resultSet.getString("nivelAcesso")));
+
+                    funcionario.setTelefones(new TelefoneDAO().listarPorUsuario(funcionario.getId()));
+                    funcionario.setEnderecos(new EnderecoDAO().listarPorUsuario(funcionario.getId()));
+                    funcionarios.add(funcionario);
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao listar os funcionários:" + e.getMessage());
+            }
+            return funcionarios;
+        }
     }
 }
