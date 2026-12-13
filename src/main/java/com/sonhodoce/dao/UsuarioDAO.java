@@ -485,6 +485,33 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao buscar o cliente:" + e.getMessage());
             }
         }
+
+        @Override
+        public List<Cliente> listarTodos(){
+            String sql = """
+                SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo, c.fidelizado
+                FROM cliente c
+                INNER JOIN usuario u ON u.id = c.usuario_id
+            """;
+            List<Cliente> clientes = new ArrayList<>();
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                ResultSet resultSet = statement.executeQuery();
+                while(resultSet.next()){
+                    Cliente cliente = new Cliente(resultSet.getInt("id"), resultSet.getString("nome"),
+                            resultSet.getString("cpf"), resultSet.getString("dataNascimento"),
+                            resultSet.getString("email"), resultSet.getString("senhaHash"),
+                            resultSet.getBoolean("ativo"), resultSet.getBoolean("fidelizado"));
+
+                    cliente.setTelefones(new TelefoneDAO().listarPorUsuario(cliente.getId()));
+                    cliente.setEnderecos(new EnderecoDAO().listarPorUsuario(cliente.getId()));
+                    clientes.add(cliente);
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao listar os clientes:" + e.getMessage());
+            }
+            return clientes;
+        }
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
