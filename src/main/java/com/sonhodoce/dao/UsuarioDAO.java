@@ -1,8 +1,6 @@
 package com.sonhodoce.dao;
 
-import com.sonhodoce.model.Endereco;
-import com.sonhodoce.model.Telefone;
-import com.sonhodoce.model.Usuario;
+import com.sonhodoce.model.*;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
@@ -113,6 +111,32 @@ public class ClienteDAO implements IDAO<Cliente, Long>{
             statement.setString(4, cliente.getEmail());
             statement.setString(5, cliente.getSenhaHash());
             statement.setString(6, String.valueOf(cliente.isAtivo()));
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
+        }
+    }
+
+}
+
+public class FuncionarioDAO implements IDAO<Funcionario, Long>{
+    private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
+    private String usuario_db = "root";
+    private String senha_db = "1234";
+
+    @Override
+    public void salvar(Funcionario funcionario){
+        String sql = "INSERT INTO funcionario (nome, cpf, dataNascimento, email, senhaHash, ativo, cargo, nivelAcesso) VALUES (?,?,?,?,?,?,?,?)";
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+            statement.setString(1, funcionario.getNome());
+            statement.setString(2, funcionario.getCpf());
+            statement.setString(3, funcionario.getDataNascimento());
+            statement.setString(4, funcionario.getEmail());
+            statement.setString(5, funcionario.getSenhaHash());
+            statement.setString(6, String.valueOf(funcionario.isAtivo()));
+            statement.setString(7, funcionario.getCargo());
+            statement.setString(8, String.valueOf(funcionario.getNivelAcesso()));
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
