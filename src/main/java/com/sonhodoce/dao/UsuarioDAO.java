@@ -107,15 +107,11 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         @Override
         public void salvar(Cliente cliente){
-            String sql = "INSERT INTO cliente (nome, cpf, dataNascimento, email, senhaHash, ativo, fidelizado) VALUES (?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO cliente (fidelizado, usuario_id) VALUES (?,?)";
             try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
-                statement.setString(1, cliente.getNome());
-                statement.setString(2, cliente.getCpf());
-                statement.setString(3, cliente.getDataNascimento());
-                statement.setString(4, cliente.getEmail());
-                statement.setString(5, cliente.getSenhaHash());
-                statement.setString(6, String.valueOf(cliente.isAtivo()));
+                statement.setBoolean(1, cliente.isFidelizado());
+                statement.setInt(2, cliente.getId());
                 statement.executeUpdate();
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
@@ -131,17 +127,12 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         @Override
         public void salvar(Funcionario funcionario){
-            String sql = "INSERT INTO funcionario (nome, cpf, dataNascimento, email, senhaHash, ativo, cargo, nivelAcesso) VALUES (?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO funcionario (cargo, nivelAcesso, id_usuario) VALUES (?,?,?)";
             try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
-                statement.setString(1, funcionario.getNome());
-                statement.setString(2, funcionario.getCpf());
-                statement.setString(3, funcionario.getDataNascimento());
-                statement.setString(4, funcionario.getEmail());
-                statement.setString(5, funcionario.getSenhaHash());
-                statement.setString(6, String.valueOf(funcionario.isAtivo()));
-                statement.setString(7, funcionario.getCargo());
-                statement.setString(8, String.valueOf(funcionario.getNivelAcesso()));
+                statement.setString(1, funcionario.getCargo());
+                statement.setString(2, String.valueOf(funcionario.getNivelAcesso()));
+                statement.setInt(3, funcionario.getId());
                 statement.executeUpdate();
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
