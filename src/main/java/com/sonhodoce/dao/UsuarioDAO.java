@@ -662,5 +662,20 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao atualizar o funcionário:" + e.getMessage());
             }
         }
+
+        @Override
+        public void deletar(int id){
+            String sql = "DELETE FROM funcionario WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, id);
+                int linhasAfetadas = statement.executeUpdate();
+                if(linhasAfetadas == 0){
+                    throw new RuntimeException("O Funcionário "+id+" não foi encontrado para deletar");
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao deletar o funcionário:" + e.getMessage());
+            }
+        }
     }
 }
