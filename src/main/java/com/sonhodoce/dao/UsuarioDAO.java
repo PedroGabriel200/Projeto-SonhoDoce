@@ -512,6 +512,23 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
             return clientes;
         }
+
+        @Override
+        public void atualizar(int id, Cliente cliente){
+            String sql = "UPDATE cliente SET fidelizado = ? WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setBoolean(1, cliente.isFidelizado());
+                statement.setInt(2, id);
+                int linhasAfetadas = statement.executeUpdate();
+                if(linhasAfetadas == 0){
+                    throw new RuntimeException("O Cliente "+id+" não foi encontrado para atualizar");
+                }
+                cliente.setId(id);
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao atualizar o cliente:" + e.getMessage());
+            }
+        }
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
