@@ -458,6 +458,33 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
         }
 
+        @Override
+        public Optional<Cliente> buscarPorId(int id){
+            String sql = """
+                SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo, c.fidelizado
+                FROM cliente c
+                INNER JOIN usuario u ON u.id = c.usuario_id
+                WHERE c.usuario_id = ?
+            """;
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, id);
+                ResultSet resultSet = statement.executeQuery();
+                if(!resultSet.next()){
+                    return Optional.empty();
+                }
+                Cliente cliente = new Cliente(resultSet.getInt("id"), resultSet.getString("nome"),
+                        resultSet.getString("cpf"), resultSet.getString("dataNascimento"),
+                        resultSet.getString("email"), resultSet.getString("senhaHash"),
+                        resultSet.getBoolean("ativo"), resultSet.getBoolean("fidelizado"));
+
+                cliente.setTelefones(new TelefoneDAO().listarPorUsuario(cliente.getId()));
+                cliente.setEnderecos(new EnderecoDAO().listarPorUsuario(cliente.getId()));
+                return Optional.of(cliente);
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao buscar o cliente:" + e.getMessage());
+            }
+        }
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
