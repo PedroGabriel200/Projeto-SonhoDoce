@@ -91,7 +91,7 @@ public class EnderecoDAO implements IDAO<Endereco, Long>{
             statement.setString(6, usuario_id);
             statement.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
+            throw new RuntimeException("Ocorreu um erro ao salvar o endereco:" + e.getMessage());
         }
     }
 
