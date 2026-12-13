@@ -644,5 +644,23 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
             return funcionarios;
         }
+
+        @Override
+        public void atualizar(int id, Funcionario funcionario){
+            String sql = "UPDATE funcionario SET cargo = ?, nivelAcesso = ? WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setString(1, funcionario.getCargo());
+                statement.setString(2, String.valueOf(funcionario.getNivelAcesso()));
+                statement.setInt(3, id);
+                int linhasAfetadas = statement.executeUpdate();
+                if(linhasAfetadas == 0){
+                    throw new RuntimeException("O Funcionário "+id+" não foi encontrado para atualizar");
+                }
+                funcionario.setId(id);
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao atualizar o funcionário:" + e.getMessage());
+            }
+        }
     }
 }
