@@ -234,5 +234,18 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
             }
         }
+
+        public void atualizar(Funcionario funcionario){
+            String sql = "UPDATE funcionario SET cargo = ?, nivelAcesso = ? WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setString(1, funcionario.getCargo());
+                statement.setString(2, String.valueOf(funcionario.getNivelAcesso()));
+                statement.setInt(3, funcionario.getId());
+                statement.executeUpdate();
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao atualizar o funcionario:" + e.getMessage());
+            }
+        }
     }
 }
