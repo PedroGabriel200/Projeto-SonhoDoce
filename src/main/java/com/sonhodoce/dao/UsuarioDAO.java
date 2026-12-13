@@ -222,6 +222,23 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao apagar os telefones:" + e.getMessage());
             }
         }
+
+        @Override
+        public Optional<Telefone> buscarPorId(int id){
+            String sql = "SELECT id_telefone, ddd, numero, tipo, usuario_id FROM telefone WHERE id_telefone = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, id);
+                ResultSet resultSet = statement.executeQuery();
+                if(!resultSet.next()){
+                    return Optional.empty();
+                }
+                Telefone telefone = new Telefone(resultSet.getInt("id_telefone"),resultSet.getString("ddd"),resultSet.getString("numero"),resultSet.getString("tipo"),resultSet.getInt("usuario_id"));
+                return Optional.of(telefone);
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao buscar o telefone:" + e.getMessage());
+            }
+        }
     }
 
     private static class EnderecoDAO implements IDAO<Endereco, Long>{
