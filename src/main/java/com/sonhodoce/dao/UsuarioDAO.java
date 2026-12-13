@@ -104,7 +104,7 @@ public class ClienteDAO implements IDAO<Cliente, Long>{
 
     @Override
     public void salvar(Cliente cliente){
-        String sql = "INSERT INTO cliente (nome, cpf, dataNascimento, email, senhaHash, ativo, fidelizado) VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO cliente (nome, cpf, dataNascimento, email, senhaHash, ativo, fidelizado) VALUES (?,?,?,?,?,?,?)";
         try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, cliente.getNome());
