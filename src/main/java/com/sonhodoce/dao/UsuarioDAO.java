@@ -529,6 +529,20 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao atualizar o cliente:" + e.getMessage());
             }
         }
+
+        public void deletar(int id){
+            String sql = "DELETE FROM cliente WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, id);
+                int linhasAfetadas = statement.executeUpdate();
+                if(linhasAfetadas == 0){
+                    throw new RuntimeException("O Cliente "+id+" não foi encontrado para deletar");
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao deletar o cliente:" + e.getMessage());
+            }
+        }
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
