@@ -128,7 +128,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             int linhasAfetadas = statement.executeUpdate();
 
             if(linhasAfetadas == 0){
-                throw new RuntimeException("Não foi possivel encontrar o usuário de id: "+id+" no banco de dados!");
+                throw new RuntimeException("Não foi possivel encontrar e atualizar o usuário de id: "+id+" no banco de dados!");
             }
             usuario.setId(id);
 
