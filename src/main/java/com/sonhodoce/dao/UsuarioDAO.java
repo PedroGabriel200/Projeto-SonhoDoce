@@ -287,6 +287,17 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             }
         }
 
+        public void deletarPorUsuario(int usuario_id){
+            String sql = "DELETE FROM cliente WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, usuario_id);
+                statement.executeUpdate();
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao apagar o cliente:" + e.getMessage());
+            }
+        }
+
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
