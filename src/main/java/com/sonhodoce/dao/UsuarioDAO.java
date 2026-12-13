@@ -4,6 +4,9 @@ import com.sonhodoce.model.*;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
@@ -49,6 +52,44 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
     }
 
+    public Optional<Usuario> buscarPorId(int id){
+        String sql = """
+                SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo,
+                       c.usuario_id AS cliente_id, c.fidelizado,
+                       f.usuario_id AS funcionario_id, f.cargo, f.nivelAcesso
+                FROM usuario u
+                LEFT JOIN cliente c ON c.usuario_id = u.id
+                LEFT JOIN funcionario f ON f.usuario_id = u.id
+                WHERE u.id = ?
+                """;
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql)){
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if(!resultSet.next()){
+                return Optional.empty();
+            }
+            Usuario usuario;
+            resultSet.getInt("cliente_id");
+            if(!resultSet.wasNull()){
+                usuario = new Cliente(resultSet.getInt("cliente_id"),resultSet.getString("nome"),resultSet.getString("cpf"),resultSet.getString("dataNascimento"),resultSet.getString("email"),resultSet.getString("senhaHash"),resultSet.getBoolean("ativo"),resultSet.getBoolean("fidelizado"));
+            } else {
+                resultSet.getInt("funcionario_id");
+                if(resultSet.wasNull()){
+                    throw new RuntimeException("O Usuário"+ id +" pesquisado não é Cliente nem Funcionário");
+                }
+                usuario = new Funcionario(resultSet.getInt("funcionario_id"),resultSet.getString("nome"),resultSet.getString("cpf"),resultSet.getString("dataNascimento"),resultSet.getString("email"),resultSet.getString("senhaHash"),resultSet.getBoolean("ativo"),resultSet.getString("cargo"),NivelAcesso.valueOf(resultSet.getString("NivelAcesso")));
+            }
+            usuario.setId(resultSet.getInt("id"));
+            usuario.setTelefones(telefoneDAO.listarPorUsuario(usuario.getId()));
+            usuario.setEnderecos(enderecoDAO.listarPorUsuario(usuario.getId()));
+            return Optional.of(usuario);
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
+        }
+    }
+
     private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
         private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
@@ -71,6 +112,22 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
             }
+        }
+
+        public List<Telefone> listarPorUsuario(int usuario_id){
+            String sql = "SELECT id_telefone, ddd, numero, tipo, usuario_id FROM telefone WHERE usuario_id = ?";
+            List<Telefone> telefones = new ArrayList<>();
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, usuario_id);
+                ResultSet resultset = statement.executeQuery();
+                while(resultset.next()){
+                    telefones.add(new Telefone(resultset.getInt("id_telefone"),resultset.getString("ddd"),resultset.getString("numero"),resultset.getString("tipo"),resultset.getInt("usuario_id")));
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao buscar os telefones:" + e.getMessage());
+            }
+            return telefones;
         }
     }
 
@@ -97,6 +154,22 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o endereco:" + e.getMessage());
             }
+        }
+
+        public List<Endereco> listarPorUsuario(int usuario_id){
+            String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco WHERE usuario_id = ?";
+            List<Endereco> enderecos = new ArrayList<>();
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, usuario_id);
+                ResultSet resultset = statement.executeQuery();
+                while(resultset.next()){
+                    enderecos.add(new Endereco(resultset.getInt("id_endereco"),resultset.getString("logradouro"),resultset.getString("numeroCasa"),resultset.getString("bairro"),resultset.getString("cidade"),resultset.getString("estado"),resultset.getInt("usuario_id")));
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao buscar os endereços:" + e.getMessage());
+            }
+            return enderecos;
         }
     }
 
