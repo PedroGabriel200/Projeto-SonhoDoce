@@ -331,5 +331,16 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 throw new RuntimeException("Ocorreu um erro ao atualizar o funcionario:" + e.getMessage());
             }
         }
+
+        public void deletarPorUsuario(int usuario_id){
+            String sql = "DELETE FROM funcionario WHERE usuario_id = ?";
+            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+                PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setInt(1, usuario_id);
+                statement.executeUpdate();
+            } catch (SQLException e) {
+                throw new RuntimeException("Ocorreu um erro ao apagar o funcionario:" + e.getMessage());
+            }
+        }
     }
 }
