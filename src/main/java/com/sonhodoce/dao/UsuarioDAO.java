@@ -96,3 +96,27 @@ public class EnderecoDAO implements IDAO<Endereco, Long>{
     }
 
 }
+
+public class ClienteDAO implements IDAO<Cliente, Long>{
+    private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
+    private String usuario_db = "root";
+    private String senha_db = "1234";
+
+    @Override
+    public void salvar(Cliente cliente){
+        String sql = "INSERT INTO cliente (nome, cpf, dataNascimento, email, senhaHash, ativo, fidelizado) VALUES (?,?,?,?,?,?)";
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+            statement.setString(1, cliente.getNome());
+            statement.setString(2, cliente.getCpf());
+            statement.setString(3, cliente.getDataNascimento());
+            statement.setString(4, cliente.getEmail());
+            statement.setString(5, cliente.getSenhaHash());
+            statement.setString(6, String.valueOf(cliente.isAtivo()));
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
+        }
+    }
+
+}
