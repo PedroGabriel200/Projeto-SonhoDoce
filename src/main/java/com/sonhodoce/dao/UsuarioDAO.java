@@ -243,7 +243,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 statement.setInt(3, funcionario.getId());
                 statement.executeUpdate();
             } catch (SQLException e) {
-                throw new RuntimeException("Ocorreu um erro ao salvar o cliente:" + e.getMessage());
+                throw new RuntimeException("Ocorreu um erro ao salvar o funcionario:" + e.getMessage());
             }
         }
 
