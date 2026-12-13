@@ -14,7 +14,8 @@ public abstract class Usuario {
     private List<Telefone> telefones;
     private List<Endereco> enderecos;
 
-    public Usuario(String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
+    public Usuario(int id, String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
+        this.id = id;
         this.nome = nome;
         this.cpf = cpf;
         this.dataNascimento = dataNascimento;
