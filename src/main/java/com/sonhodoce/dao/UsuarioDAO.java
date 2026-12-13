@@ -257,7 +257,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         @Override
         public void salvar(Funcionario funcionario){
-            String sql = "INSERT INTO funcionario (cargo, nivelAcesso, id_usuario) VALUES (?,?,?)";
+            String sql = "INSERT INTO funcionario (cargo, nivelAcesso, usuario_id) VALUES (?,?,?)";
             try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 statement.setString(1, funcionario.getCargo());
