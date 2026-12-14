@@ -37,6 +37,13 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             if(resultSet.next()){
                 int idGerado = resultSet.getInt(1);
                 usuario.setId(idGerado);
+
+                if(usuario instanceof Cliente){
+                    clienteDAO.salvar((Cliente) usuario);
+                } else if(usuario instanceof Funcionario){
+                    funcionarioDAO.salvar((Funcionario) usuario);
+                }
+
                 TelefoneDAO telefoneDAO = new TelefoneDAO();
                 for(Telefone telefone : usuario.getTelefones()){
                     telefoneDAO.salvar(telefone, idGerado);
