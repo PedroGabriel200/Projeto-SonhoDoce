@@ -37,4 +37,9 @@ public class UsuarioRepository implements IRepository<Usuario, Long> {
         usuarioDAO.atualizar(id.intValue(), usuario);
         return usuario;
     }
+
+    @Override
+    public void deletar(Long id) {
+        usuarioDAO.deletar(id.intValue());
+    }
 }
