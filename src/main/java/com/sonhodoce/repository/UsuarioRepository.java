@@ -12,4 +12,10 @@ public class UsuarioRepository implements IRepository<Usuario, Long> {
     public UsuarioRepository(UsuarioDAO usuarioDAO) {
         this.usuarioDAO = usuarioDAO;
     }
+
+    @Override
+    public Usuario salvar(Usuario usuario) {
+        usuarioDAO.salvar(usuario);
+        return usuario;
+    }
 }
