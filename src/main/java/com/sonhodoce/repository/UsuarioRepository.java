@@ -31,4 +31,10 @@ public class UsuarioRepository implements IRepository<Usuario, Long> {
     public List<Usuario> listarTodos() {
         return usuarioDAO.listarTodos();
     }
+
+    @Override
+    public Usuario atualizar(Long id, Usuario usuario) {
+        usuarioDAO.atualizar(id.intValue(), usuario);
+        return usuario;
+    }
 }
