@@ -4,6 +4,8 @@ import com.sonhodoce.dao.UsuarioDAO;
 import com.sonhodoce.model.Usuario;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public class UsuarioRepository implements IRepository<Usuario, Long> {
 
@@ -17,5 +19,10 @@ public class UsuarioRepository implements IRepository<Usuario, Long> {
     public Usuario salvar(Usuario usuario) {
         usuarioDAO.salvar(usuario);
         return usuario;
+    }
+
+    @Override
+    public Optional<Usuario> buscarPorId(Long id) {
+        return usuarioDAO.buscarPorId(id.intValue());
     }
 }
