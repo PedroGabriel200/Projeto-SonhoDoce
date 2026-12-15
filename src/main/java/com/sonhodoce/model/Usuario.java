@@ -14,7 +14,8 @@ public abstract class Usuario {
     private List<Telefone> telefones;
     private List<Endereco> enderecos;
 
-    public Usuario(String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
+    public Usuario(int id, String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
+        this.id = id;
         this.nome = nome;
         this.cpf = cpf;
         this.dataNascimento = dataNascimento;
@@ -79,6 +80,22 @@ public abstract class Usuario {
 
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
+    }
+
+    public List<Telefone> getTelefones() {
+        return telefones;
+    }
+
+    public void setTelefones(List<Telefone> telefones) {
+        this.telefones = telefones;
+    }
+
+    public List<Endereco> getEnderecos() {
+        return enderecos;
+    }
+
+    public void setEnderecos(List<Endereco> enderecos) {
+        this.enderecos = enderecos;
     }
 
     protected boolean verificarSenha(String hashSenhaFornecido){

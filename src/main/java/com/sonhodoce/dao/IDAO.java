@@ -5,13 +5,13 @@ import java.util.Optional;
 
 public interface IDAO<T, ID> {
 
-    T salvar(T entidade);
+    void salvar(T entidade);
 
-    Optional<T> buscarPorId(ID id);
+    Optional<T> buscarPorId(int id);
 
     List<T> listarTodos();
 
-    T atualizar(ID id, T entidade);
+    void atualizar(int id, T entidade);
 
-    void deletar(ID id);
+    void deletar(int id);
 }
