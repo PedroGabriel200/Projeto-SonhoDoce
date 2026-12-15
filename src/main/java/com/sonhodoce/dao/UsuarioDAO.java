@@ -343,6 +343,12 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 statement.setString(5, endereco.getEstado());
                 statement.setInt(6, usuario_id);
                 statement.executeUpdate();
+
+                endereco.setUsuario_id(usuario_id);
+                ResultSet resultSet = statement.getGeneratedKeys();
+                if(resultSet.next()){
+                    endereco.setId(resultSet.getInt(1));
+                }
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o endereco:" + e.getMessage());
             }
