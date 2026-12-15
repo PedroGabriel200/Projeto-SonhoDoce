@@ -66,4 +66,10 @@ public class UsuarioService implements IService<Usuario, Long> {
             throw new IllegalArgumentException("Não é permitido data de nascimento vazia");
         }
     }
+
+    private void validarId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("O id informado é inválido");
+        }
+    }
 }
