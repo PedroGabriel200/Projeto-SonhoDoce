@@ -39,4 +39,10 @@ public class UsuarioService implements IService<Usuario, Long> {
         validar(usuario);
         return usuarioRepository.atualizar(id, usuario);
     }
+
+    @Override
+    public void deletar(Long id) {
+        validarId(id);
+        usuarioRepository.deletar(id);
+    }
 }
