@@ -119,4 +119,23 @@ public class UsuarioService implements IService<Usuario, Long> {
         return usuario;
     }
 
+    public Usuario login(String email, String senhaPura) {
+        if (email == null || email.isBlank() || senhaPura == null || senhaPura.isBlank()) {
+            throw new IllegalArgumentException("E-mail e senha são obrigatórios");
+        }
+
+        Usuario usuario = usuarioRepository.buscarPorEmail(email.trim())
+                .orElseThrow(() -> new RuntimeException("E-mail ou senha inválidos"));
+
+        if (!encoder.matches(senhaPura, usuario.getSenhaHash())) {
+            throw new RuntimeException("E-mail ou senha inválidos");
+        }
+
+        if (!usuario.isAtivo()) {
+            throw new RuntimeException("Usuário inativo");
+        }
+
+        return usuario;
+    }
+
 }
