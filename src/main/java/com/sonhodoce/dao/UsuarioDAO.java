@@ -179,6 +179,22 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
     }
 
+    public Optional<Usuario> buscarPorEmail(String email){
+        String sql = "SELECT id FROM usuario WHERE email = ?";
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql)){
+            statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
+
+            if(!resultSet.next()){
+                return Optional.empty();
+            }
+            return buscarPorId(resultSet.getInt("id"));
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao buscar o usuário por e-mail:" + e.getMessage());
+        }
+    }
+
     private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
         private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";

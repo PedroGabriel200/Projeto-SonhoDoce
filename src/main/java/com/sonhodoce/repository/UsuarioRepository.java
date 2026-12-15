@@ -42,4 +42,8 @@ public class UsuarioRepository implements IRepository<Usuario, Long> {
     public void deletar(Long id) {
         usuarioDAO.deletar(id.intValue());
     }
+
+    public Optional<Usuario> buscarPorEmail(String email){
+        return usuarioDAO.buscarPorEmail(email);
+    }
 }

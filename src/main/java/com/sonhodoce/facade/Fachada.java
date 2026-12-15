@@ -33,6 +33,7 @@ public class Fachada {
             NivelAcesso nivelAcesso, // funcionario
             List<TelefoneDTO> telefones,
             List<EnderecoDTO> enderecos) {}
+    public record LoginDTO(String email, String senha) {}
 
     public Fachada(PedidoService pedidoService,
                    PagamentoService pagamentoService,
@@ -46,5 +47,9 @@ public class Fachada {
 
     public Usuario cadastrarUsuario(UsuarioCadastroDTO dto) {
         return usuarioService.cadastrar(dto);
+    }
+
+    public Usuario login(LoginDTO dto) {
+        return usuarioService.login(dto.email(), dto.senha());
     }
 }
