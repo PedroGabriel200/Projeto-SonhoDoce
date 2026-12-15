@@ -32,4 +32,11 @@ public class UsuarioService implements IService<Usuario, Long> {
     public List<Usuario> listarTodos() {
         return usuarioRepository.listarTodos();
     }
+
+    @Override
+    public Usuario atualizar(Long id, Usuario usuario) {
+        validarId(id);
+        validar(usuario);
+        return usuarioRepository.atualizar(id, usuario);
+    }
 }
