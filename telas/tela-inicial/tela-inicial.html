@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonho Doce</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="shortcut icon" href="media/favicon.ico" type="image/x-icon">
+
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pompiere&display=swap');
+
+    @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Pompiere&display=swap');
+    </style>
+</head>
+<body>
+    <section id="inicio">
+
+        <!--Obs: Adicionar lógica no botão para ir em outra página. fazer isso em todos os botões-->
+        <a href="../tela-carrinho/tela-carrinho.html"><button><img src="media/carrinho.png" alt="Carrinho de mercado" width="30px"></button></a>
+
+        <a href="../tela-cliente/tela-cliente.html"><button><img src="media/usuario.png" alt="Usuário genérico" width="25px"></button></a>
+
+        <a href="../tela-login/login.html"><button>Sair</button></a>
+    </section>
+    <div id="principal">
+        <header>
+            <div id="titulo-principal">
+                <h1>Sonho Doce</h1>
+                <p>Confeitaria Online</p>
+            </div>
+            <section id="filtro">
+                <label for="campo-filtro">Buscar Produto: </label><br>
+                <input type="text" campo-filtro>
+
+                <button>Buscar</button>
+            </section>
+
+            <h2 id="cardapio">Cardápio</h2>
+            <nav>
+                <a href="#bolos"><strong>Bolos</strong></a>
+                <a href="#tortas"><strong>Tortas</strong></a>
+                <a href="#doces"><strong>Doces</strong></a>
+                <a href="#salgados"><strong>Salgados</strong></a>
+            </nav>
+        </header>
+
+        <main>
+            <div id="produtos">
+                <h2 class="tipo-produto">Bolos</h2>
+                <section id="bolos" >
+                    <div class="quadro" id="chocolate-e-morango">
+                        <h3>Bolo de chocolate e morango</h3><br>
+                        <img src="media/produtos/bolos/bolo-chocolate e morango-p.jpg" alt="Bolo de Chocolate com pedacinhos de chocolate na cobertura e morangos."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-morango">
+                        <h3>Bolo de Morango</h3><br>
+                        <img src="media/produtos/bolos/bolo-morango-p.jpg" alt="Bolo de morango com vários morangos no topo."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-limao">
+                        <h3>Bolo de Limão</h3><br>
+                        <img src="media/produtos/bolos/Bolo verde de limão-p.jpg" alt="Bolo verde de limão, com raspas de limão em cima."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-abacaxi">
+                        <h3>Bolo de Abacaxi</h3><br>
+                        <img src="media/produtos/bolos/bolo-abacaxi-p.jpg" alt="Bolo de abacaxi, com rodelas de abacaxi caramelizado na cobertura."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-cenoura">
+                        <h3>Bolo de cenoura</h3><br>
+                        <img src="media/produtos/bolos/bolo-cenoura-p.jpg" alt="Bolo vulcão de cenoura com cobertura de chocolate."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-chocolatudo">
+                        <h3>Bolo Chocolatudo</h3><br>
+                        <img src="media/produtos/bolos/bolo-chocolatudo-p.jpg" alt="Bolo de chocolate com brigadeiros em cima"><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-coco">
+                        <h3>Bolo de Coco</h3><br>
+                        <img src="media/produtos/bolos/bolo-coco-p.jpg" alt="Bolo de coco com coco ralado na cobertura."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-dois-amores">
+                        <h3>Bolo Dois Amores</h3><br>
+                        <img src="media/produtos/bolos/bolo-dois amores-p.jpg" alt="Bolo dois amores vulcão de chocolate e baunilha."><br>
+                        <h4>R$: </h4><br>
+                         <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-laranja">
+                        <h3>Bolo de Laranja</h3><br>
+                        <img src="media/produtos/bolos/bolo-laranja-p.jpg" alt="Bolo de laranja."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-maracuja">
+                        <h3>Bolo de Maracujá</h3><br>
+                        <img src="media/produtos/bolos/bolo-maracuja-p.jpg" alt="Bolo de maracujá, com recheio generoso e sementes de maracujá."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-ninho">
+                        <h3>Bolo de Ninho</h3><br>
+                        <img src="media/produtos/bolos/bolo-ninho-p.jpg" alt="Bolo de ninho, com recheio duplo e brigadeiros de ninho no topo."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="bolo-de-pistache">
+                        <h3>Bolo de Pistache</h3><br>
+                        <img src="media/produtos/bolos/bolo-pistache-p.jpg" alt="Bolo de chocolate e recheio de Pistache, com raspas de pistache na cobertura."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div> 
+                </section><br>
+                <div class="voltar-produto"><a href="#inicio"><button >Início</button></a><br></div>
+
+                <h2 class="tipo-produto">Tortas</h2><br>
+                <section id="tortas">
+                    <div class="quadro" id="torta-pudim">
+                        <h3>Pudim</h3><br>
+                        <img src="media/produtos/tortas/pudim-p.jpg" alt="Pudim com calda"><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="torta-limao">
+                        <h3>Torta de Limão</h3><br>
+                        <img src="media/produtos/tortas/torta-limao-p.jpg" alt="Torta de limão com fatias e raspas de limão no topo."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="torta-maca">
+                        <h3>Torta de Maçã</h3><br>
+                        <img src="media/produtos/tortas/torta-maca-p.jpg" alt="Torta de maçã com com topo trançado."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="torta-maracuja">
+                        <h3>Torta de Maracujá</h3><br>
+                        <img src="media/produtos/tortas/torta-maracuja-p.jpg" alt="torta de maracujá com cobertura de calda de maracujá com sementes."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="">
+                        <h3>Torta de Morango</h3><br>
+                        <img src="media/produtos/tortas/torta-morango-p.jpg" alt="torta de morango com cobertura de calda e morangos cortados ao meio."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="">
+                        <h3>Torta de Prestígio</h3><br>
+                        <img src="media/produtos/tortas/torta-prestigio-p.jpg" alt="Torta de prestígio com recheio de ninho e cobertura com decoração de círculos em teia de aranha."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+                </section><br>
+                <div class="voltar-produto"><a href="#inicio"><button >Início</button></a><br></div>
+
+                <h2 class="tipo-produto">Doces</h2> <p class="descricao">Venda a partir de 20 unidades</p><br>
+                <section id="doces">
+                    <div class="quadro" id="doce-beijinho">
+                        <h3>Beijinho</h3><br>
+                        <img src="media/produtos/doces/doce-beijinho-p.jpg" alt="Beijinho com cobertura de coco ralado e um cravo no meio."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+                    
+                    <div class="quadro" id="doce-bem-casado">
+                        <h3>Bem Casado</h3><br>
+                        <img src="media/produtos/doces/doce-bem casado-p.jpg" alt="Bem casado de chocolate e ninho, com cada metade de um sabor."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="doce-bicho-de-pe">
+                        <h3>Bicho de Pé</h3><br>
+                        <img src="media/produtos/doces/doce-bicho de pe-p.jpg" alt="Doce bicho de pé rosa com cobertura de ninho."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="doce-brigadeiro-ninho">
+                        <h3>Brigadeiro de Ninho</h3><br>
+                        <img src="media/produtos/doces/doce-brigadeiro de ninho-p.jpg" alt="Brigadeiro de ninho."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="doce-brigadeiro-pistache">
+                        <h3>Brigadeiro de Pistache</h3><br>
+                        <img src="media/produtos/doces/doce-brigadeiro de pistache-p.jpg" alt="Brigadeiro de pistache com granulado."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="doce-brigadeiro-chocolate">
+                        <h3>Brigadeiro de Chocolate</h3><br>
+                        <img src="media/produtos/doces/doce-brigadeiro-p.jpg" alt="Brigadeiro de chocolate com granulado."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="doce-morango-do-amor">
+                        <h3>Morango do Amor</h3><br>
+                        <img src="media/produtos/doces/doce-morango do amor-p.jpg" alt="Morango com casca de açúcar caramelizada."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="doce-surpresa-de-uva">
+                        <h3>Surpresa de Uva</h3><br>
+                        <img src="media/produtos/doces/doce-surpresa de uva-p.jpg" alt="Surpresa de uva verde."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+                    
+
+                    <div class="quadro" id="doce-tortinha">
+                        <h3>Tortinha de Forno</h3><br>
+                        <img src="media/produtos/doces/doce-tortinha-p.jpg" alt="Tortinha de forno doce."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+                </section><br>
+                <div class="voltar-produto"><a href="#inicio"><button >Início</button></a><br></div>
+
+
+                <h2 class="tipo-produto">Salgados</h2> <p class="descricao">Venda a partir de 20 unidades</p><br>
+                <section id="salgados" >
+                    <div class="quadro" id="salgado-risole">
+                        <h3>Risole de Queijo e Presunto</h3><br>
+                        <img src="media/produtos/salgados/risole-queijo e presunto-p.jpg" alt="Risole de Queijo e Presunto."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-canudinho">
+                        <h3>Canudinho de Frango</h3><br>
+                        <img src="media/produtos/salgados/salgado-canudo-p.jpg" alt="Canudinho de frango."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-coxinha">
+                        <h3>Coxinha de Festa</h3><br>
+                        <img src="media/produtos/salgados/salgado-coxinha-p.jpg" alt="Mini coxinhas."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-empada-frango">
+                        <h3>Empada de Frango</h3><br>
+                        <img src="media/produtos/salgados/salgado-empada de frango-p.jpg" alt="empada de frango"><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-enroladinho-queijo">
+                        <h3>Enroladinho de Queijo</h3><br>
+                        <img src="media/produtos/salgados/salgado-enroladinho de queijo-p.jpg" alt="Enroladinho de Queijo"><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-enroladinho-salsicha">
+                        <h3>Enroladinho de Salsicha</h3><br>
+                        <img src="media/produtos/salgados/salgado-enroladinho-salsicha-p.jpg" alt="Mini enroladinhos com recheio de salsicha."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-kibe">
+                        <h3>Kibe</h3><br>
+                        <img src="media/produtos/salgados/salgado-kibe-p.jpg" alt="Kibe com recheio de queijo"><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-pastel">
+                        <h3>Pastel de Frango</h3><br>
+                        <img src="media/produtos/salgados/salgado-pastel-p.jpg" alt="Mini pastel de frango."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+
+                    <div class="quadro" id="salgado-torta">
+                        <h3>Torta de Frango</h3><br>
+                        <img src="media/produtos/salgados/salgado-torta de forno-p.jpg" alt="torta de forno com recheio de frango cortada em pedaços menores."><br>
+                        <h4>R$: </h4><br>
+                        <button><img src="media/add.png" alt="Adicionar"></button>
+                    </div>
+                </section>
+                <div class="voltar-produto"><a href="#inicio"><button >Início</button></a><br></div>
+                
+            </div>
+            
+            <div id="notificacao">produto Adicionado ao carrinho</div> 
+
+            <script>
+                const produtos = document.querySelectorAll('.quadro');
+                const notificacao = document.getElementById('notificacao');
+
+                let tempo;
+
+                produtos.forEach(produto => {
+                    produto.querySelector('button').addEventListener('click', function() {
+
+                        notificacao.classList.add('mostrar');
+
+                        clearTimeout(tempo);
+
+                        tempo = setTimeout(() => {
+                            notificacao.classList.remove('mostrar');
+                        }, 2500);
+
+                    });
+                });
+
+            </script>
+        </main>
+    </div>  
+</body>
+</html>

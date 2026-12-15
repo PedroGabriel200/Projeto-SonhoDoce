@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonho Doce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pompiere&display=swap');
+
+    @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Pompiere&display=swap');
+    </style>
+</head>
+<body>
+    <header>
+        <div id="inicio">
+            <h1>Meu Carrinho</h1>
+            <img src="../tela-inicial/media/carrinho.png" alt="Carrinho de compras">
+        </div>
+    </header>
+
+    <main>
+        <section id="busca-produto">
+            <label for="campo-adicionar">Adicionar Produto: </label>
+            <input type="text" id="campo-adicionar">
+            <button>Adicionar</button><br>
+
+            <div id="produto-escolhido">
+                <!--Adicionar produto buscado no campo acima-->
+            </div>
+        </section><br>
+
+
+        <section>
+            <table id="carrinho">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Torta de Limão</td>
+                        <td>R$ 60,00</td>
+                        <td class="qtd">2</td>
+                        <td>
+                            <button class="btn-add">+</button>
+                            <button class="btn-rmv">-</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Pastel de forno</td>
+                        <td>R$ 1,50</td>
+                        <td class="qtd">30</td>
+                        <td>
+                            <button class="btn-add">+</button>
+                            <button class="btn-rmv">-</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Mini coxinhas</td>
+                        <td>R$ 2,00</td>
+                        <td class="qtd">30</td>
+                        <td>
+                            <button class="btn-add">+</button>
+                            <button class="btn-rmv">-</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Brigadeiros</td>
+                        <td>R$ 2,00</td>
+                        <td class="qtd">30</td>
+                        <td>
+                            <button class="btn-add">+</button>
+                            <button class="btn-rmv">-</button>
+                        </td>
+                    </tr>
+                </tbody>
+                   
+                <tfoot>
+                     <tr>
+                        <th>Total: </th>
+                        <th></th>
+                        <th id="total">R$ (valor)</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <a href="../tela-inicial/tela-inicial.html"><button>Voltar</button></a>
+
+        <button id="btnFinalizar">Finalizar Compra</button>
+    </footer>
+
+    <div id="modalFinalizar" class="modal">
+    <div class="modal-caixa">
+        <div id="passoPedido">
+            <h2 id="titulo-finalizar">Finalizar compra</h2>
+            <label for="entrega">Como quer receber?</label>
+            <select id="entrega">
+                <option value="RETIRADA_LOCAL">Retirar na loja</option>
+                <option value="DELIVERY">Delivery</option>
+            </select>
+            <label for="endereco">Endereço de entrega</label>
+            <select id="endereco"></select>
+            <label for="pagamento">Pagamento</label>
+            <select id="pagamento">
+                <option value="Pix">Pix</option>
+                <option value="debito">Débito</option>
+                <option value="credito">Crédito</option>
+                <option value="especie">Espécie</option>
+            </select>
+            <label for="dataDesejada">Data de Entrega</label>
+            <input type="date" id="dataDesejada">
+            <label for="observacao">Observação</label>
+            <input type="text" id="observacao">
+            
+            <div class="modal-botoes">
+            <button id="btnVoltarModal">Voltar</button>
+            <button id="btnConfirmar">Confirmar pedido</button>
+            </div>
+
+        </div>
+
+        <div id="passoPagamento" style="display:none">
+            <h2>Pagamento</h2>
+            <p>Total: <div id="valor-total"></div></p>
+            <p>Forma de pagamento: <strong id="formaEscolhida"></strong></p>
+            <p>Status: <strong id="statusPagamento">PENDENTE</strong></p>
+            <div class="modal-botoes">
+                <button id="btnJaPaguei">Já paguei</button>
+                <button id="btnConcluir"  style="display: none;">Concluir</button>
+            </div>
+        </div>
+
+        
+    </div>
+    </div>
+
+    <script>
+    //calculat o valor total quando a página carregar
+    document.addEventListener('DOMContentLoaded', function() {
+    calcularTotal();
+    });
+
+    //finalizar compra
+    const modal = document.getElementById('modalFinalizar');
+
+    document.getElementById('btnFinalizar').addEventListener('click', function () {
+        modal.classList.add('aberto');
+    });
+
+    //btn voltar
+    document.getElementById('btnVoltarModal').addEventListener('click', function () {
+        modal.classList.remove('aberto');
+    });
+
+    //btn confirmar compra
+    document.getElementById('btnConfirmar').addEventListener('click', function (){
+        let telaPedido = document.getElementById('passoPedido');
+        let telaPagamento = document.getElementById('passoPagamento');
+        let selectPagamento = document.getElementById('pagamento');
+        let formaEscolhida = document.getElementById('formaEscolhida');
+
+        telaPedido.style.display='none';
+        telaPagamento.style.display='block';
+
+        
+        formaEscolhida.textContent = selectPagamento.options[selectPagamento.selectedIndex].text;
+            })
+
+        document.getElementById('btnJaPaguei').addEventListener('click', function () {
+            document.getElementById('statusPagamento').textContent = 'PAGO';
+            document.getElementById('btnConcluir').style.display = 'inline-block';
+            this.disabled = true;
+            });
+
+        document.getElementById('btnConcluir').addEventListener('click', function () {
+            modal.classList.remove('aberto');
+
+            document.getElementById('passoPedido').style.display = 'block';
+            document.getElementById('passoPagamento').style.display = 'none';
+            document.getElementById('statusPagamento').textContent = 'PENDENTE';
+            document.getElementById('btnJaPaguei').disabled = false;
+            this.style.display = 'none';
+        });
+
+        //Botões de add e rmv
+
+        const botoesAdd = document.querySelectorAll('.btn-add');
+        const botoesRmv = document.querySelectorAll('.btn-rmv');
+
+        botoesAdd.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const linha = this.closest('tr');
+                const quantidade = linha.querySelector('.qtd');
+
+                quantidade.innerText = Number(quantidade.innerText) + 1;
+
+                calcularTotal();
+            });
+        });
+
+        botoesRmv.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const linha = this.closest('tr');
+                const quantidade = linha.querySelector('.qtd');
+
+                if (Number(quantidade.innerText) > 0) {
+                    quantidade.innerText = Number(quantidade.innerText) - 1;
+                }
+
+                calcularTotal();
+            });
+        });
+
+        //função total
+
+        function calcularTotal() {
+    const linhas = document.querySelectorAll('#carrinho tbody tr');
+    let total = 0;
+
+    linhas.forEach(linha => {
+        const preco = Number(
+            linha.cells[1].innerText.replace('R$', '').replace(',', '.').trim()
+        );
+
+        const quantidade = Number(linha.querySelector('.qtd').innerText);
+
+        total += preco * quantidade;
+    });
+
+    const totalFormatado = total.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    document.getElementById('total').innerText = totalFormatado;
+    document.getElementById('valor-total').innerText = totalFormatado;
+}
+
+calcularTotal();
+
+
+    
+
+</script>
+</body>
+</html>
