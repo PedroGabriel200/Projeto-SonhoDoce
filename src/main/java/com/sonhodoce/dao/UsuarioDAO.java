@@ -10,9 +10,9 @@ import java.util.Optional;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
-    private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-    private String usuario_db = "root";
-    private String senha_db = "1234";
+    protected static String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
+    protected static String usuario_db = "root";
+    protected static String senha_db = "1234";
 
     private final ClienteDAO clienteDAO = new ClienteDAO();
     private final FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
@@ -197,10 +197,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
     private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
-
         @Override
         public void salvar(Telefone telefone){
             salvar(telefone, telefone.getId_usuario());
@@ -324,9 +320,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     }
 
     private static class EnderecoDAO implements IDAO<Endereco, Long>{
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
 
         @Override
         public void salvar(Endereco endereco){
@@ -453,9 +446,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     }
 
     private static class ClienteDAO implements IDAO<Cliente, Long>{
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
 
         @Override
         public void salvar(Cliente cliente){
@@ -581,9 +571,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
 
         @Override
         public void salvar(Funcionario funcionario){
