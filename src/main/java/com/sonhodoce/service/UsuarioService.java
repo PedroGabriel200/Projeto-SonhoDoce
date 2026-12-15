@@ -1,6 +1,7 @@
 package com.sonhodoce.service;
 
-import com.sonhodoce.model.Usuario;
+import com.sonhodoce.facade.Fachada;
+import com.sonhodoce.model.*;
 import com.sonhodoce.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
@@ -82,4 +83,40 @@ public class UsuarioService implements IService<Usuario, Long> {
         usuario.setSenhaHash(encoder.encode(senhaPura));
         return salvar(usuario);
     }
+
+    public Usuario cadastrar(Fachada.UsuarioCadastroDTO dto) {
+        Usuario usuario = converter(dto);
+        return cadastrar(usuario, dto.senha());  // o método que já gera o hash
+    }
+
+    private Usuario converter(Fachada.UsuarioCadastroDTO dto){
+        if (dto == null || dto.tipo() == null) {
+            throw new IllegalArgumentException("O tipo do usuário é obrigatório");
+        }
+        Usuario usuario;
+        if (dto.tipo() == Fachada.TipoUsuario.CLIENTE) {
+            usuario = new Cliente(0, dto.nome(), dto.cpf(), dto.dataNascimento(),
+                    dto.email(), null, true, dto.fidelizado());
+        } else {
+            if (dto.cargo() == null || dto.cargo().isBlank()) {
+                throw new IllegalArgumentException("O cargo é obrigatório para funcionário");
+            }
+            if (dto.nivelAcesso() == null) {
+                throw new IllegalArgumentException("O nível de acesso é obrigatório para funcionário");
+            }
+            usuario = new Funcionario(0, dto.nome(), dto.cpf(), dto.dataNascimento(), dto.email(), null, true, dto.cargo(), dto.nivelAcesso());
+        }
+        if (dto.telefones() != null) {
+            for (Fachada.TelefoneDTO telefoneDTO : dto.telefones()) {
+                usuario.getTelefones().add(new Telefone(0, telefoneDTO.ddd(), telefoneDTO.numero(), telefoneDTO.tipo(), 0));
+            }
+        }
+        if (dto.enderecos() != null) {
+            for (Fachada.EnderecoDTO enderecoDTO : dto.enderecos()) {
+                usuario.getEnderecos().add(new Endereco(0, enderecoDTO.logradouro(), enderecoDTO.numeroCasa(), enderecoDTO.bairro(), enderecoDTO.cidade(), enderecoDTO.estado(), 0));
+            }
+        }
+        return usuario;
+    }
+
 }

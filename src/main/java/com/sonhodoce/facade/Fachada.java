@@ -18,10 +18,10 @@ public class Fachada {
     private final UsuarioService usuarioService;
     private final ProdutoService produtoService;
 
-    private enum TipoUsuario { CLIENTE, FUNCIONARIO }
-    private record TelefoneDTO(String ddd, String numero, String tipo) {}
-    private record EnderecoDTO(String logradouro, String numeroCasa, String bairro, String cidade, String estado) {}
-    private record UsuarioCadastroDTO(
+    public enum TipoUsuario { CLIENTE, FUNCIONARIO }
+    public record TelefoneDTO(String ddd, String numero, String tipo) {}
+    public record EnderecoDTO(String logradouro, String numeroCasa, String bairro, String cidade, String estado) {}
+    public record UsuarioCadastroDTO(
             TipoUsuario tipo,
             String nome,
             String cpf,
@@ -44,7 +44,7 @@ public class Fachada {
         this.produtoService = produtoService;
     }
 
-    public Usuario cadastrarUsuario(Usuario usuario, String senhaPura) {
-        return usuarioService.cadastrar(usuario, senhaPura);
+    public Usuario cadastrarUsuario(UsuarioCadastroDTO dto) {
+        return usuarioService.cadastrar(dto);
     }
 }
