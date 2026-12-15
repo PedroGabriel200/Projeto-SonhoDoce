@@ -45,4 +45,25 @@ public class UsuarioService implements IService<Usuario, Long> {
         validarId(id);
         usuarioRepository.deletar(id);
     }
+
+    private void validar(Usuario usuario){
+        if(usuario == null){
+            throw new IllegalArgumentException("Não é permitido usuario nulo");
+        }
+        if(usuario.getNome() == null || usuario.getNome().isBlank()){
+            throw new IllegalArgumentException("Não é permitido nome vazio");
+        }
+        if(usuario.getCpf() == null || usuario.getCpf().isBlank()){
+            throw new IllegalArgumentException("Não é permitido cpf vazio");
+        }
+        if(usuario.getEmail() == null || usuario.getEmail().isBlank()){
+            throw new IllegalArgumentException("Não é permitido email vazio");
+        }
+        if(usuario.getSenhaHash() == null || usuario.getSenhaHash().isBlank()){
+            throw new IllegalArgumentException("Não é permitido senha vazia");
+        }
+        if(usuario.getDataNascimento() == null || usuario.getDataNascimento().isBlank()){
+            throw new IllegalArgumentException("Não é permitido data de nascimento vazia");
+        }
+    }
 }
