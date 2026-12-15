@@ -2,10 +2,14 @@ package com.sonhodoce.facade;
 
 import com.sonhodoce.model.NivelAcesso;
 import com.sonhodoce.model.Usuario;
+import com.sonhodoce.model.Pagamento;
 import com.sonhodoce.service.PagamentoService;
 import com.sonhodoce.service.PedidoService;
 import com.sonhodoce.service.ProdutoService;
 import com.sonhodoce.service.UsuarioService;
+
+import java.util.Optional;
+
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -36,9 +40,9 @@ public class Fachada {
     public record LoginDTO(String email, String senha) {}
 
     public Fachada(PedidoService pedidoService,
-                   PagamentoService pagamentoService,
-                   UsuarioService usuarioService,
-                   ProdutoService produtoService) {
+            PagamentoService pagamentoService,
+            UsuarioService usuarioService,
+            ProdutoService produtoService) {
         this.pedidoService = pedidoService;
         this.pagamentoService = pagamentoService;
         this.usuarioService = usuarioService;
@@ -52,4 +56,23 @@ public class Fachada {
     public Usuario login(LoginDTO dto) {
         return usuarioService.login(dto.email(), dto.senha());
     }
+    // pagamento
+
+    // criar pagamento
+    public Pagamento criarPagamento(Pagamento pagamento) {
+
+        return pagamentoService.salvar(pagamento);
+    }
+
+    // confirmar pagamento
+    public Pagamento confirmarPagamento(Long id) {
+
+        return pagamentoService.confirmarPagamento(id);
+    }
+
+    // buscar pagamento
+    public Optional<Pagamento> buscarPagamento(Long id) {
+        return pagamentoService.buscarPorId(id);
+    }
+
 }
