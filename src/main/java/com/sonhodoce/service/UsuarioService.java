@@ -4,6 +4,7 @@ import com.sonhodoce.model.Usuario;
 import com.sonhodoce.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -25,5 +26,10 @@ public class UsuarioService implements IService<Usuario, Long> {
     public Optional<Usuario> buscarPorId(Long id) {
         validarId(id);
         return usuarioRepository.buscarPorId(id);
+    }
+
+    @Override
+    public List<Usuario> listarTodos() {
+        return usuarioRepository.listarTodos();
     }
 }
