@@ -10,9 +10,9 @@ import java.util.Optional;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
-    protected static String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-    protected static String usuario_db = "root";
-    protected static String senha_db = "1234";
+    protected static String url = "jdbc:postgresql://127.0.0.1:5432/sonhodoce";
+    protected static String usuario_db = "admdoce";
+    protected static String senha_db = "admdoce";
 
     private final ClienteDAO clienteDAO = new ClienteDAO();
     private final FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
