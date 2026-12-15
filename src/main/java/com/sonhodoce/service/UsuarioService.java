@@ -6,11 +6,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Service
 public class UsuarioService implements IService<Usuario, Long> {
 
     private final UsuarioRepository usuarioRepository;
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
     public UsuarioService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
@@ -71,5 +73,13 @@ public class UsuarioService implements IService<Usuario, Long> {
         if (id == null || id <= 0) {
             throw new IllegalArgumentException("O id informado é inválido");
         }
+    }
+
+    public Usuario cadastrar(Usuario usuario, String senhaPura){
+        if(senhaPura == null || senhaPura.length() < 8){
+            throw new IllegalArgumentException("Não é permitido senha menor que 8 caracteres");
+        }
+        usuario.setSenhaHash(encoder.encode(senhaPura));
+        return salvar(usuario);
     }
 }
