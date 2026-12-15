@@ -214,6 +214,12 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 statement.setString(3, telefone.getTipo());
                 statement.setInt(4, usuario_id);
                 statement.executeUpdate();
+
+                telefone.setId_usuario(usuario_id);
+                ResultSet resultSet = statement.getGeneratedKeys();
+                if(resultSet.next()){
+                    telefone.setId(resultSet.getInt(1));
+                }
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
             }
