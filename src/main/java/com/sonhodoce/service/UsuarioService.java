@@ -86,7 +86,7 @@ public class UsuarioService implements IService<Usuario, Long> {
 
     public Usuario cadastrar(Fachada.UsuarioCadastroDTO dto) {
         Usuario usuario = converter(dto);
-        return cadastrar(usuario, dto.senha());  // o método que já gera o hash
+        return cadastrar(usuario, dto.senha());  // o métod0 que já gera o hash
     }
 
     private Usuario converter(Fachada.UsuarioCadastroDTO dto){
