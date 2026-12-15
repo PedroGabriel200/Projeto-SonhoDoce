@@ -12,4 +12,10 @@ public class UsuarioService implements IService<Usuario, Long> {
     public UsuarioService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
+
+    @Override
+    public Usuario salvar(Usuario usuario) {
+        validar(usuario);
+        return usuarioRepository.salvar(usuario);
+    }
 }
