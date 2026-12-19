@@ -10,9 +10,9 @@ import java.util.Optional;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
-    private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-    private String usuario_db = "root";
-    private String senha_db = "1234";
+    protected static String url = "jdbc:postgresql://127.0.0.1:5432/sonhodoce";
+    protected static String usuario_db = "admdoce";
+    protected static String senha_db = "admdoce";
 
     private final ClienteDAO clienteDAO = new ClienteDAO();
     private final FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
@@ -37,6 +37,13 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             if(resultSet.next()){
                 int idGerado = resultSet.getInt(1);
                 usuario.setId(idGerado);
+
+                if(usuario instanceof Cliente){
+                    clienteDAO.salvar((Cliente) usuario);
+                } else if(usuario instanceof Funcionario){
+                    funcionarioDAO.salvar((Funcionario) usuario);
+                }
+
                 TelefoneDAO telefoneDAO = new TelefoneDAO();
                 for(Telefone telefone : usuario.getTelefones()){
                     telefoneDAO.salvar(telefone, idGerado);
@@ -172,11 +179,23 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
     }
 
-    private static class TelefoneDAO implements IDAO<Telefone, Long>{
+    public Optional<Usuario> buscarPorEmail(String email){
+        String sql = "SELECT id FROM usuario WHERE email = ?";
+        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            PreparedStatement statement = conexao.prepareStatement(sql)){
+            statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
 
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
+            if(!resultSet.next()){
+                return Optional.empty();
+            }
+            return buscarPorId(resultSet.getInt("id"));
+        } catch (SQLException e) {
+            throw new RuntimeException("Ocorreu um erro ao buscar o usuário por e-mail:" + e.getMessage());
+        }
+    }
+
+    private static class TelefoneDAO implements IDAO<Telefone, Long>{
 
         @Override
         public void salvar(Telefone telefone){
@@ -191,6 +210,12 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 statement.setString(3, telefone.getTipo());
                 statement.setInt(4, usuario_id);
                 statement.executeUpdate();
+
+                telefone.setId_usuario(usuario_id);
+                ResultSet resultSet = statement.getGeneratedKeys();
+                if(resultSet.next()){
+                    telefone.setId(resultSet.getInt(1));
+                }
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o telefone:" + e.getMessage());
             }
@@ -295,9 +320,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     }
 
     private static class EnderecoDAO implements IDAO<Endereco, Long>{
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
 
         @Override
         public void salvar(Endereco endereco){
@@ -314,6 +336,12 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 statement.setString(5, endereco.getEstado());
                 statement.setInt(6, usuario_id);
                 statement.executeUpdate();
+
+                endereco.setUsuario_id(usuario_id);
+                ResultSet resultSet = statement.getGeneratedKeys();
+                if(resultSet.next()){
+                    endereco.setId(resultSet.getInt(1));
+                }
             } catch (SQLException e) {
                 throw new RuntimeException("Ocorreu um erro ao salvar o endereco:" + e.getMessage());
             }
@@ -418,9 +446,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     }
 
     private static class ClienteDAO implements IDAO<Cliente, Long>{
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
 
         @Override
         public void salvar(Cliente cliente){
@@ -546,9 +571,6 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     }
 
     private static class FuncionarioDAO implements IDAO<Funcionario, Long>{
-        private String url = "jdbc:mysql://127.0.0.1:3306/?user=root";
-        private String usuario_db = "root";
-        private String senha_db = "1234";
 
         @Override
         public void salvar(Funcionario funcionario){
