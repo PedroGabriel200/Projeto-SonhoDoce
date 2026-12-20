@@ -18,5 +18,24 @@ public class ClienteDAO{
                     SELECT id, ? FROM novo_usuario;
                 COMMIT;
                 """;
+        try (Connection conexao = connectionFactory.getConnection()){
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql)) {
+                statement.setString(1, cliente.getNome());
+                statement.setString(2, cliente.getCpf());
+                statement.setDate(3, java.sql.Date.valueOf(cliente.getDataNascimento()));
+                statement.setString(4, cliente.getEmail());
+                statement.setString(5, cliente.getSenhaHash());
+                statement.setBoolean(6, cliente.isAtivo());
+                statement.setBoolean(7, cliente.isFidelizado());
+                statement.executeUpdate();
+                conexao.commit();
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao inserir cliente: " + e.getMessage(), e);
+        }
     }
 }
