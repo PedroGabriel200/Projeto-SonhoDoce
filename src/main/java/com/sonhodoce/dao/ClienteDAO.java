@@ -3,6 +3,10 @@ package com.sonhodoce.dao;
 import com.sonhodoce.model.Cliente;
 
 public class ClienteDAO{
+    private final ConnectionFactory connectionFactory;
+    public ClienteDAO(ConnectionFactory connectionFactory){
+        this.connectionFactory = connectionFactory;
+    }
     public void cadastrarCliente(Cliente cliente){
         String sql = """
                 BEGIN;
