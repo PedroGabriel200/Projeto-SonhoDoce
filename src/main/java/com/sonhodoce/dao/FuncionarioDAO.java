@@ -17,7 +17,7 @@ public class FuncionarioDAO {
                         INSERT INTO usuario (nome, cpf, dataNascimento, email, senhaHash, ativo) VALUES (?,?,?,?,?,?)
                         RETURNING id
                     )
-                    INSERT INTO funcionario (id, cargo, nivelAcesso)
+                    INSERT INTO funcionario (usuario_id, cargo, nivelAcesso)
                     SELECT id, ?, ? FROM novo_usuario;
                 """;
         try (Connection conexao = connectionFactory.getConnection()){
