@@ -1,6 +1,7 @@
 package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Cliente;
+import java.sql.*;
 
 public class ClienteDAO{
     private final ConnectionFactory connectionFactory;
