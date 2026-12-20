@@ -1,128 +1,187 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sonho Doce – Cadastro de cliente</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonho Doce - Cadastro de Cliente</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <style>
-        :root {
-            --bg: #eef3ef;
-            --surface: #ffffff;
-            --ink: #1f2b33;
-            --muted: #5d6b73;
-            --line: #c5d0c9;
-            --accent: #8a2e4d;
-            --accent-ink: #ffffff;
-            --ok: #1f6b45;
-            --err: #a3262a;
-            color-scheme: light dark;
+        @import url('https://fonts.googleapis.com/css2?family=Pompiere&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Pompiere&display=swap');
+
+        *{
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #14201b;
-                --surface: #1c2a24;
-                --ink: #e8efea;
-                --muted: #9fb0a6;
-                --line: #37483f;
-                --accent: #e08aa6;
-                --accent-ink: #2a0f19;
-                --ok: #7fd6a4;
-                --err: #ff9b9b;
-            }
+        :root{
+            /*Cores do Projeto*/
+            --cor00: #fff0f3;
+            --cor01: #ffccd5;
+            --cor02: #ffb3c1;
+            --cor03: #ff8fa3;
+            --cor04: #ff758f;
+            --cor05: #ff4d6d;
+            --cor06: #c9184a;
+            --cor07: #a4133c;
+            --cor08: #800f2f;
+            --cor09: #590d22;
         }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 24px 16px;
-            background: var(--bg);
-            color: var(--ink);
-            font-family: "Bricolage Grotesque", system-ui, sans-serif;
+
+        body, html{
+            background-image: linear-gradient(16deg, var(--cor02), var(--cor03), var(--cor04));
+            background-attachment: fixed;
+            padding: 20px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
         }
-        main {
-            width: 100%;
-            max-width: 460px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: 32px 28px;
+
+        main{
+            background-color: var(--cor00);
+            height: fit-content;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px 30px 30px 30px;
+            border-radius: 10px;
+            color: var(--cor09);
         }
-        h1 { margin: 0 0 4px; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
-        p.sub { margin: 0 0 24px; color: var(--muted); }
-        label { display: block; margin-bottom: 16px; font-weight: 600; font-size: .95rem; }
-        input {
+
+        h1{
+            font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 40px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        h2{
+            font-size: 26px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        p.sub{
+            text-align: center;
+            font-size: 19px;
+            color: var(--cor07);
+            margin-bottom: 10px;
+        }
+
+        label{
             display: block;
-            width: 100%;
-            margin-top: 6px;
-            padding: 10px 12px;
-            font: inherit;
-            color: var(--ink);
-            background: transparent;
-            border: 1px solid var(--line);
-            border-radius: 4px;
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 14px;
+            margin-bottom: 2px;
         }
-        input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
-        button {
+
+        input{
+            height: 36px;
             width: 100%;
-            padding: 12px;
-            font: inherit;
-            font-weight: 800;
-            color: var(--accent-ink);
-            background: var(--accent);
-            border: 0;
-            border-radius: 4px;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-family: sans-serif;
+            font-size: 18px;
+            border: 2px solid var(--cor09);
+            color: var(--cor09);
+            background-color: #fff;
+        }
+
+        input::placeholder{
+            color: var(--cor04);
+            opacity: 1;
+        }
+
+        input:focus{
+            outline: 3px solid var(--cor05);
+        }
+
+        .row{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 420px){
+            .row{ grid-template-columns: 1fr; }
+        }
+
+        button{
+            margin-top: 30px;
+            height: 46px;
+            width: 100%;
+            border-radius: 20px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: #fff;
+            font-size: 26px;
+            font-weight: 600;
+            background-color: var(--cor06);
+            border: 2px solid var(--cor09);
             cursor: pointer;
         }
-        button:disabled { opacity: .6; cursor: wait; }
-        #mensagem { min-height: 1.4em; margin: 16px 0 0; font-weight: 600; }
-        #mensagem.ok { color: var(--ok); }
-        #mensagem.erro { color: var(--err); }
+
+        button:hover{
+            background-color: var(--cor07);
+        }
+        button:active{
+            background-color: var(--cor08);
+        }
+        button:disabled{
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #mensagem{
+            text-align: center;
+            font-size: 22px;
+            min-height: 28px;
+            margin-top: 18px;
+        }
+        #mensagem.erro{
+            color: var(--cor08);
+        }
+        #mensagem.ok{
+            color: #1f6b45;
+        }
     </style>
 </head>
 <body>
+
 <main>
-    <h1>Criar conta</h1>
+    <h1>Sonho Doce</h1>
+    <h2>Criar conta</h2>
     <p class="sub">Preencha os dados para se cadastrar como cliente.</p>
 
     <form id="form-cliente" novalidate>
-        <label>Nome completo
-            <input type="text" name="nome" autocomplete="name" required maxlength="100">
-        </label>
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" autocomplete="name" required maxlength="100">
 
         <div class="row">
-            <label>CPF
-                <input type="text" name="cpf" inputmode="numeric" placeholder="somente números" required maxlength="11" pattern="\d{11}">
-            </label>
-            <label>Data de nascimento
-                <input type="date" name="dataNascimento" required>
-            </label>
+            <div>
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" inputmode="numeric" placeholder="somente números" required maxlength="11" pattern="\d{11}">
+            </div>
+            <div>
+                <label for="nascimento">Data de nascimento</label>
+                <input type="date" id="nascimento" required>
+            </div>
         </div>
 
-        <label>E-mail
-            <input type="email" name="email" autocomplete="email" required maxlength="100">
-        </label>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" autocomplete="email" required maxlength="80">
 
-        <label>Senha
-            <input type="password" name="senha" autocomplete="new-password" required minlength="6">
-        </label>
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" autocomplete="new-password" required minlength="6" placeholder="mínimo de 6 caracteres">
 
-        <button type="submit" id="botao">Cadastrar</button>
+        <button type="submit" id="cadastrar">Cadastrar</button>
         <p id="mensagem" role="status" aria-live="polite"></p>
     </form>
 </main>
 
 <script>
-    // Endereço do seu backend. Ajuste conforme onde o servidor Java estiver rodando.
+    // Endereço do backend. Ajuste se o servidor estiver em outra porta ou máquina.
     const API_URL = "http://localhost:8080/api/clientes";
 
     const form = document.getElementById("form-cliente");
-    const botao = document.getElementById("botao");
+    const botao = document.getElementById("cadastrar");
     const mensagem = document.getElementById("mensagem");
 
     function mostrar(texto, tipo) {
@@ -130,7 +189,7 @@
         mensagem.className = tipo;
     }
 
-    form.addEventListener("submit", async (evento) => {
+    form.addEventListener("submit", async function (evento) {
         evento.preventDefault();
 
         if (!form.checkValidity()) {
@@ -138,13 +197,13 @@
             return;
         }
 
-        // Os nomes dos campos devem ser iguais aos atributos do seu DTO em Java.
+        // Os nomes dos campos devem ser iguais aos do CadastroClienteDTO.
         const dados = {
-            nome: form.nome.value.trim(),
-            cpf: form.cpf.value.trim(),
-            dataNascimento: form.dataNascimento.value, // formato yyyy-MM-dd
-            email: form.email.value.trim().toLowerCase(),
-            senha: form.senha.value
+            nome: document.getElementById("nome").value.trim(),
+            cpf: document.getElementById("cpf").value.trim(),
+            dataNascimento: document.getElementById("nascimento").value, // yyyy-MM-dd
+            email: document.getElementById("email").value.trim().toLowerCase(),
+            senha: document.getElementById("senha").value
         };
 
         botao.disabled = true;
@@ -171,5 +230,6 @@
         }
     });
 </script>
+
 </body>
 </html>
