@@ -1,9 +1,12 @@
 package com.sonhodoce.repository;
 
 import com.sonhodoce.dao.ClienteDAO;
-import com.sonhodoce.dao.UsuarioDAO;
 import com.sonhodoce.model.Cliente;
+import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
+@Repository
 public class ClienteRepository {
     private final ClienteDAO clienteDAO;
 

@@ -1,9 +1,12 @@
 package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Cliente;
+import org.springframework.stereotype.Component;
+
 import java.sql.*;
 import java.util.Optional;
 
+@Component
 public class ClienteDAO{
     private final ConnectionFactory connectionFactory;
     public ClienteDAO(ConnectionFactory connectionFactory){
