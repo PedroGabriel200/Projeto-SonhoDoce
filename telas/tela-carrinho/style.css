@@ -1,0 +1,234 @@
+@charset 'utf-8';
+
+*{
+    padding: 0px;
+    margin: 0px;
+}
+:root{
+    /*Cores do Projeto*/
+    --cor00: #fff0f3;
+    --cor01: #ffccd5;
+    --cor02: #ffb3c1;
+    --cor03: #ff8fa3;
+    --cor04: #ff758f;
+    --cor05: #ff4d6d;
+    --cor06: #c9184a;
+    --cor07: #a4133c;
+    --cor08: #800f2f;
+    --cor09: #590d22;
+    --cor10: #f4d6de;
+    --cor11: #ccc;
+
+    /*Fontes*/
+    .emilys-candy-regular {
+    font-family: "Emilys Candy", serif;
+    font-weight: 400;
+    font-style: normal;
+    }
+
+    .pompiere-regular {
+    font-family: "Pompiere", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    }
+
+}
+
+body, html{
+    background-image:linear-gradient(16deg, var(--cor02), var(--cor03), var(--cor04));
+    background-attachment: fixed;  
+}
+
+#inicio{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    background-color: var(--cor00);
+    text-align: center; 
+    align-items: center;
+    padding: 5px 30px;
+    margin-bottom: 10px;
+}
+
+main{
+    background-color: white;
+    height: fit-content;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--cor09);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+main > div{
+    margin: auto;
+    padding: 5px;
+    margin: 0px auto; 
+}
+
+h1{
+    font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 40px;
+    text-align: center;
+    color: var(--cor09);
+}
+
+input{
+    text-indent: 10px;
+    height: 30px;
+    width: 360px;
+    border-radius: 20px;
+    padding: 5px;
+    margin: 20px auto;
+    font-family:Pompiere, Verdana, Geneva, Tahoma, sans-serif; 
+    color: var(--cor09); 
+    font-size: 25px;
+    font-weight: 600;
+    border: 2px solid var(--cor09);
+}
+
+button{
+    height: 40px;
+    max-width: fit-content;
+    padding: 10px;
+    border-radius: 20px;
+    font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--cor09);
+    font-size: 25px;
+    font-weight: 600;
+    background-color: var(--cor01);
+    color: var(--cor09);
+    border: 2px solid var(--cor09);
+}
+
+
+
+button:hover{
+    background-color: var(--cor04);
+}
+button:active{
+    background-color: var(--cor06);
+}
+
+#carrinho{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#carrinho th,
+#carrinho td{
+    padding: 15px;
+    text-align: center;
+}
+
+#carrinho th{
+    background-color: var(--cor10);
+    color: var(--cor09);
+    width: fit-content;
+}
+
+
+#carrinho tr{
+    border-bottom: 1px solid var(--cor11);
+}
+
+footer{
+    display: flex;
+    justify-content: flex-end;
+    background-color: var(--cor00);
+    height: fit-content;
+    max-width: 900px;
+    margin: 10px auto;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--cor09);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+footer > button{
+    margin: 0px 50px;
+}
+
+#busca-produto{
+    text-align: center;
+    height: fit-content;
+}
+
+/*finalizar compra*/
+
+.modal{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(89, 13, 34, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal.aberto{
+    display: flex;
+}
+
+.modal-caixa{
+    background-color: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--cor09);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.modal-caixa h2{
+    font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+    margin-bottom: 10px;
+}
+
+.modal-caixa label{
+    display: block;
+    margin-top: 10px;
+}
+
+.modal-caixa select,
+.modal-caixa input{
+    width: 100%;
+    height: 40px;
+    margin: 5px 0;
+    border-radius: 20px;
+    border: 2px solid var(--cor09);
+    font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cor09);
+    padding: 5px 10px;
+    box-sizing: border-box;
+}
+
+.modal-botoes{
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+.modal label{
+    color: #370614;
+}
+
+#entrega > option{
+    font-weight: 600;
+}
+
+#pagamento > option{
+    font-weight: 600;
+}
+#titulo-finalizar{
+    text-align: center;
+}
