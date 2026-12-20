@@ -2,6 +2,7 @@ package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Cliente;
 import java.sql.*;
+import java.util.Optional;
 
 public class ClienteDAO{
     private final ConnectionFactory connectionFactory;
@@ -35,6 +36,37 @@ public class ClienteDAO{
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inserir cliente: " + e.getMessage(), e);
+        }
+    }
+
+    public Optional<Cliente> buscarClientePorEmail(String email){
+        String sql = """
+                    SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo, 
+                    c.fidelizado
+                    FROM usuario u
+                    JOIN cliente c ON c.usuario_id = u.id
+                    WHERE u.email = ?
+                """;
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql)){
+                statement.setString(1, email);
+                ResultSet resultSet = statement.executeQuery();
+                if(resultSet.next()){
+                    Cliente cliente = new Cliente(
+                            resultSet.getInt("id"),
+                            resultSet.getString("nome"),
+                            resultSet.getString("cpf"),
+                            String.valueOf(resultSet.getDate("dataNascimento")),
+                            resultSet.getString("email"),
+                            resultSet.getString("senhaHash"),
+                            resultSet.getBoolean("ativo"),
+                            resultSet.getBoolean("fidelizado"));
+                    return Optional.of(cliente);
+                } else {
+                    return Optional.empty();
+                }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar cliente por email: " + e.getMessage(), e);
         }
     }
 }
