@@ -1,12 +1,10 @@
 package com.sonhodoce.facade;
 
+import com.sonhodoce.dto.CadastroClienteDTO;
 import com.sonhodoce.model.NivelAcesso;
 import com.sonhodoce.model.Usuario;
 import com.sonhodoce.model.Pagamento;
-import com.sonhodoce.service.PagamentoService;
-import com.sonhodoce.service.PedidoService;
-import com.sonhodoce.service.ProdutoService;
-import com.sonhodoce.service.UsuarioService;
+import com.sonhodoce.service.*;
 
 import java.util.Optional;
 
@@ -21,6 +19,7 @@ public class Fachada {
     private final PagamentoService pagamentoService;
     private final UsuarioService usuarioService;
     private final ProdutoService produtoService;
+    private final ClienteService clienteService;
 
     public enum TipoUsuario { CLIENTE, FUNCIONARIO }
     public record TelefoneDTO(String ddd, String numero, String tipo) {}
@@ -73,6 +72,10 @@ public class Fachada {
     // buscar pagamento
     public Optional<Pagamento> buscarPagamento(Long id) {
         return pagamentoService.buscarPorId(id);
+    }
+
+    public void cadastrarCliente(CadastroClienteDTO dto){
+        clienteService.cadastrar(dto);
     }
 
 }
