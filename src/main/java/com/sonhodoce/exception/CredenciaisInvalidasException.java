@@ -1,5 +1,7 @@
 package com.sonhodoce.exception;
 
-public class CredenciaisInvalidasException {
-
+public class CredenciaisInvalidasException extends RuntimeException{
+    public CredenciaisInvalidasException() {
+        super("E-mail ou senha inválidos");
+    }
 }

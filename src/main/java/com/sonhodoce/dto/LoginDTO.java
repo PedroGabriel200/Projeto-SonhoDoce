@@ -1,4 +1,4 @@
 package com.sonhodoce.dto;
 
-public record LoginDTO() {
+public record LoginDTO(String email, String senha) {
 }
