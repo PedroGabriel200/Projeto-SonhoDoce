@@ -13,4 +13,8 @@ public class FuncionarioRepository {
     public void cadastrar(Funcionario funcionario){
         funcionarioDAO.cadastrarFuncionario(funcionario);
     }
+
+    public Optional<Funcionario> buscarPorEmail(String email) {
+        return funcionarioDAO.buscarFuncionarioPorEmail(email);
+    }
 }
