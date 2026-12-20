@@ -78,4 +78,7 @@ public class Fachada {
         clienteService.cadastrar(dto);
     }
 
+    public void cadastrarFuncionario(CadastroFuncionarioDTO dto){
+        funcionarioService.cadastrar(dto);
+    }
 }
