@@ -14,4 +14,8 @@ public class ClienteRepository {
     public void cadastrar(Cliente cliente){
         clienteDAO.cadastrarCliente(cliente);
     }
+
+    public Optional<Cliente> buscarPorEmail(String email) {
+        return clienteDAO.buscarClientePorEmail(email);
+    }
 }
