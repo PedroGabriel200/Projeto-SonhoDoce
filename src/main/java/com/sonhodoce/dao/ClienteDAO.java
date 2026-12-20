@@ -14,7 +14,7 @@ public class ClienteDAO{
                         INSERT INTO usuario (nome, cpf, dataNascimento, email, senhaHash, ativo) VALUES (?,?,?,?,?,?)
                         RETURNING id
                     )
-                    INSERT INTO cliente (id, fidelizado)
+                    INSERT INTO cliente (usuario_id, fidelizado)
                     SELECT id, ? FROM novo_usuario;
                 """;
         try (Connection conexao = connectionFactory.getConnection()){
