@@ -2,6 +2,7 @@ package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Funcionario;
 import com.sonhodoce.model.NivelAcesso;
+import org.springframework.stereotype.Component;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
+@Component
 public class FuncionarioDAO {
     private final ConnectionFactory connectionFactory;
     public FuncionarioDAO(ConnectionFactory connectionFactory){
