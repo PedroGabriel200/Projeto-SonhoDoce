@@ -1,10 +1,13 @@
 package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Funcionario;
+import com.sonhodoce.model.NivelAcesso;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Optional;
 
 public class FuncionarioDAO {
     private final ConnectionFactory connectionFactory;
@@ -39,6 +42,39 @@ public class FuncionarioDAO {
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inserir funcionario: " + e.getMessage(), e);
+        }
+    }
+
+    public Optional<Funcionario> buscarFuncionarioPorEmail(String email){
+        String sql = """
+                    SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo, 
+                    f.cargo, f.nivelAcesso
+                    FROM usuario u
+                    JOIN funcionario f ON f.usuario_id = u.id
+                    WHERE u.email = ?
+                """;
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql)){
+            statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
+            if(resultSet.next()){
+                Funcionario funcionario = new Funcionario(
+                        resultSet.getInt("id"),
+                        resultSet.getString("nome"),
+                        resultSet.getString("cpf"),
+                        String.valueOf(resultSet.getDate("dataNascimento")),
+                        resultSet.getString("email"),
+                        resultSet.getString("senhaHash"),
+                        resultSet.getBoolean("ativo"),
+                        resultSet.getString("cargo"),
+                        NivelAcesso.valueOf(resultSet.getString("nivelAcesso"))
+                        );
+                return Optional.of(funcionario);
+            } else {
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar funcionario por email: " + e.getMessage(), e);
         }
     }
 }
