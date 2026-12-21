@@ -83,4 +83,26 @@ public class Fachada {
     public void cadastrarFuncionario(CadastroFuncionarioDTO dto){
         funcionarioService.cadastrar(dto);
     }
+
+    public LoginRespostaDTO login(LoginDTO dto) {
+        Usuario usuario = loginService.realizarLogin(dto.email(), dto.senha());
+        String tipo;
+        String nivel;
+
+        if (usuario instanceof Funcionario) {
+            Funcionario funcionario = (Funcionario) usuario;
+            tipo = "FUNCIONARIO";
+            nivel = funcionario.getNivelAcesso().name();
+        } else {
+            tipo = "CLIENTE";
+            nivel = null;
+        }
+
+        return new LoginRespostaDTO(
+                usuario.getId(),
+                usuario.getNome(),
+                usuario.getEmail(),
+                tipo,
+                nivel);
+    }
 }
