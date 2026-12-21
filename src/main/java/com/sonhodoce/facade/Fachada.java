@@ -1,6 +1,10 @@
 package com.sonhodoce.facade;
 
 import com.sonhodoce.dto.CadastroClienteDTO;
+import com.sonhodoce.dto.CadastroFuncionarioDTO;
+import com.sonhodoce.dto.LoginDTO;
+import com.sonhodoce.dto.LoginRespostaDTO;
+import com.sonhodoce.model.Funcionario;
 import com.sonhodoce.model.NivelAcesso;
 import com.sonhodoce.model.Usuario;
 import com.sonhodoce.model.Pagamento;
