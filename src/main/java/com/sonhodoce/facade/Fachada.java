@@ -89,6 +89,17 @@ public class Fachada {
 //        return pagamentoService.buscarPorId(id);
 //    }
 
+    public ClienteRespostaDTO buscarClientePorId(int id) {
+        Cliente cliente = clienteService.buscarPorId(id);
+        return new ClienteRespostaDTO(
+                cliente.getId(),
+                cliente.getNome(),
+                cliente.getEmail(),
+                cliente.getCpf(),
+                cliente.getDataNascimento(),
+                cliente.isFidelizado());
+    }
+
     public void cadastrarCliente(CadastroClienteDTO dto){
         clienteService.cadastrar(dto);
     }
