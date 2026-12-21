@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonho Doce</title>
+  <link rel="shortcut icon" href="media/favicon.ico" type="image/x-icon">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pompiere&display=swap');
+
+    @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Pompiere&display=swap');
+
+
+    *{
+      padding: 0px;
+      margin: 0px;
+    }
+    :root{
+      /*Cores do Projeto*/
+      --cor00: #fff0f3;
+      --cor01: #ffccd5;
+      --cor02: #ffb3c1;
+      --cor03: #ff8fa3;
+      --cor04: #ff758f;
+      --cor05: #ff4d6d;
+      --cor06: #c9184a;
+      --cor07: #a4133c;
+      --cor08: #800f2f;
+      --cor09: #590d22;
+
+      /*Fontes*/
+      .emilys-candy-regular {
+        font-family: "Emilys Candy", serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .pompiere-regular {
+        font-family: "Pompiere", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+
+    }
+
+    body, html{
+      background-image:linear-gradient(16deg, var(--cor02), var(--cor03), var(--cor04));
+      background-attachment: fixed;
+      font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif !important;
+      color: var(--cor09);
+      font-size: 35px;
+      font-weight: 500;
+
+    }
+
+    #principal{
+      padding: 5px 20px;
+    }
+
+    #inicio{
+      background-color: var(--cor00);
+      text-align: center;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 5px 30px;
+    }
+
+
+    nav{
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      background-color: var(--cor00);
+    }
+
+    nav > a{
+      margin:20px;
+      text-decoration: none;
+      color: var(--cor09);
+      border: 2px dashed var(--cor09);
+      padding: 10px;
+      background-color: var(--cor02);
+      border-radius: 20px;
+    }
+
+    nav > a:hover{
+      background-color: var(--cor04);
+    }
+
+    nav > a:active{
+      background-color: var(--cor07);
+    }
+
+    header, main, footer{
+      max-width: 1200px;
+      margin: 5px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    #titulo-principal{
+      font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+      color: var(--cor08);
+      font-size: 35px;
+      text-align: center;
+    }
+
+    #titulo-principal > p{
+      font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif !important;
+      color: var(--cor09);
+      font-size: 25px;
+      font-weight: 680;
+    }
+
+    button{
+      margin-left: 20px;
+      height: 40px;
+      width: 100px;
+      border-radius: 20px;
+      font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+      color: var(--cor09);
+      font-size: 25px;
+      font-weight: 600;
+      background-color: var(--cor02);
+      color: var(--cor09);
+      border: 2px solid var(--cor09);
+    }
+
+    button:hover{
+      background-color: var(--cor04);
+    }
+    button:active{
+      background-color: var(--cor06);
+    }
+
+    .voltar-produto{
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    input{
+      text-indent: 10px;
+      height: 30px;
+      width: 300px;
+      border-radius: 20px;
+      padding: 5px;
+      margin-left: 20px;
+      font-family:Pompiere, sans-serif;
+      font-size: 30px;
+      font-weight: 550;
+      color: var(--cor09);
+      border: 2px solid var(--cor09);
+    }
+
+
+    #filtro{
+      margin: 100px 0px 50px 0px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center !important;
+
+    }
+
+    #bolos, #tortas, #doces, #salgados{
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      margin-bottom: 50px;
+    }
+
+    .quadro{
+      text-align: center;
+      font-size: 0.8em;
+      font-weight: 500;
+      background-color: var(--cor01);
+      height: 500px;
+      min-width: 300px;
+      width: 350px;
+      margin: 15px auto;
+      padding: 5px;
+      border-radius: 20px;
+    }
+
+
+    #cardapio{
+      text-align: center !important;
+    }
+
+    .descricao{
+      text-align: center;
+    }
+
+    .tipo-produto{
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    #produtos button img{
+      margin-top: 3px;
+    }
+
+    #notificacao {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+
+      background-color: #4CAF50;
+      color: white;
+
+      padding: 15px 25px;
+      border-radius: 10px;
+
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+
+      z-index: 9999;
+    }
+
+    #notificacao.mostrar {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* Produtos carregados pela API: como o Produto não tem foto cadastrada,
+       cada categoria mostra um ícone no lugar da imagem. */
+    .quadro .icone-produto{
+      font-size: 90px;
+      line-height: 1.6;
+    }
+    .quadro h4.preco{
+      font-weight: 700;
+    }
+    #produtos .carregando, #produtos .vazio, #produtos .erro{
+      text-align: center;
+      font-size: 20px;
+      padding: 20px;
+    }
+    #produtos .erro{
+      color: #a4133c;
+    }
+  </style>
+</head>
+<body>
+<section id="inicio">
+
+  <!--Obs: Adicionar lógica no botão para ir em outra página. fazer isso em todos os botões-->
+  <a href="../tela-carrinho/tela-carrinho.html"><button><img src="media/carrinho.png" alt="Carrinho de mercado" width="30px"></button></a>
+
+  <a href="../tela-cliente/tela-cliente.html"><button><img src="media/usuario.png" alt="Usuário genérico" width="25px"></button></a>
+
+  <a href="../tela-login/login.html"><button>Sair</button></a>
+</section>
+<div id="principal">
+  <header>
+    <div id="titulo-principal">
+      <h1>Sonho Doce</h1>
+      <p>Confeitaria Online</p>
+    </div>
+    <section id="filtro">
+      <label for="campo-filtro">Buscar Produto: </label><br>
+      <input type="text" id="campo-filtro">
+
+      <button id="botao-buscar">Buscar</button>
+    </section>
+
+    <h2 id="cardapio">Cardápio</h2>
+    <nav>
+      <a href="#bolos"><strong>Bolos</strong></a>
+      <a href="#tortas"><strong>Tortas</strong></a>
+      <a href="#doces"><strong>Doces</strong></a>
+      <a href="#salgados"><strong>Salgados</strong></a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="produtos">
+      <p class="carregando" id="status-carregamento">Carregando cardápio...</p>
+
+      <h2 class="tipo-produto">Bolos</h2>
+      <section id="bolos"></section><br>
+      <div class="voltar-produto"><a href="#inicio"><button>Início</button></a><br></div>
+
+      <h2 class="tipo-produto">Tortas</h2><br>
+      <section id="tortas"></section><br>
+      <div class="voltar-produto"><a href="#inicio"><button>Início</button></a><br></div>
+
+      <h2 class="tipo-produto">Doces</h2> <p class="descricao">Venda a partir de 20 unidades</p><br>
+      <section id="doces"></section><br>
+      <div class="voltar-produto"><a href="#inicio"><button>Início</button></a><br></div>
+
+      <h2 class="tipo-produto">Salgados</h2> <p class="descricao">Venda a partir de 20 unidades</p><br>
+      <section id="salgados"></section>
+      <div class="voltar-produto"><a href="#inicio"><button>Início</button></a><br></div>
+    </div>
+
+    <div id="notificacao">Produto adicionado ao carrinho</div>
+
+    <script>
+      // Endereço da API. Ajuste se o servidor estiver em outra porta ou máquina.
+      const API_URL = "http://localhost:8080/api/produtos";
+
+      // A tabela produto não guarda imagem, então cada tipo usa um ícone.
+      const ICONE_POR_TIPO = {
+        BOLO: "\ud83c\udf82",
+        TORTA: "\ud83e\udd67",
+        DOCE: "\ud83c\udf6c",
+        SALGADO: "\ud83e\udd5f"
+      };
+
+      const SECAO_POR_TIPO = {
+        BOLO: "bolos",
+        TORTA: "tortas",
+        DOCE: "doces",
+        SALGADO: "salgados"
+      };
+
+      const formatadorPreco = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+      const notificacao = document.getElementById("notificacao");
+      let tempoNotificacao;
+
+      function mostrarNotificacao() {
+        notificacao.classList.add("mostrar");
+        clearTimeout(tempoNotificacao);
+        tempoNotificacao = setTimeout(() => {
+          notificacao.classList.remove("mostrar");
+        }, 2500);
+      }
+
+      function criarCartaoProduto(produto) {
+        const cartao = document.createElement("div");
+        cartao.className = "quadro";
+        cartao.dataset.produtoId = produto.id;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = produto.nome;
+
+        const icone = document.createElement("div");
+        icone.className = "icone-produto";
+        icone.textContent = ICONE_POR_TIPO[produto.tipo] || "\ud83c\udf70";
+
+        const preco = document.createElement("h4");
+        preco.className = "preco";
+        preco.textContent = formatadorPreco.format(produto.valorUnitario);
+
+        const botaoAdicionar = document.createElement("button");
+        const imgAdicionar = document.createElement("img");
+        imgAdicionar.src = "media/add.png";
+        imgAdicionar.alt = "Adicionar";
+        botaoAdicionar.appendChild(imgAdicionar);
+        botaoAdicionar.addEventListener("click", mostrarNotificacao);
+
+        cartao.append(titulo, document.createElement("br"), icone, document.createElement("br"), preco, document.createElement("br"), botaoAdicionar);
+        return cartao;
+      }
+
+      async function carregarProdutos() {
+        const status = document.getElementById("status-carregamento");
+
+        try {
+          const resposta = await fetch(API_URL);
+
+          if (!resposta.ok) {
+            throw new Error("Resposta " + resposta.status);
+          }
+
+          const produtos = await resposta.json();
+
+          if (produtos.length === 0) {
+            status.textContent = "Nenhum produto disponível no momento.";
+            status.className = "vazio";
+            return;
+          }
+
+          status.remove();
+
+          produtos.forEach(function (produto) {
+            const idSecao = SECAO_POR_TIPO[produto.tipo];
+            const secao = idSecao && document.getElementById(idSecao);
+            if (secao) {
+              secao.appendChild(criarCartaoProduto(produto));
+            }
+          });
+        } catch (erro) {
+          status.textContent = "Não foi possível carregar o cardápio. Verifique se o servidor está ligado.";
+          status.className = "erro";
+        }
+      }
+
+      carregarProdutos();
+    </script>
+  </main>
+</div>
+</body>
+</html>
