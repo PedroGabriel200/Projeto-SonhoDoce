@@ -23,4 +23,12 @@ public class ClienteController {
             return ResponseEntity.badRequest().body("Erro ao cadastrar: " + e.getMessage());
         }
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<?> buscarPorId(@PathVariable int id) {
+        try {
+            return ResponseEntity.ok(facade.buscarClientePorId(id));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(e.getMessage());
+        }
+    }
 }
