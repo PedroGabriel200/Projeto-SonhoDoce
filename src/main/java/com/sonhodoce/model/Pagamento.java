@@ -9,18 +9,20 @@ public class Pagamento {
     private BigDecimal valorPago;
     private LocalDate dataPagamento;
     private StatusPagamento status;
+    private int pedidoId;
 
     public Pagamento() {
 
     }
 
     public Pagamento(int id, String formaPagamento, BigDecimal valorPago, LocalDate dataPagamento,
-            StatusPagamento status) {
+            StatusPagamento status, int pedidoId) {
         this.id = id;
         this.formaPagamento = formaPagamento;
         this.valorPago = valorPago;
         this.dataPagamento = dataPagamento;
         this.status = status;
+        this.pedidoId = pedidoId;
     }
 
     public int getId() {
@@ -62,6 +64,12 @@ public class Pagamento {
     public void setStatus(StatusPagamento status) {
         this.status = status;
     }
+
+    public int getPedidoId() {
+        return pedidoId;
+    }
+
+    public void setPedidoId(int pedidoId) {
+        this.pedidoId = pedidoId;
+    }
 }
-
-

@@ -10,9 +10,6 @@ import java.util.Optional;
 
 @Component
 public class UsuarioDAO implements IDAO<Usuario, Long> {
-    protected static String url = "jdbc:postgresql://127.0.0.1:5432/sonhodoce";
-    protected static String usuario_db = "admdoce";
-    protected static String senha_db = "admdoce";
 
     private final ClienteDAO clienteDAO = new ClienteDAO();
     private final FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
@@ -22,7 +19,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     @Override
     public void salvar(Usuario usuario){
         String sql = "INSERT INTO usuario (nome, cpf, dataNascimento, email, senhaHash, ativo) VALUES (?,?,?,?,?,?)";
-        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+        try(Connection conexao = ConexaoBD.getConexao();
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, usuario.getNome());
             statement.setString(2, usuario.getCpf());
@@ -70,7 +67,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 LEFT JOIN funcionario f ON f.usuario_id = u.id
                 WHERE u.id = ?
                 """;
-        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+        try(Connection conexao = ConexaoBD.getConexao();
             PreparedStatement statement = conexao.prepareStatement(sql)){
             statement.setInt(1, id);
             ResultSet resultSet = statement.executeQuery();
@@ -102,7 +99,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     public List<Usuario> listarTodos(){
         String sql = "SELECT id FROM usuario";
         List<Usuario> usuarios = new ArrayList<>();
-        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+        try(Connection conexao = ConexaoBD.getConexao();
             PreparedStatement statement = conexao.prepareStatement(sql)){
             ResultSet resultSet = statement.executeQuery();
             while(resultSet.next()){
@@ -123,7 +120,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
     @Override
     public void atualizar(int id, Usuario usuario){
         String sql = "UPDATE usuario SET nome = ?, cpf = ?, dataNascimento = ?, email = ?, senhaHash = ?, ativo = ? WHERE id = ?";
-        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+        try(Connection conexao = ConexaoBD.getConexao();
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, usuario.getNome());
             statement.setString(2, usuario.getCpf());
@@ -167,7 +164,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         funcionarioDAO.deletarPorUsuario(id);
 
         String sql = "DELETE FROM usuario WHERE id = ?";
-        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+        try(Connection conexao = ConexaoBD.getConexao();
             PreparedStatement statement = conexao.prepareStatement(sql)){
             statement.setInt(1,id);
             int linhasAfetadas = statement.executeUpdate();
@@ -181,7 +178,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
     public Optional<Usuario> buscarPorEmail(String email){
         String sql = "SELECT id FROM usuario WHERE email = ?";
-        try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+        try(Connection conexao = ConexaoBD.getConexao();
             PreparedStatement statement = conexao.prepareStatement(sql)){
             statement.setString(1, email);
             ResultSet resultSet = statement.executeQuery();
@@ -203,7 +200,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
         public void salvar(Telefone telefone, int usuario_id){
             String sql = "INSERT INTO telefone (ddd, numero, tipo, usuario_id) VALUES (?,?,?,?)";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 statement.setString(1, telefone.getDdd());
                 statement.setString(2, telefone.getNumero());
@@ -224,7 +221,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         public List<Telefone> listarPorUsuario(int usuario_id){
             String sql = "SELECT id_telefone, ddd, numero, tipo, usuario_id FROM telefone WHERE usuario_id = ?";
             List<Telefone> telefones = new ArrayList<>();
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
                 ResultSet resultSet = statement.executeQuery();
@@ -239,7 +236,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void deletarPorUsuario(int usuario_id){
             String sql = "DELETE FROM telefone WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
                 statement.executeUpdate();
@@ -251,7 +248,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public Optional<Telefone> buscarPorId(int id){
             String sql = "SELECT id_telefone, ddd, numero, tipo, usuario_id FROM telefone WHERE id_telefone = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 ResultSet resultSet = statement.executeQuery();
@@ -269,7 +266,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         public List<Telefone> listarTodos(){
             String sql = "SELECT id_telefone, ddd, numero, tipo, usuario_id FROM telefone";
             List<Telefone> telefones = new ArrayList<>();
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 ResultSet resultSet = statement.executeQuery();
                 while(resultSet.next()){
@@ -285,7 +282,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void atualizar(int id, Telefone telefone){
             String sql = "UPDATE telefone SET ddd = ?, numero = ?, tipo = ? WHERE id_telefone = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setString(1,telefone.getDdd());
                 statement.setString(2, telefone.getNumero());
@@ -306,7 +303,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void deletar(int id){
             String sql = "DELETE FROM telefone WHERE id_telefone = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 int linhasAfetadas = statement.executeUpdate();
@@ -327,7 +324,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         }
         public void salvar(Endereco endereco, int usuario_id){
             String sql = "INSERT INTO endereco (logradouro, numeroCasa, bairro, cidade, estado, usuario_id) VALUES (?,?,?,?,?,?)";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 statement.setString(1, endereco.getLogradouro());
                 statement.setString(2, endereco.getNumeroCasa());
@@ -350,7 +347,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         public List<Endereco> listarPorUsuario(int usuario_id){
             String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco WHERE usuario_id = ?";
             List<Endereco> enderecos = new ArrayList<>();
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
                 ResultSet resultSet = statement.executeQuery();
@@ -365,7 +362,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void deletarPorUsuario(int usuario_id){
             String sql = "DELETE FROM endereco WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
                 statement.executeUpdate();
@@ -377,7 +374,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public Optional<Endereco> buscarPorId(int id){
             String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco WHERE id_endereco = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 ResultSet resultSet = statement.executeQuery();
@@ -395,7 +392,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         public List<Endereco> listarTodos(){
             String sql = "SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id FROM endereco";
             List<Endereco> enderecos = new ArrayList<>();
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 ResultSet resultSet = statement.executeQuery();
                 while(resultSet.next()){
@@ -410,7 +407,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void atualizar(int id, Endereco endereco){
             String sql = "UPDATE endereco SET logradouro = ?, numeroCasa = ?, bairro = ?, cidade = ?, estado = ? WHERE id_endereco = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setString(1, endereco.getLogradouro());
                 statement.setString(2, endereco.getNumeroCasa());
@@ -431,7 +428,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void deletar(int id){
             String sql = "DELETE FROM endereco WHERE id_endereco = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 int linhasAfetadas = statement.executeUpdate();
@@ -450,7 +447,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void salvar(Cliente cliente){
             String sql = "INSERT INTO cliente (fidelizado, usuario_id) VALUES (?,?)";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 statement.setBoolean(1, cliente.isFidelizado());
                 statement.setInt(2, cliente.getId());
@@ -462,7 +459,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void atualizar(Cliente cliente){
             String sql = "UPDATE cliente SET fidelizado = ? WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setBoolean(1, cliente.isFidelizado());
                 statement.setInt(2, cliente.getId());
@@ -474,7 +471,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void deletarPorUsuario(int usuario_id){
             String sql = "DELETE FROM cliente WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
                 statement.executeUpdate();
@@ -491,7 +488,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 INNER JOIN usuario u ON u.id = c.usuario_id
                 WHERE c.usuario_id = ?
             """;
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 ResultSet resultSet = statement.executeQuery();
@@ -519,7 +516,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 INNER JOIN usuario u ON u.id = c.usuario_id
             """;
             List<Cliente> clientes = new ArrayList<>();
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 ResultSet resultSet = statement.executeQuery();
                 while(resultSet.next()){
@@ -541,7 +538,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void atualizar(int id, Cliente cliente){
             String sql = "UPDATE cliente SET fidelizado = ? WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setBoolean(1, cliente.isFidelizado());
                 statement.setInt(2, id);
@@ -557,7 +554,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void deletar(int id){
             String sql = "DELETE FROM cliente WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 int linhasAfetadas = statement.executeUpdate();
@@ -575,7 +572,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void salvar(Funcionario funcionario){
             String sql = "INSERT INTO funcionario (cargo, nivelAcesso, usuario_id) VALUES (?,?,?)";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 statement.setString(1, funcionario.getCargo());
                 statement.setString(2, String.valueOf(funcionario.getNivelAcesso()));
@@ -588,7 +585,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void atualizar(Funcionario funcionario){
             String sql = "UPDATE funcionario SET cargo = ?, nivelAcesso = ? WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setString(1, funcionario.getCargo());
                 statement.setString(2, String.valueOf(funcionario.getNivelAcesso()));
@@ -601,7 +598,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
 
         public void deletarPorUsuario(int usuario_id){
             String sql = "DELETE FROM funcionario WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, usuario_id);
                 statement.executeUpdate();
@@ -618,7 +615,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 INNER JOIN usuario u ON u.id = f.usuario_id
                 WHERE f.usuario_id = ?
             """;
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 ResultSet resultSet = statement.executeQuery();
@@ -647,7 +644,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 INNER JOIN usuario u ON u.id = f.usuario_id
             """;
             List<Funcionario> funcionarios = new ArrayList<>();
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 ResultSet resultSet = statement.executeQuery();
                 while(resultSet.next()){
@@ -670,7 +667,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void atualizar(int id, Funcionario funcionario){
             String sql = "UPDATE funcionario SET cargo = ?, nivelAcesso = ? WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setString(1, funcionario.getCargo());
                 statement.setString(2, String.valueOf(funcionario.getNivelAcesso()));
@@ -688,7 +685,7 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
         @Override
         public void deletar(int id){
             String sql = "DELETE FROM funcionario WHERE usuario_id = ?";
-            try(Connection conexao = DriverManager.getConnection(url, usuario_db, senha_db);
+            try(Connection conexao = ConexaoBD.getConexao();
                 PreparedStatement statement = conexao.prepareStatement(sql)){
                 statement.setInt(1, id);
                 int linhasAfetadas = statement.executeUpdate();

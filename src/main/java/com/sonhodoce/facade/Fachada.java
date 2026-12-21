@@ -1,15 +1,12 @@
 package com.sonhodoce.facade;
 
-import com.sonhodoce.dto.CadastroClienteDTO;
-import com.sonhodoce.dto.CadastroFuncionarioDTO;
-import com.sonhodoce.dto.LoginDTO;
-import com.sonhodoce.dto.LoginRespostaDTO;
-import com.sonhodoce.model.Funcionario;
-import com.sonhodoce.model.Usuario;
-import com.sonhodoce.model.Pagamento;
 import com.sonhodoce.service.*;
+import com.sonhodoce.model.*;
+import com.sonhodoce.dto.*;
 
+import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.List;
 
 import org.springframework.stereotype.Component;
 
@@ -23,10 +20,18 @@ public class Fachada {
     private final FuncionarioService funcionarioService;
     private final LoginService loginService;
 
+    public record ProdutoDTO(
+            String nome,
+            TipoProduto tipo,
+            String sabor,
+            String tamanho,
+            String categoria,
+            BigDecimal valorUnitario,
+            boolean ativo) {}
+    
     public Fachada(
             PedidoService pedidoService,
-             pagamentoService,
-            UsuarioService usuarioService,
+            PagamentoService pagamentoService,
             ProdutoService produtoService,
             ClienteService clienteService,
             FuncionarioService funcionarioService,
@@ -34,13 +39,50 @@ public class Fachada {
             ) {
         this.pedidoService = pedidoService;
         this.pagamentoService = pagamentoService;
-        this.usuarioService = usuarioService;
         this.produtoService = produtoService;
         this.clienteService = clienteService;
         this.funcionarioService = funcionarioService;
         this.loginService = loginService;
     }
 
+    public Usuario login(LoginDTO dto) {
+        return usuarioService.login(dto.email(), dto.senha());
+    }
+
+    // produto
+
+    public Produto cadastrarProduto(ProdutoDTO dto) {
+        return produtoService.cadastrar(dto);
+    }
+
+    public Optional<Produto> buscarProduto(Long id) {
+        return produtoService.buscarPorId(id);
+    }
+
+    public List<Produto> listarProdutos() {
+        return produtoService.listarTodos();
+    }
+
+    // cardápio: só os produtos ativos
+    public List<Produto> listarProdutosAtivos() {
+        return produtoService.listarAtivos();
+    }
+
+    public List<Produto> listarProdutosPorTipo(TipoProduto tipo) {
+        return produtoService.listarPorTipo(tipo);
+    }
+
+    public Produto atualizarProduto(Long id, ProdutoDTO dto) {
+        return produtoService.atualizar(id, dto);
+    }
+
+    public Produto desativarProduto(Long id) {
+        return produtoService.desativar(id);
+    }
+
+    public void deletarProduto(Long id) {
+        produtoService.deletar(id);
+    }
     // pagamento
 
     // criar pagamento
