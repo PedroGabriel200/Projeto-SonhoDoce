@@ -1,10 +1,12 @@
 package com.sonhodoce.service;
 
-import com.sonhodoce.dto.CadastroClienteDTO;
+import com.sonhodoce.dto.CadastroFuncionarioDTO;
 import com.sonhodoce.model.Funcionario;
 import com.sonhodoce.repository.FuncionarioRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
 
+@Service
 public class FuncionarioService {
     private final FuncionarioRepository funcionarioRepository;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
@@ -22,8 +24,9 @@ public class FuncionarioService {
                 dto.email(),
                 senhaHash,
                 true,
-                false
+                dto.cargo(),
+                dto.nivelAcesso()
         );
-        FuncionarioRepository.cadastrar(funcionario);
+        funcionarioRepository.cadastrar(funcionario);
     }
 }
