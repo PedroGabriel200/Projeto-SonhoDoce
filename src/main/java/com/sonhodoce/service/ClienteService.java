@@ -6,6 +6,8 @@ import com.sonhodoce.repository.ClienteRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class ClienteService {
     private final ClienteRepository clienteRepository;
@@ -27,5 +29,13 @@ public class ClienteService {
                 false
         );
         clienteRepository.cadastrar(cliente);
+    }
+
+    public Cliente buscarPorId(int id) {
+        Optional<Cliente> cliente = clienteRepository.buscarPorId(id);
+        if (cliente.isEmpty()) {
+            throw new IllegalArgumentException("Cliente não encontrado");
+        }
+        return cliente.get();
     }
 }
