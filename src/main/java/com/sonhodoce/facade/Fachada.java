@@ -20,6 +20,8 @@ public class Fachada {
     private final UsuarioService usuarioService;
     private final ProdutoService produtoService;
     private final ClienteService clienteService;
+    private final FuncionarioService funcionarioService;
+    private final LoginService loginService;
 
     public enum TipoUsuario { CLIENTE, FUNCIONARIO }
     public record TelefoneDTO(String ddd, String numero, String tipo) {}
