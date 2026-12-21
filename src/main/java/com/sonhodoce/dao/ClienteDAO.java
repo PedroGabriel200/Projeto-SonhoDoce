@@ -72,4 +72,35 @@ public class ClienteDAO{
             throw new RuntimeException("Erro ao buscar cliente por email: " + e.getMessage(), e);
         }
     }
+
+    public Optional<Cliente> buscarClientePorId(int id){
+        String sql = """
+                    SELECT u.id, u.nome, u.cpf, u.dataNascimento, u.email, u.senhaHash, u.ativo,
+                    c.fidelizado
+                    FROM usuario u
+                    JOIN cliente c ON c.usuario_id = u.id
+                    WHERE u.id = ?
+                """;
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql)){
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+            if(resultSet.next()){
+                Cliente cliente = new Cliente(
+                        resultSet.getInt("id"),
+                        resultSet.getString("nome"),
+                        resultSet.getString("cpf"),
+                        String.valueOf(resultSet.getDate("dataNascimento")),
+                        resultSet.getString("email"),
+                        resultSet.getString("senhaHash"),
+                        resultSet.getBoolean("ativo"),
+                        resultSet.getBoolean("fidelizado"));
+                return Optional.of(cliente);
+            } else {
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar cliente por id: " + e.getMessage(), e);
+        }
+    }
 }
