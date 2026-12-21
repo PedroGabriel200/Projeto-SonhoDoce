@@ -19,13 +19,14 @@ public class PagamentoRepository implements IRepository<Pagamento, Long> {
     // salvar
     @Override
     public Pagamento salvar(Pagamento entidade) {
-        return pagamentoDAO.salvar(entidade);
+        pagamentoDAO.salvar(entidade);
+        return entidade;
     }
 
     // buscar id
     @Override
     public Optional<Pagamento> buscarPorId(Long id) {
-        return pagamentoDAO.buscarPorId(id);
+        return pagamentoDAO.buscarPorId(id.intValue());
     }
 
     // listar todos
@@ -37,13 +38,14 @@ public class PagamentoRepository implements IRepository<Pagamento, Long> {
     // atualizar
     @Override
     public Pagamento atualizar(Long id, Pagamento entidade) {
-        return pagamentoDAO.atualizar(id, entidade);
+        pagamentoDAO.atualizar(id.intValue(), entidade);
+        return entidade;
     }
 
     // deletar
     @Override
     public void deletar(Long id) {
-        pagamentoDAO.deletar(id);
+        pagamentoDAO.deletar(id.intValue());
     }
 
 }
