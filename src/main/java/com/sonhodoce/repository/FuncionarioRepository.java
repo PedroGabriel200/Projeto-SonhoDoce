@@ -2,7 +2,11 @@ package com.sonhodoce.repository;
 
 import com.sonhodoce.dao.FuncionarioDAO;
 import com.sonhodoce.model.Funcionario;
+import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
+@Repository
 public class FuncionarioRepository {
     private final FuncionarioDAO funcionarioDAO;
 
