@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonho Doce</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pompiere&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Pompiere&display=swap');
+
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        :root{
+            /*Cores do Projeto*/
+            --cor00: #fff0f3;
+            --cor01: #ffccd5;
+            --cor02: #ffb3c1;
+            --cor03: #ff8fa3;
+            --cor04: #ff758f;
+            --cor05: #ff4d6d;
+            --cor06: #c9184a;
+            --cor07: #a4133c;
+            --cor08: #800f2f;
+            --cor09: #590d22;
+
+            /*Fontes*/
+            .emilys-candy-regular {
+                font-family: "Emilys Candy", serif;
+                font-weight: 400;
+                font-style: normal;
+            }
+
+            .pompiere-regular {
+                font-family: "Pompiere", sans-serif;
+                font-weight: 400;
+                font-style: normal;
+            }
+
+        }
+
+        body, html{
+            background-image:linear-gradient(16deg, var(--cor02), var(--cor03), var(--cor04));
+            background-attachment: fixed;
+
+            padding: 20px;
+        }
+
+        main{
+            background-color: var(--cor00);
+            height: fit-content;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        main > div{
+            margin: auto;
+            padding: 5px;
+            margin: 50px auto 0px auto;
+        }
+
+        h1{
+            font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 40px;
+            text-align: center;
+        }
+
+        input{
+            height: 30px;
+            width: 360px;
+            border-radius: 20px;
+            padding: 5px;
+            margin: 20px auto;
+            font-family:sans-serif;
+            font-size: 23px;
+            border: 2px solid var(--cor09);
+            text-indent: 10px;
+        }
+
+
+        button{
+            margin-top: 70px;
+            margin-left: 90px;
+            height: 40px;
+            width: 100px;
+            border-radius: 20px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-size: 25px;
+            font-weight: 600;
+            background-color: var(--cor01);
+            color: var(--cor09);
+            border: 2px solid var(--cor09);
+        }
+
+        button:hover{
+            background-color: var(--cor04);
+        }
+        button:active{
+            background-color: var(--cor06);
+        }
+
+
+        #links{
+            display: flex;
+            flex-direction: column;
+        }
+
+        #esqueci-senha, #navegar-sem-login{
+            text-align: center !important;
+        }
+
+        #login{
+            margin-left: 6px !important;
+        }
+
+        #botoes{
+            display: flex;
+            flex-direction: row;
+            margin: auto;
+        }
+
+        /* Mensagem de erro e sucesso do login */
+        #mensagem{
+            text-align: center;
+            font-size: 24px;
+            min-height: 30px;
+            margin-top: 25px;
+        }
+        #mensagem.erro{
+            color: var(--cor07);
+        }
+        #mensagem.ok{
+            color: #1f6b45;
+        }
+    </style>
+</head>
+<body>
+
+<main>
+    <div>
+        <h1>Sonho Doce</h1>
+        <label for="login">E-mail: </label>
+        <input type="email" id="login" autocomplete="username" maxlength="100"> <br>
+
+        <label for="senha">Senha: </label>
+        <input type="password" id="senha" autocomplete="current-password"> <br>
+
+        <div id="links">
+            <a href="#" id="esqueci-senha">Esqueci a Senha</a><br>
+            <a href="../tela-inicial/tela-inicial.html" id="navegar-sem-login">Navegar sem login</a>
+        </div>
+
+        <div id="botoes">
+            <button id="Entrar">Entrar</button>
+            <a href="../tela-cadastro/cadastro.html"><button id="cadastrar">Cadastrar</button></a>
+        </div>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
+    </div>
+</main>
+
+<script>
+    // Mesmo endereço usado nas telas de cadastro. Ajuste se o servidor estiver em outra porta.
+    const API_URL = "http://localhost:8080/api/login";
+
+    // Para onde ir depois de entrar, conforme o tipo devolvido pelo servidor.
+    const DESTINO = {
+        CLIENTE: "../tela-inicial/tela-inicial.html",
+        FUNCIONARIO: "../tela-funcionario/tela-funcionario.html"
+    };
+
+    const campoEmail = document.getElementById("login");
+    const campoSenha = document.getElementById("senha");
+    const botaoEntrar = document.getElementById("Entrar");
+    const mensagem = document.getElementById("mensagem");
+
+    function mostrar(texto, tipo) {
+        mensagem.textContent = texto;
+        mensagem.className = tipo;
+    }
+
+    async function entrar() {
+        const email = campoEmail.value.trim().toLowerCase();
+        const senha = campoSenha.value;
+
+        if (email === "" || senha === "") {
+            mostrar("Preencha o e-mail e a senha.", "erro");
+            return;
+        }
+
+        botaoEntrar.disabled = true;
+        mostrar("Entrando...", "");
+
+        try {
+            const resposta = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email, senha: senha })
+            });
+
+            if (resposta.ok) {
+                const usuario = await resposta.json();
+                // Guarda só para mostrar o nome nas telas. Não serve como proteção.
+                sessionStorage.setItem("usuario", JSON.stringify(usuario));
+                mostrar("Login realizado.", "ok");
+                window.location.href = DESTINO[usuario.tipo] || DESTINO.CLIENTE;
+            } else if (resposta.status === 401) {
+                mostrar("E-mail ou senha inválidos.", "erro");
+            } else if (resposta.status === 403) {
+                mostrar("Este usuário está inativo.", "erro");
+            } else {
+                mostrar("Não foi possível entrar. Tente novamente.", "erro");
+            }
+        } catch (erro) {
+            mostrar("Não foi possível conectar ao servidor.", "erro");
+        } finally {
+            botaoEntrar.disabled = false;
+            campoSenha.value = "";
+        }
+    }
+
+    botaoEntrar.addEventListener("click", entrar);
+
+    [campoEmail, campoSenha].forEach(function (campo) {
+        campo.addEventListener("keydown", function (evento) {
+            if (evento.key === "Enter") {
+                entrar();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

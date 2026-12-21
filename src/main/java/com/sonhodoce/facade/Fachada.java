@@ -1,46 +1,25 @@
 package com.sonhodoce.facade;
 
-import com.sonhodoce.model.NivelAcesso;
-import com.sonhodoce.model.Usuario;
-import com.sonhodoce.model.Pagamento;
-import com.sonhodoce.model.Produto;
-import com.sonhodoce.model.TipoProduto;
-import com.sonhodoce.service.PagamentoService;
-import com.sonhodoce.service.PedidoService;
-import com.sonhodoce.service.ProdutoService;
-import com.sonhodoce.service.UsuarioService;
+import com.sonhodoce.service.*;
+import com.sonhodoce.model.*;
+import com.sonhodoce.dto.*;
 
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.List;
 
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 public class Fachada {
 
     private final PedidoService pedidoService;
     private final PagamentoService pagamentoService;
-    private final UsuarioService usuarioService;
     private final ProdutoService produtoService;
+    private final ClienteService clienteService;
+    private final FuncionarioService funcionarioService;
+    private final LoginService loginService;
 
-    public enum TipoUsuario { CLIENTE, FUNCIONARIO }
-    public record TelefoneDTO(String ddd, String numero, String tipo) {}
-    public record EnderecoDTO(String logradouro, String numeroCasa, String bairro, String cidade, String estado) {}
-    public record UsuarioCadastroDTO(
-            TipoUsuario tipo,
-            String nome,
-            String cpf,
-            String dataNascimento,
-            String email,
-            String senha,
-            boolean fidelizado, // cliente
-            String cargo, // funcionario
-            NivelAcesso nivelAcesso, // funcionario
-            List<TelefoneDTO> telefones,
-            List<EnderecoDTO> enderecos) {}
-    public record LoginDTO(String email, String senha) {}
     public record ProdutoDTO(
             String nome,
             TipoProduto tipo,
@@ -49,19 +28,21 @@ public class Fachada {
             String categoria,
             BigDecimal valorUnitario,
             boolean ativo) {}
-
-    public Fachada(PedidoService pedidoService,
+    
+    public Fachada(
+            PedidoService pedidoService,
             PagamentoService pagamentoService,
-            UsuarioService usuarioService,
-            ProdutoService produtoService) {
+            ProdutoService produtoService,
+            ClienteService clienteService,
+            FuncionarioService funcionarioService,
+            LoginService loginService
+            ) {
         this.pedidoService = pedidoService;
         this.pagamentoService = pagamentoService;
-        this.usuarioService = usuarioService;
         this.produtoService = produtoService;
-    }
-
-    public Usuario cadastrarUsuario(UsuarioCadastroDTO dto) {
-        return usuarioService.cadastrar(dto);
+        this.clienteService = clienteService;
+        this.funcionarioService = funcionarioService;
+        this.loginService = loginService;
     }
 
     public Usuario login(LoginDTO dto) {
@@ -102,7 +83,6 @@ public class Fachada {
     public void deletarProduto(Long id) {
         produtoService.deletar(id);
     }
-
     // pagamento
 
     // criar pagamento
@@ -122,4 +102,33 @@ public class Fachada {
         return pagamentoService.buscarPorId(id);
     }
 
+    public void cadastrarCliente(CadastroClienteDTO dto){
+        clienteService.cadastrar(dto);
+    }
+
+    public void cadastrarFuncionario(CadastroFuncionarioDTO dto){
+        funcionarioService.cadastrar(dto);
+    }
+
+    public LoginRespostaDTO login(LoginDTO dto) {
+        Usuario usuario = loginService.realizarLogin(dto.email(), dto.senha());
+        String tipo;
+        String nivel;
+
+        if (usuario instanceof Funcionario) {
+            Funcionario funcionario = (Funcionario) usuario;
+            tipo = "FUNCIONARIO";
+            nivel = funcionario.getNivelAcesso().name();
+        } else {
+            tipo = "CLIENTE";
+            nivel = null;
+        }
+
+        return new LoginRespostaDTO(
+                usuario.getId(),
+                usuario.getNome(),
+                usuario.getEmail(),
+                tipo,
+                nivel);
+    }
 }
