@@ -21,4 +21,8 @@ public class ClienteRepository {
     public Optional<Cliente> buscarPorEmail(String email) {
         return clienteDAO.buscarClientePorEmail(email);
     }
+
+    public Optional<Cliente> buscarPorId(int id) {
+        return clienteDAO.buscarClientePorId(id);
+    }
 }
