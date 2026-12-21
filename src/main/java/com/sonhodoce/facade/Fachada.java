@@ -45,9 +45,7 @@ public class Fachada {
         this.loginService = loginService;
     }
 
-    public Usuario login(LoginDTO dto) {
-        return usuarioService.login(dto.email(), dto.senha());
-    }
+    
 
     // produto
 
