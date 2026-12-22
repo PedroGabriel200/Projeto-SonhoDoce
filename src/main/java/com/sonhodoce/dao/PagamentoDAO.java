@@ -14,6 +14,11 @@ public class PagamentoDAO implements IDAO<Pagamento, Long> {
     private static final String URL = "jdbc:postgresql://127.0.0.1:5432/sonhodoce?currentSchema=sonho_doce_bd2";
     private static final String USUARIO_DB = "admdoce";
     private static final String SENHA_DB = "admdoce";
+    private final ConnectionFactory connectionFactory;
+
+    public PagamentoDAO(ConnectionFactory connectionFactory) {
+        this.connectionFactory = connectionFactory;
+    }
 
     //salvar
     @Override
@@ -159,6 +164,35 @@ public class PagamentoDAO implements IDAO<Pagamento, Long> {
 
         } catch (SQLException e) {
             throw new RuntimeException("Ocorreu um erro ao deletar o pagamento: " + e.getMessage());
+        }
+    }
+
+    public void registrarPagamentoPago(int pedidoId, String formaPagamento) {
+        String sql = """
+                    INSERT INTO pagamento (forma_pagamento, valor_pago, data_pagamento, status_pagamento, pedido_id)
+                    SELECT ?, valor_total, CURRENT_DATE, 'PAGO', id_pedido
+                    FROM pedido
+                    WHERE id_pedido = ?
+                """;
+
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql)) {
+                statement.setString(1, formaPagamento);
+                statement.setInt(2, pedidoId);
+
+                int linhas = statement.executeUpdate();
+                if (linhas == 0) {
+                    conexao.rollback();
+                    throw new IllegalArgumentException("Pedido não encontrado para registrar o pagamento.");
+                }
+                conexao.commit();
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao registrar pagamento: " + e.getMessage(), e);
         }
     }
 

@@ -113,6 +113,7 @@
 
         const API_CLIENTES = "http://localhost:8080/api/clientes";
         const API_PEDIDOS = "http://localhost:8080/api/pedidos";
+        const API_PAGAMENTOS = "http://localhost:8080/api/pagamentos";
         let pedidoAtualId = null;
 
         //calculat o valor total quando a página carregar
@@ -208,11 +209,41 @@
             }
         });
 
-            document.getElementById('btnJaPaguei').addEventListener('click', function () {
+        document.getElementById('btnJaPaguei').addEventListener('click', async function () {
+            if (!pedidoAtualId) {
+                alert("Nenhum pedido encontrado para registrar o pagamento.");
+                return;
+            }
+
+            const botaoJaPaguei = this;
+            const formaPagamento = document.getElementById('pagamento').value;
+
+            botaoJaPaguei.disabled = true;
+
+            try {
+                const resposta = await fetch(API_PAGAMENTOS, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        pedidoId: pedidoAtualId,
+                        formaPagamento: formaPagamento
+                    })
+                });
+
+                if (!resposta.ok) {
+                    const erro = await resposta.text();
+                    alert(erro || "Não foi possível registrar o pagamento.");
+                    botaoJaPaguei.disabled = false;
+                    return;
+                }
+
                 document.getElementById('statusPagamento').textContent = 'PAGO';
                 document.getElementById('btnConcluir').style.display = 'inline-block';
-                this.disabled = true;
-                });
+            } catch (erro) {
+                alert("Não foi possível conectar ao servidor.");
+                botaoJaPaguei.disabled = false;
+            }
+        });
 
             document.getElementById('btnConcluir').addEventListener('click', function () {
                 modal.classList.remove('aberto');

@@ -4,6 +4,7 @@ import com.sonhodoce.dto.CadastroPedidoDTO;
 import com.sonhodoce.dto.PedidoResumoDTO;
 import com.sonhodoce.model.ItemPedido;
 import com.sonhodoce.model.Pedido;
+import com.sonhodoce.model.StatusPedido;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
@@ -129,5 +130,72 @@ public class PedidoDAO {
             throw new RuntimeException("Erro ao buscar pedidos do cliente: " + e.getMessage(), e);
         }
         return pedidos;
+    }
+
+    public List<PedidoResumoDTO> buscarPedidosPendentes() {
+        String sql = """
+                SELECT p.id_pedido,
+                       p.data_pedido,
+                       p.data_entrega,
+                       p.status_pedido,
+                       COALESCE(pg.status_pagamento, 'PENDENTE') AS status_pagamento
+                FROM pedido p
+                LEFT JOIN pagamento pg ON pg.pedido_id = p.id_pedido
+                WHERE p.status_pedido = 'PENDENTE'
+                ORDER BY p.data_entrega ASC NULLS LAST, p.id_pedido ASC
+            """;
+
+        List<PedidoResumoDTO> pedidos = new ArrayList<>();
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            while (rs.next()) {
+                Date dataPedido = rs.getDate("data_pedido");
+                Date dataEntrega = rs.getDate("data_entrega");
+                pedidos.add(new PedidoResumoDTO(
+                        rs.getInt("id_pedido"),
+                        dataPedido != null ? dataPedido.toString() : null,
+                        dataEntrega != null ? dataEntrega.toString() : null,
+                        rs.getString("status_pedido"),
+                        rs.getString("status_pagamento")
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar pedidos pendentes: " + e.getMessage(), e);
+        }
+        return pedidos;
+    }
+
+    public void atualizarStatus(int pedidoId, StatusPedido statusPedido, Integer funcionarioId) {
+        String sql = """
+                UPDATE pedido
+                SET status_pedido = ?, funcionario_id = ?
+                WHERE id_pedido = ?
+            """;
+
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql)) {
+                statement.setString(1, statusPedido.name());
+                if (funcionarioId != null) {
+                    statement.setInt(2, funcionarioId);
+                } else {
+                    statement.setNull(2, Types.INTEGER);
+                }
+                statement.setInt(3, pedidoId);
+
+                int linhas = statement.executeUpdate();
+                if (linhas == 0) {
+                    conexao.rollback();
+                    throw new IllegalArgumentException("Pedido não encontrado.");
+                }
+                conexao.commit();
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao atualizar status do pedido: " + e.getMessage(), e);
+        }
     }
 }

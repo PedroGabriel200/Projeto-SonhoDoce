@@ -1,5 +1,6 @@
 package com.sonhodoce.springboot;
 
+import com.sonhodoce.dto.AtualizarStatusPedidoDTO;
 import com.sonhodoce.dto.CadastroPedidoDTO;
 import com.sonhodoce.facade.Fachada;
 import org.springframework.http.ResponseEntity;
@@ -43,6 +44,30 @@ public class PedidoController {
             return ResponseEntity.badRequest().body(e.getMessage());
         } catch (RuntimeException e) {
             return ResponseEntity.internalServerError().body("Erro ao buscar pedidos: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/pendentes")
+    public ResponseEntity<?> listarPendentes() {
+        try {
+            return ResponseEntity.ok(facade.listarPedidosPendentes());
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError().body("Erro ao buscar pedidos pendentes: " + e.getMessage());
+        }
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<String> atualizarStatus(
+            @PathVariable("id") int id,
+            @RequestBody AtualizarStatusPedidoDTO dto
+    ) {
+        try {
+            facade.atualizarStatusPedido(id, dto);
+            return ResponseEntity.ok("Status atualizado com sucesso.");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError().body("Erro ao atualizar status: " + e.getMessage());
         }
     }
 }

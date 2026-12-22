@@ -21,6 +21,7 @@ public class Fachada {
     private final TelefoneService telefoneService;
     private final EnderecoService enderecoService;
     private final PedidoService pedidoService;
+    private final PagamentoService pagamentoService;
     
     public Fachada(
 //            PagamentoService pagamentoService,
@@ -30,7 +31,8 @@ public class Fachada {
             LoginService loginService,
             TelefoneService telefoneService,
             EnderecoService enderecoService,
-            PedidoService pedidoService
+            PedidoService pedidoService,
+            PagamentoService pagamentoService
             ) {
 //        this.pagamentoService = pagamentoService;
         this.produtoService = produtoService;
@@ -40,6 +42,7 @@ public class Fachada {
         this.telefoneService = telefoneService;
         this.enderecoService = enderecoService;
         this.pedidoService = pedidoService;
+        this.pagamentoService = pagamentoService;
     }
 
     // produto
@@ -170,5 +173,17 @@ public class Fachada {
 
     public List<PedidoResumoDTO> listarPedidosDoCliente(int clienteId) {
         return pedidoService.listarPorCliente(clienteId);
+    }
+
+    public List<PedidoResumoDTO> listarPedidosPendentes() {
+        return pedidoService.listarPendentes();
+    }
+
+    public void atualizarStatusPedido(int pedidoId, AtualizarStatusPedidoDTO dto) {
+        pedidoService.atualizarStatus(pedidoId, dto);
+    }
+
+    public void registrarPagamentoPago(CadastroPagamentoDTO dto) {
+        pagamentoService.registrarPago(dto);
     }
 }

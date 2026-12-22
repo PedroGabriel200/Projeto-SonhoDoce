@@ -48,4 +48,8 @@ public class PagamentoRepository implements IRepository<Pagamento, Long> {
         pagamentoDAO.deletar(id.intValue());
     }
 
+    public void registrarPagamentoPago(int pedidoId, String formaPagamento) {
+        pagamentoDAO.registrarPagamentoPago(pedidoId, formaPagamento);
+    }
+
 }
