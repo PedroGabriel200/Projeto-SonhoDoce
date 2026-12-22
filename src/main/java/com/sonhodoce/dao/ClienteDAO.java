@@ -103,4 +103,33 @@ public class ClienteDAO{
             throw new RuntimeException("Erro ao buscar cliente por id: " + e.getMessage(), e);
         }
     }
+
+    public void atualizarCliente(int id, String nome, String email, String dataNascimento) {
+        String sql = """
+                UPDATE usuario
+                SET nome = ?, email = ?, dataNascimento = ?
+                WHERE id = ?
+            """;
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql)) {
+                statement.setString(1, nome);
+                statement.setString(2, email);
+                statement.setDate(3, java.sql.Date.valueOf(dataNascimento));
+                statement.setInt(4, id);
+
+                int linhasAfetadas = statement.executeUpdate();
+                if (linhasAfetadas == 0) {
+                    conexao.rollback();
+                    throw new IllegalArgumentException("Cliente não encontrado.");
+                }
+                conexao.commit();
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao atualizar cliente: " + e.getMessage(), e);
+        }
+    }
 }
