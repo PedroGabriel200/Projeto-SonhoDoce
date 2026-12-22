@@ -1,5 +1,6 @@
 package com.sonhodoce.springboot;
 
+import com.sonhodoce.dto.AtualizarClienteDTO;
 import com.sonhodoce.dto.CadastroClienteDTO;
 import com.sonhodoce.facade.Fachada;
 import org.springframework.http.ResponseEntity;

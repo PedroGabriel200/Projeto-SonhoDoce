@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonho Doce</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pompiere&display=swap');
+
+        @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Pompiere&display=swap');
+
+
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        :root{
+            /*Cores do Projeto*/
+            --cor00: #fff0f3;
+            --cor01: #ffccd5;
+            --cor02: #ffb3c1;
+            --cor03: #ff8fa3;
+            --cor04: #ff758f;
+            --cor05: #ff4d6d;
+            --cor06: #c9184a;
+            --cor07: #a4133c;
+            --cor08: #800f2f;
+            --cor09: #590d22;
+            --cor10: #f4d6de;
+            --cor11: #ccc;
+
+            /*Fontes*/
+            .emilys-candy-regular {
+                font-family: "Emilys Candy", serif;
+                font-weight: 400;
+                font-style: normal;
+            }
+
+            .pompiere-regular {
+                font-family: "Pompiere", sans-serif;
+                font-weight: 400;
+                font-style: normal;
+            }
+
+        }
+
+        body, html{
+            background-image:linear-gradient(16deg, var(--cor02), var(--cor03), var(--cor04));
+            background-attachment: fixed;
+        }
+
+        #inicio{
+            font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            background-color: var(--cor00);
+            text-align: center;
+            align-items: center;
+            padding: 5px 30px;
+            margin-bottom: 10px;
+        }
+
+        main{
+            background-color: white;
+            height: fit-content;
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-size: 30px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+        }
+
+        main > div{
+            max-width: 700px;
+            margin: auto;
+            padding: 5px;
+            margin: 0px auto;
+        }
+
+        h1{
+            font-family: Emilys Candy, Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 40px;
+            text-align: center;
+            color: var(--cor09);
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        input{
+            height: 30px;
+            width: 360px;
+            border-radius: 20px;
+            padding: 5px;
+            margin: 20px auto;
+            font-family:sans-serif;
+            font-size: 23px;
+            border: 2px solid var(--cor09);
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td{
+            padding: 20px;
+            text-align: center;
+        }
+
+        table th{
+            background-color: var(--cor10);
+            color: var(--cor09);
+            width: fit-content;
+        }
+
+
+        table tr{
+            border-bottom: 1px solid var(--cor11);
+        }
+
+        button{
+            height: 40px;
+            max-width: fit-content;
+            padding: 10px;
+            border-radius: 20px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-size: 25px;
+            font-weight: 600;
+            background-color: var(--cor01);
+            color: var(--cor09);
+            border: 2px solid var(--cor09);
+        }
+
+
+        button:hover{
+            background-color: var(--cor04);
+        }
+        button:active{
+            background-color: var(--cor06);
+        }
+
+        .btn-editar{
+            display: flex;
+            justify-content: flex-end ;
+        }
+
+        #dados{
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+        }
+
+        #dadosEditar label{
+            display: block;
+            margin: 8px 0;
+        }
+        #dadosEditar input{
+            width: 100%;
+            height: 40px;
+            box-sizing: border-box;
+            margin: 4px 0;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-weight: 600;
+            text-indent: 10px;
+            font-size: 30px;
+        }
+
+        footer{
+            display: flex;
+            justify-content: flex-end;
+            background-color: var(--cor00);
+            height: fit-content;
+            max-width: 900px;
+            margin: 10px auto;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        footer > button{
+            margin: 0px 50px;
+        }
+
+        #enderecoVisualizar span, #dadosVisualizar span{
+            background-color: var(--cor01);
+        }
+
+        #enderecoEditar select{
+            width: 100%;
+            height: 50px;
+            margin: 4px 0;
+            border-radius: 20px;
+            border: 2px solid var(--cor09);
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 30px;
+            color: var(--cor09);
+            padding: 5px 10px;
+            box-sizing: border-box;
+            text-indent: 10px !important;
+        }
+
+        #enderecoEditar input{
+            font-family: Pompiere, Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--cor09);
+            font-weight: 600;
+        }
+
+        #dados select{
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<header id="inicio">
+    <h1>Minha Conta</h1>
+</header>
+
+<main>
+    <div>
+        <h2>Meus Pedidos</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>id</th>
+                <th>Data do Pedido</th>
+                <th>Data de Entrega</th>
+                <th>Status</th>
+                <th>Pagamento</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <td>001</td>
+                <td>20/10/2026</td>
+                <td>11/12/2026</td>
+                <td>FINALIZADO</td>
+                <td>PAGO</td>
+            </tr>
+            </tbody>
+        </table>
+    </div> <br>
+    <hr><br>
+
+    <div id="dados">
+        <h2>Meus Dados</h2>
+        <div id="dados-usuario">
+            <details>
+                <summary>Mostrar</summary>
+
+                <div id="dadosVisualizar">
+                    <p>Nome: <span id="vNome"></span></p>
+                    <p>Email: <span id="vEmail"></span></p>
+                    <p>CPF: <span id="vCpf"></span></p>
+                    <p>Data Nasc: <span id="vNasc"></span></p>
+                </div>
+
+                <div id="dadosEditar" style="display:none">
+                    <label>Nome: <input type="text" id="eNome"></label>
+                    <label>Email: <input type="email" id="eEmail"></label>
+                    <label>Data Nasc: <input type="date" id="eNasc"></label>
+                </div>
+
+                <div class="btn-editar">
+                    <p id="mensagemDados"></p>
+                    <button id="btnEditarDados">Editar Dados</button>
+                    <button id="btnSalvarDados" style="display:none">Salvar</button>
+                    <button id="btnCancelarDados" style="display:none">Cancelar</button>
+                </div>
+            </details>
+        </div><br>
+
+        <h2>Telefone</h2>
+        <div id="telefone-usuario">
+            <details>
+                <summary>Mostrar</summary>
+
+                <div id="telefoneVisualizar">
+                    <p>DDD: <span id="vTelDdd"></span></p>
+                    <p>Número: <span id="vTelNumero"></span></p>
+                    <p>Tipo: <span id="vTelTipo"></span></p>
+                </div>
+
+                <div id="telefoneEditar" style="display:none">
+                    <label>DDD: <input type="text" id="eTelDdd" maxlength="3" inputmode="numeric" placeholder="ex: 81"></label><br>
+                    <label>Número: <input type="text" id="eTelNumero" placeholder="ex: 91234-5678"></label><br>
+                    <label>Tipo: <input type="text" id="eTelTipo" placeholder="ex: Celular"></label>
+                </div>
+
+                <div class="btn-editar">
+                    <button id="btnEditarTelefone">Editar Telefone</button>
+                    <button id="btnSalvarTelefone" style="display:none">Salvar</button>
+                    <button id="btnCancelarTelefone" style="display:none">Cancelar</button>
+                </div>
+                <p id="mensagemTelefone"></p>
+            </details>
+        </div><br>
+
+        <h2>Endereço de Entrega</h2>
+        <div id="endereco-usuario">
+            <details>
+                <summary>Mostrar</summary>
+
+                <div id="enderecoVisualizar">
+                    <p>Logradouro: <span id="vLogradouro"></span></p>
+                    <p>Bairro: <span id="vBairro"></span></p>
+                    <p>Número da Residência: <span id="vNumero"></span></p>
+                    <p>Cidade: <span id="vCidade"></span></p>
+                    <p>Estado: <span id="vEstado"></span></p>
+                </div>
+
+                <div id="enderecoEditar" style="display:none">
+                    <label>Logradouro: <input type="text" id="eLogradouro" placeholder="ex: Rua das Palmeiras"></label><br>
+                    <label>Bairro: <input type="text" id="eBairro" placeholder="ex: Alto da Bela Vista"></label><br>
+                    <label>Número: <input type="text" id="eNumero" placeholder="ex: 125 B"></label><br>
+                    <label>Cidade: <input type="text" id="eCidade" placeholder="ex: Recife"></label><br>
+                    <label>Estado:
+                        <select id="eEstado">
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE" selected>Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select></label>
+                </div>
+
+                <div class="btn-editar">
+                    <button id="btnEditarEndereco">Editar Endereço</button>
+                    <button id="btnSalvarEndereco" style="display:none">Salvar</button>
+                    <button id="btnCancelarEndereco" style="display:none">Cancelar</button>
+                </div>
+                <p id="mensagemEndereco"></p>
+            </details>
+        </div>
+
+    </div><br>
+</main>
+
+<footer>
+    <a href="../tela-inicial/tela_inicial_novo.html"><button>Voltar</button></a>
+</footer>
+
+<script>
+    // Endereço do backend. Ajuste se o servidor estiver em outra porta ou máquina.
+    const API_URL = "http://localhost:8080/api/clientes";
+    let enderecoAtualId = null;
+    let telefoneAtualId = null;
+    let dataNascimentoIso = "";
+
+    // Converte "yyyy-MM-dd" (o que vem do banco) para "dd/mm/aaaa".
+    function formatarData(dataIso) {
+        if (!dataIso) return "";
+        const [ano, mes, dia] = dataIso.split("-");
+        return `${dia}/${mes}/${ano}`;
+    }
+
+    async function carregarDadosDoCliente() {
+        const usuarioSalvo = sessionStorage.getItem("usuario");
+
+        if (!usuarioSalvo) {
+            // Ninguém logou nesta aba: manda de volta para o login.
+            window.location.replace("../tela-login/login_novo.html");
+            return;
+        }
+
+        const usuario = JSON.parse(usuarioSalvo);
+
+        if (usuario.tipo !== "CLIENTE") {
+            window.location.replace("../tela-login/login_novo.html");
+            return;
+        }
+
+        try {
+            const resposta = await fetch(`${API_URL}/${usuario.id}`);
+
+            if (!resposta.ok) {
+                throw new Error("Resposta " + resposta.status);
+            }
+
+            const cliente = await resposta.json();
+            dataNascimentoIso = cliente.dataNascimento; // "yyyy-MM-dd"
+            document.getElementById("vNome").textContent = cliente.nome;
+            document.getElementById("vEmail").textContent = cliente.email;
+            document.getElementById("vCpf").textContent = cliente.cpf;
+            document.getElementById("vNasc").textContent = formatarData(cliente.dataNascimento);
+        } catch (erro) {
+            document.getElementById("vNome").textContent = "Não foi possível carregar os dados.";
+        }
+
+        try {
+            const respostaTelefones = await fetch(`${API_URL}/${usuario.id}/telefones`);
+
+            if (respostaTelefones.ok) {
+                const telefones = await respostaTelefones.json();
+                if (telefones.length > 0) {
+                    // Mostra o telefone mais recente (o cliente pode ter mais de um).
+                    const telefone = telefones[telefones.length - 1];
+                    telefoneAtualId = telefone.id;
+                    document.getElementById("vTelDdd").textContent = telefone.ddd;
+                    document.getElementById("vTelNumero").textContent = telefone.numero;
+                    document.getElementById("vTelTipo").textContent = telefone.tipo;
+                }
+            }
+        } catch (erro) {
+            // Sem telefone cadastrado ou falha ao buscar: os campos ficam em branco.
+        }
+
+        try {
+            const respostaEnderecos = await fetch(`${API_URL}/${usuario.id}/enderecos`);
+
+            if (respostaEnderecos.ok) {
+                const enderecos = await respostaEnderecos.json();
+                if (enderecos.length > 0) {
+                    // Mostra o endereço mais recente e guarda o id_endereco (campo "id" no JSON).
+                    const endereco = enderecos[enderecos.length - 1];
+                    enderecoAtualId = endereco.id;
+                    document.getElementById("vLogradouro").textContent = endereco.logradouro;
+                    document.getElementById("vBairro").textContent = endereco.bairro;
+                    document.getElementById("vNumero").textContent = endereco.numeroCasa;
+                    document.getElementById("vCidade").textContent = endereco.cidade;
+                    document.getElementById("vEstado").textContent = endereco.estado;
+                }
+            }
+        } catch (erro) {
+            // Sem endereço cadastrado ou falha ao buscar: os campos ficam em branco.
+        }
+    }
+
+    carregarDadosDoCliente();
+
+    //Apenas para editar os dados do usuário
+
+    //habilita div de edição de dados
+    function modoEdicao(ativo) {
+        document.getElementById('dadosVisualizar').style.display = ativo ? 'none' : 'block';
+        document.getElementById('dadosEditar').style.display = ativo ? 'block' : 'none';
+        document.getElementById('btnEditarDados').style.display = ativo ? 'none' : 'inline-block';
+        document.getElementById('btnSalvarDados').style.display = ativo ? 'inline-block' : 'none';
+        document.getElementById('btnCancelarDados').style.display = ativo ? 'inline-block' : 'none';
+    }
+
+    //btn editar dados
+    document.getElementById('btnEditarDados').addEventListener('click', function () {
+        document.getElementById('eNome').value = document.getElementById('vNome').textContent;
+        document.getElementById('eEmail').value = document.getElementById('vEmail').textContent;
+        document.getElementById('eNasc').value = dataNascimentoIso;
+        modoEdicao(true);
+    });
+
+    //btn salvar dados
+    document.getElementById('btnSalvarDados').addEventListener('click', async function () {
+        const usuarioSalvo = sessionStorage.getItem("usuario");
+        if (!usuarioSalvo) {
+            window.location.replace("../tela-login/login_novo.html");
+            return;
+        }
+        const usuario = JSON.parse(usuarioSalvo);
+
+        const mensagemDados = document.getElementById('mensagemDados');
+        const botaoSalvarDados = this;
+
+        const dadosCliente = {
+            nome: document.getElementById('eNome').value.trim(),
+            email: document.getElementById('eEmail').value.trim(),
+            dataNascimento: document.getElementById('eNasc').value.trim()
+        };
+
+        botaoSalvarDados.disabled = true;
+        mensagemDados.textContent = "Salvando...";
+        mensagemDados.style.color = "";
+
+        try {
+            const resposta = await fetch(`${API_URL}/${usuario.id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dadosCliente)
+            });
+
+            if (resposta.ok) {
+                dataNascimentoIso = dadosCliente.dataNascimento;
+                document.getElementById('vNome').textContent = dadosCliente.nome;
+                document.getElementById('vEmail').textContent = dadosCliente.email;
+                document.getElementById('vNasc').textContent = formatarData(dadosCliente.dataNascimento);
+
+                // Atualiza nome/email salvos no sessionStorage
+                usuario.nome = dadosCliente.nome;
+                usuario.email = dadosCliente.email;
+                sessionStorage.setItem("usuario", JSON.stringify(usuario));
+
+                mensagemDados.textContent = "Dados atualizados.";
+                mensagemDados.style.color = "#1f6b45";
+                modoEdicao(false);
+            } else {
+                const texto = await resposta.text();
+                mensagemDados.textContent = texto || "Não foi possível atualizar os dados.";
+                mensagemDados.style.color = "var(--cor07)";
+            }
+        } catch (erro) {
+            mensagemDados.textContent = "Não foi possível conectar ao servidor.";
+            mensagemDados.style.color = "var(--cor07)";
+        } finally {
+            botaoSalvarDados.disabled = false;
+        }
+    });
+
+    //btn cancelar
+    document.getElementById('btnCancelarDados').addEventListener('click', function () {
+        document.getElementById('mensagemDados').textContent = "";
+        modoEdicao(false);
+    });
+
+    modoEdicao(false);
+
+    //------------------------------------------
+
+    //Apenas para editar o telefone
+
+    //habilita modo edição do telefone
+    function modoEdicaoTelefone(ativo) {
+        document.getElementById('telefoneVisualizar').style.display = ativo ? 'none' : 'block';
+        document.getElementById('telefoneEditar').style.display = ativo ? 'block' : 'none';
+        document.getElementById('btnEditarTelefone').style.display = ativo ? 'none' : 'inline-block';
+        document.getElementById('btnSalvarTelefone').style.display = ativo ? 'inline-block' : 'none';
+        document.getElementById('btnCancelarTelefone').style.display = ativo ? 'inline-block' : 'none';
+    }
+
+    //btn editar telefone
+    document.getElementById('btnEditarTelefone').addEventListener('click', function () {
+        document.getElementById('eTelDdd').value = document.getElementById('vTelDdd').textContent;
+        document.getElementById('eTelNumero').value = document.getElementById('vTelNumero').textContent;
+        document.getElementById('eTelTipo').value = document.getElementById('vTelTipo').textContent;
+        modoEdicaoTelefone(true);
+    });
+
+    //btn salvar telefone
+    document.getElementById('btnSalvarTelefone').addEventListener('click', async function () {
+        const usuarioSalvo = sessionStorage.getItem("usuario");
+        if (!usuarioSalvo) {
+            window.location.replace("../tela-login/login_novo.html");
+            return;
+        }
+        const usuario = JSON.parse(usuarioSalvo);
+
+        const mensagemTelefone = document.getElementById('mensagemTelefone');
+        const botaoSalvarTelefone = this;
+
+        if (!telefoneAtualId) {
+            mensagemTelefone.textContent = "Nenhum telefone carregado para atualizar.";
+            mensagemTelefone.style.color = "var(--cor07)";
+            return;
+        }
+
+        const dadosTelefone = {
+            ddd: document.getElementById('eTelDdd').value.trim(),
+            numero: document.getElementById('eTelNumero').value.trim(),
+            tipo: document.getElementById('eTelTipo').value.trim()
+        };
+
+        botaoSalvarTelefone.disabled = true;
+        mensagemTelefone.textContent = "Salvando...";
+        mensagemTelefone.style.color = "";
+
+        try {
+            // POST /api/clientes/{id}/telefones -> TelefoneController -> Fachada
+            // -> TelefoneService -> TelefoneRepository -> TelefoneDAO -> banco
+            const resposta = await fetch(`${API_URL}/${usuario.id}/telefones/${telefoneAtualId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dadosTelefone)
+            });
+
+            if (resposta.ok) {
+                document.getElementById('vTelDdd').textContent = dadosTelefone.ddd;
+                document.getElementById('vTelNumero').textContent = dadosTelefone.numero;
+                document.getElementById('vTelTipo').textContent = dadosTelefone.tipo;
+                mensagemTelefone.textContent = "Telefone salvo.";
+                mensagemTelefone.style.color = "#1f6b45";
+                modoEdicaoTelefone(false);
+            } else {
+                const texto = await resposta.text();
+                mensagemTelefone.textContent = texto || "Não foi possível salvar o telefone.";
+                mensagemTelefone.style.color = "var(--cor07)";
+            }
+        } catch (erro) {
+            mensagemTelefone.textContent = "Não foi possível conectar ao servidor.";
+            mensagemTelefone.style.color = "var(--cor07)";
+        } finally {
+            botaoSalvarTelefone.disabled = false;
+        }
+    });
+
+    //btn cancelar telefone
+    document.getElementById('btnCancelarTelefone').addEventListener('click', function () {
+        document.getElementById('mensagemTelefone').textContent = "";
+        modoEdicaoTelefone(false);
+    });
+
+    modoEdicaoTelefone(false);
+
+    //------------------------------------------
+
+    //Apenas para editar o endereço
+
+    //habilita modo edição do endereço
+    function modoEdicaoEndereco(ativo) {
+        document.getElementById('enderecoVisualizar').style.display = ativo ? 'none' : 'block';
+        document.getElementById('enderecoEditar').style.display = ativo ? 'block' : 'none';
+        document.getElementById('btnEditarEndereco').style.display = ativo ? 'none' : 'inline-block';
+        document.getElementById('btnSalvarEndereco').style.display = ativo ? 'inline-block' : 'none';
+        document.getElementById('btnCancelarEndereco').style.display = ativo ? 'inline-block' : 'none';
+    }
+
+    //btn editar endereco
+    document.getElementById('btnEditarEndereco').addEventListener('click', function () {
+        document.getElementById('eLogradouro').value = document.getElementById('vLogradouro').textContent;
+        document.getElementById('eBairro').value = document.getElementById('vBairro').textContent;
+        document.getElementById('eNumero').value = document.getElementById('vNumero').textContent;
+        document.getElementById('eCidade').value = document.getElementById('vCidade').textContent;
+        const estadoAtual = document.getElementById('vEstado').textContent.trim().toUpperCase();
+        if (estadoAtual) {
+            document.getElementById('eEstado').value = estadoAtual;
+        }
+        modoEdicaoEndereco(true);
+    });
+
+    //btn salvar endereco
+    document.getElementById('btnSalvarEndereco').addEventListener('click', async function () {
+        const usuarioSalvo = sessionStorage.getItem("usuario");
+        if (!usuarioSalvo) {
+            window.location.replace("../tela-login/login_novo.html");
+            return;
+        }
+        const usuario = JSON.parse(usuarioSalvo);
+
+        const mensagemEndereco = document.getElementById('mensagemEndereco');
+        const botaoSalvarEndereco = this;
+
+        if (!enderecoAtualId) {
+            mensagemEndereco.textContent = "Nenhum endereço carregado para atualizar.";
+            mensagemEndereco.style.color = "var(--cor07)";
+            return;
+        }
+
+        const dadosEndereco = {
+            logradouro: document.getElementById('eLogradouro').value.trim(),
+            numeroCasa: document.getElementById('eNumero').value.trim(),
+            bairro: document.getElementById('eBairro').value.trim(),
+            cidade: document.getElementById('eCidade').value.trim(),
+            estado: document.getElementById('eEstado').value.trim().toUpperCase()
+        };
+
+        botaoSalvarEndereco.disabled = true;
+        mensagemEndereco.textContent = "Salvando...";
+        mensagemEndereco.style.color = "";
+
+        try {
+            // PUT /api/clientes/{id}/enderecos/{enderecoId} -> EnderecoController -> Fachada
+            // -> EnderecoService -> EnderecoRepository -> EnderecoDAO -> banco
+            const resposta = await fetch(`${API_URL}/${usuario.id}/enderecos/${enderecoAtualId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dadosEndereco)
+            });
+
+            if (resposta.ok) {
+                document.getElementById('vLogradouro').textContent = dadosEndereco.logradouro;
+                document.getElementById('vBairro').textContent = dadosEndereco.bairro;
+                document.getElementById('vNumero').textContent = dadosEndereco.numeroCasa;
+                document.getElementById('vCidade').textContent = dadosEndereco.cidade;
+                document.getElementById('vEstado').textContent = dadosEndereco.estado;
+                mensagemEndereco.textContent = "Endereço atualizado.";
+                mensagemEndereco.style.color = "#1f6b45";
+                modoEdicaoEndereco(false);
+            } else {
+                const texto = await resposta.text();
+                mensagemEndereco.textContent = texto || "Não foi possível atualizar o endereço.";
+                mensagemEndereco.style.color = "var(--cor07)";
+            }
+        } catch (erro) {
+            mensagemEndereco.textContent = "Não foi possível conectar ao servidor.";
+            mensagemEndereco.style.color = "var(--cor07)";
+        } finally {
+            botaoSalvarEndereco.disabled = false;
+        }
+    });
+
+    //btn cancelar endereco
+    document.getElementById('btnCancelarEndereco').addEventListener('click', function () {
+        document.getElementById('mensagemEndereco').textContent = "";
+        modoEdicaoEndereco(false);
+    });
+
+    modoEdicaoEndereco(false);
+
+</script>
+</body>
+</html>

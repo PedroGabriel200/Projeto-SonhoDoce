@@ -2,6 +2,7 @@ package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Endereco;
 import com.sonhodoce.model.Telefone;
+import org.springframework.stereotype.Component;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,6 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 public class TelefoneDAO {
     private final ConnectionFactory connectionFactory;
     public TelefoneDAO(ConnectionFactory connectionFactory){

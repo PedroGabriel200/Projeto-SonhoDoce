@@ -19,6 +19,8 @@ public class Fachada {
     private final ClienteService clienteService;
     private final FuncionarioService funcionarioService;
     private final LoginService loginService;
+    private final TelefoneService telefoneService;
+    private final EnderecoService enderecoService;
     
     public Fachada(
 //            PedidoService pedidoService,
@@ -26,7 +28,9 @@ public class Fachada {
             ProdutoService produtoService,
             ClienteService clienteService,
             FuncionarioService funcionarioService,
-            LoginService loginService
+            LoginService loginService,
+            TelefoneService telefoneService,
+            EnderecoService enderecoService
             ) {
 //        this.pedidoService = pedidoService;
 //        this.pagamentoService = pagamentoService;
@@ -34,6 +38,8 @@ public class Fachada {
         this.clienteService = clienteService;
         this.funcionarioService = funcionarioService;
         this.loginService = loginService;
+        this.telefoneService = telefoneService;
+        this.enderecoService = enderecoService;
     }
 
 //    // produto
@@ -128,5 +134,29 @@ public class Fachada {
                 usuario.getEmail(),
                 tipo,
                 nivel);
+    }
+
+    public void cadastrarTelefone(int usuarioId, TelefoneDTO dto) {
+        telefoneService.cadastrar(usuarioId, dto);
+    }
+
+    public List<Telefone> listarTelefones(int usuarioId) {
+        return telefoneService.listarPorUsuario(usuarioId);
+    }
+
+    public void atualizarTelefone(int usuarioId, int telefoneId, TelefoneDTO dto) {
+        telefoneService.atualizar(usuarioId, telefoneId, dto);
+    }
+
+    public void atualizarEndereco(int usuarioId, int enderecoId, EnderecoDTO dto) {
+        enderecoService.atualizar(usuarioId, enderecoId, dto);
+    }
+
+    public void atualizarCliente(int id, AtualizarClienteDTO dto) {
+        clienteService.atualizar(id, dto);
+    }
+
+    public List<Endereco> listarEnderecos(int usuarioId) {
+        return enderecoService.listarPorUsuario(usuarioId);
     }
 }

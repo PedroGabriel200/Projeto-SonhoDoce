@@ -1,5 +1,6 @@
 package com.sonhodoce.service;
 
+import com.sonhodoce.dto.AtualizarClienteDTO;
 import com.sonhodoce.dto.CadastroClienteDTO;
 import com.sonhodoce.model.Cliente;
 import com.sonhodoce.repository.ClienteRepository;
