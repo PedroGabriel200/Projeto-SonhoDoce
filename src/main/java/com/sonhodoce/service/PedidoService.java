@@ -83,4 +83,8 @@ public class PedidoService {
         }
         return pedidoRepository.buscarPorCliente(clienteId);
     }
+
+    public List<PedidoResumoDTO> listarPendentes() {
+        return pedidoRepository.buscarPendentes();
+    }
 }

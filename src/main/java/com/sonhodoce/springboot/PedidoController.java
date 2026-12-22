@@ -45,4 +45,13 @@ public class PedidoController {
             return ResponseEntity.internalServerError().body("Erro ao buscar pedidos: " + e.getMessage());
         }
     }
+
+    @GetMapping("/pendentes")
+    public ResponseEntity<?> listarPendentes() {
+        try {
+            return ResponseEntity.ok(facade.listarPedidosPendentes());
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError().body("Erro ao buscar pedidos pendentes: " + e.getMessage());
+        }
+    }
 }

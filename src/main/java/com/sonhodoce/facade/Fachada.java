@@ -167,4 +167,8 @@ public class Fachada {
     public List<PedidoResumoDTO> listarPedidosDoCliente(int clienteId) {
         return pedidoService.listarPorCliente(clienteId);
     }
+
+    public List<PedidoResumoDTO> listarPedidosPendentes() {
+        return pedidoService.listarPendentes();
+    }
 }

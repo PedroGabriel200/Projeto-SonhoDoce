@@ -24,29 +24,18 @@
             <h2>Tela de Gerenciamento</h2>
         </div>
         <section>
-            <table>
+            <table id="tabelaNovosPedidos">
                 <caption id="novo">Novos Pedidos</caption>
                 <thead>
-                    <tr>
-                        <th>id</th>
-                        <th>Data Pedido</th>
-                        <th>Data Entrega</th>
-                        <th>Ação</th>
-                    </tr>
+                <tr>
+                    <th>id</th>
+                    <th>Data Pedido</th>
+                    <th>Data Entrega</th>
+                    <th>Ação</th>
+                </tr>
                 </thead>
-
                 <tbody>
-                    <tr>
-                        <td>002</td>
-                        <td>02/11/2026</td>
-                        <td>08/11/2026</td>
-                        <td>
-                            <button class="acao"><img src="media/v.png" alt="Botão de aceitar"></button>
-                            <button class="acao"><img src="media/x.png" alt="Botão de recusar"></button>
-                        </td>
-                        
-                        
-                    </tr>
+                <!-- Preenchido via JavaScript -->
                 </tbody>
             </table><br>
         </section>
@@ -220,4 +209,75 @@
         </section>
     </main>
 </body>
+<script>
+    const API_PEDIDOS = "http://localhost:8080/api/pedidos";
+
+    function formatarData(dataIso) {
+        if (!dataIso) return "-";
+        const [ano, mes, dia] = dataIso.split("-");
+        return `${dia}/${mes}/${ano}`;
+    }
+
+    async function carregarPedidosPendentes() {
+        const tbody = document.querySelector("#tabelaNovosPedidos tbody");
+        tbody.innerHTML = "";
+
+        try {
+            const resposta = await fetch(`${API_PEDIDOS}/pendentes`);
+            if (!resposta.ok) {
+                throw new Error("Erro " + resposta.status);
+            }
+
+            const pedidos = await resposta.json();
+
+            if (pedidos.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 4;
+                td.textContent = "Nenhum pedido pendente no momento.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            pedidos.forEach(pedido => {
+                const tr = document.createElement("tr");
+
+                const tdId = document.createElement("td");
+                tdId.textContent = String(pedido.id).padStart(3, "0");
+
+                const tdDataPedido = document.createElement("td");
+                tdDataPedido.textContent = formatarData(pedido.dataPedido);
+
+                const tdDataEntrega = document.createElement("td");
+                tdDataEntrega.textContent = formatarData(pedido.dataEntrega);
+
+                const tdAcao = document.createElement("td");
+
+                const btnAceitar = document.createElement("button");
+                btnAceitar.className = "acao";
+                btnAceitar.innerHTML = '<img src="media/v.png" alt="Botão de aceitar">';
+                btnAceitar.dataset.pedidoId = pedido.id;
+
+                const btnRecusar = document.createElement("button");
+                btnRecusar.className = "acao";
+                btnRecusar.innerHTML = '<img src="media/x.png" alt="Botão de recusar">';
+                btnRecusar.dataset.pedidoId = pedido.id;
+
+                tdAcao.append(btnAceitar, " ", btnRecusar);
+                tr.append(tdId, tdDataPedido, tdDataEntrega, tdAcao);
+                tbody.appendChild(tr);
+            });
+        } catch (erro) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 4;
+            td.textContent = "Não foi possível carregar os pedidos pendentes.";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
+    }
+
+    carregarPedidosPendentes();
+</script>
 </html>

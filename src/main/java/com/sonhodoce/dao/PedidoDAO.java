@@ -130,4 +130,38 @@ public class PedidoDAO {
         }
         return pedidos;
     }
+
+    public List<PedidoResumoDTO> buscarPedidosPendentes() {
+        String sql = """
+                SELECT p.id_pedido,
+                       p.data_pedido,
+                       p.data_entrega,
+                       p.status_pedido,
+                       COALESCE(pg.status_pagamento, 'PENDENTE') AS status_pagamento
+                FROM pedido p
+                LEFT JOIN pagamento pg ON pg.pedido_id = p.id_pedido
+                WHERE p.status_pedido = 'PENDENTE'
+                ORDER BY p.data_entrega ASC NULLS LAST, p.id_pedido ASC
+            """;
+
+        List<PedidoResumoDTO> pedidos = new ArrayList<>();
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            while (rs.next()) {
+                Date dataPedido = rs.getDate("data_pedido");
+                Date dataEntrega = rs.getDate("data_entrega");
+                pedidos.add(new PedidoResumoDTO(
+                        rs.getInt("id_pedido"),
+                        dataPedido != null ? dataPedido.toString() : null,
+                        dataEntrega != null ? dataEntrega.toString() : null,
+                        rs.getString("status_pedido"),
+                        rs.getString("status_pagamento")
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar pedidos pendentes: " + e.getMessage(), e);
+        }
+        return pedidos;
+    }
 }

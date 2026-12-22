@@ -23,4 +23,8 @@ public class PedidoRepository {
     public List<PedidoResumoDTO> buscarPorCliente(int clienteId) {
         return pedidoDAO.buscarPedidosPorCliente(clienteId);
     }
+
+    public List<PedidoResumoDTO> buscarPendentes() {
+        return pedidoDAO.buscarPedidosPendentes();
+    }
 }
