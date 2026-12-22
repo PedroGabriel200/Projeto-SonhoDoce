@@ -43,7 +43,7 @@ public class ProdutoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable("id") long id, @RequestBody ProdutoDTO dto) {
+    public ResponseEntity<?> atualizar(@PathVariable("id") int id, @RequestBody ProdutoDTO dto) {
         try {
             Produto produto = facade.atualizarProduto(id, dto);
             return ResponseEntity.ok(produto);
@@ -55,7 +55,7 @@ public class ProdutoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deletar(@PathVariable("id") long id) {
+    public ResponseEntity<String> deletar(@PathVariable("id") int id) {
         try {
             boolean apagado = facade.removerProduto(id);
             if (apagado) {

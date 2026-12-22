@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class ProdutoRepository implements IRepository<Produto, Long> {
+public class ProdutoRepository implements IRepository<Produto, Integer> {
 
     private final ProdutoDAO produtoDAO;
 
@@ -24,8 +24,8 @@ public class ProdutoRepository implements IRepository<Produto, Long> {
     }
 
     @Override
-    public Optional<Produto> buscarPorId(Long id) {
-        return produtoDAO.buscarPorId(id.intValue());
+    public Optional<Produto> buscarPorId(Integer id) {
+        return produtoDAO.buscarPorId(id);
     }
 
     @Override
@@ -34,14 +34,14 @@ public class ProdutoRepository implements IRepository<Produto, Long> {
     }
 
     @Override
-    public Produto atualizar(Long id, Produto produto) {
-        produtoDAO.atualizar(id.intValue(), produto);
+    public Produto atualizar(Integer id, Produto produto) {
+        produtoDAO.atualizar(id, produto);
         return produto;
     }
 
     @Override
-    public void deletar(Long id) {
-        produtoDAO.deletar(id.intValue());
+    public void deletar(Integer id) {
+        produtoDAO.deletar(id);
     }
 
     public List<Produto> listarAtivos() {

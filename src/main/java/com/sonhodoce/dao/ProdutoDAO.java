@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
-public class ProdutoDAO implements IDAO<Produto, Long> {
+public class ProdutoDAO implements IDAO<Produto, Integer> {
 
     private static final String COLUNAS =
             "id_produto, nome_produto, tipo_produto, sabor, tamanho, categoria, valor_unitario, ativo";

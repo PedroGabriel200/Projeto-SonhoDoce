@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ProdutoService implements IService<Produto, Long> {
+public class ProdutoService implements IService<Produto, Integer> {
     private final ProdutoRepository produtoRepository;
 
     public ProdutoService(ProdutoRepository produtoRepository) {
@@ -26,7 +26,7 @@ public class ProdutoService implements IService<Produto, Long> {
     }
 
     @Override
-    public Optional<Produto> buscarPorId(Long id) {
+    public Optional<Produto> buscarPorId(Integer id) {
         validarId(id);
         return produtoRepository.buscarPorId(id);
     }
@@ -37,7 +37,7 @@ public class ProdutoService implements IService<Produto, Long> {
     }
 
     @Override
-    public Produto atualizar(Long id, Produto produto) {
+    public Produto atualizar(Integer id, Produto produto) {
         validarId(id);
         validar(produto);
         if (produtoRepository.buscarPorId(id).isEmpty()) {
@@ -47,7 +47,7 @@ public class ProdutoService implements IService<Produto, Long> {
     }
 
     @Override
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         validarId(id);
         if (produtoRepository.buscarPorId(id).isEmpty()) {
             throw new IllegalArgumentException("Produto não encontrado");
@@ -66,7 +66,7 @@ public class ProdutoService implements IService<Produto, Long> {
         return produtoRepository.listarPorTipo(tipo);
     }
 
-    public Produto desativar(Long id) {
+    public Produto desativar(Integer id) {
         validarId(id);
         Produto produto = produtoRepository.buscarPorId(id)
                 .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
@@ -74,7 +74,7 @@ public class ProdutoService implements IService<Produto, Long> {
         return produtoRepository.atualizar(id, produto);
     }
 
-    public boolean remover(Long id) {
+    public boolean remover(Integer id) {
         try {
             deletar(id);
             return true;
@@ -90,7 +90,7 @@ public class ProdutoService implements IService<Produto, Long> {
         return salvar(produto);
     }
 
-    public Produto atualizar(Long id, ProdutoDTO dto) {
+    public Produto atualizar(Integer id, ProdutoDTO dto) {
         return atualizar(id, converter(dto));
     }
 
@@ -120,7 +120,7 @@ public class ProdutoService implements IService<Produto, Long> {
         }
     }
 
-    private void validarId(Long id) {
+    private void validarId(Integer id) {
         if (id == null || id <= 0) {
             throw new IllegalArgumentException("O id informado é inválido");
         }

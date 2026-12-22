@@ -48,7 +48,7 @@ public class Fachada {
         return produtoService.cadastrar(dto);
     }
 
-    public Optional<Produto> buscarProduto(Long id) {
+    public Optional<Produto> buscarProduto(int id) {
         return produtoService.buscarPorId(id);
     }
 
@@ -65,19 +65,19 @@ public class Fachada {
         return produtoService.listarPorTipo(tipo);
     }
 
-    public Produto atualizarProduto(Long id, ProdutoDTO dto) {
+    public Produto atualizarProduto(int id, ProdutoDTO dto) {
         return produtoService.atualizar(id, dto);
     }
 
-    public Produto desativarProduto(Long id) {
+    public Produto desativarProduto(int id) {
         return produtoService.desativar(id);
     }
 
-    public void deletarProduto(Long id) {
+    public void deletarProduto(int id) {
         produtoService.deletar(id);
     }
 
-    public boolean removerProduto(Long id) {
+    public boolean removerProduto(int id) {
         return produtoService.remover(id);
     }
 //    // pagamento
