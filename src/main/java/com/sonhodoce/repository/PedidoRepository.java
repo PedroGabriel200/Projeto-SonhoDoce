@@ -5,11 +5,15 @@ import com.sonhodoce.model.Pedido;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class PedidoRepository implements IRepository<Pedido, Long> {
+public class PedidoRepository {
 
     private final PedidoDAO pedidoDAO;
 
     public PedidoRepository(PedidoDAO pedidoDAO) {
         this.pedidoDAO = pedidoDAO;
+    }
+
+    public int cadastrar(Pedido pedido) {
+        return pedidoDAO.cadastrarPedido(pedido);
     }
 }

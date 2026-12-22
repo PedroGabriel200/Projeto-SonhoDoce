@@ -1,8 +1,95 @@
 package com.sonhodoce.dao;
 
+import com.sonhodoce.dto.CadastroPedidoDTO;
+import com.sonhodoce.model.ItemPedido;
 import com.sonhodoce.model.Pedido;
 import org.springframework.stereotype.Component;
 
+import java.sql.*;
+
 @Component
-public class PedidoDAO implements IDAO<Pedido, Long> {
+public class PedidoDAO {
+    private final ConnectionFactory connectionFactory;
+
+    public PedidoDAO(ConnectionFactory connectionFactory) {
+        this.connectionFactory = connectionFactory;
+    }
+
+    public int cadastrarPedido(Pedido pedido) {
+        String sqlPedido = """
+                    INSERT INTO pedido (data_entrega, status_pedido, tipo_entrega, desconto, observacao, cliente_id, endereco_id)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    RETURNING id_pedido
+                """;
+
+        String sqlItem = """
+                    INSERT INTO pedido_produto (pedido_id, produto_id, quantidade, preferencias)
+                    VALUES (?, ?, ?, ?)
+                """;
+
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try {
+                int pedidoId;
+
+                try (PreparedStatement stmtPedido = conexao.prepareStatement(sqlPedido)) {
+                    if (pedido.getDataEntrega() != null && !pedido.getDataEntrega().isBlank()) {
+                        stmtPedido.setDate(1, Date.valueOf(pedido.getDataEntrega().trim()));
+                    } else {
+                        stmtPedido.setNull(1, Types.DATE);
+                    }
+
+                    stmtPedido.setString(2, pedido.getStatusPedido().name());
+                    stmtPedido.setString(3, pedido.getTipoEntrega().name());
+                    stmtPedido.setBigDecimal(4, pedido.getDesconto());
+
+                    if (pedido.getObservacao() != null && !pedido.getObservacao().isBlank()) {
+                        stmtPedido.setString(5, pedido.getObservacao().trim());
+                    } else {
+                        stmtPedido.setNull(5, Types.VARCHAR);
+                    }
+
+                    stmtPedido.setInt(6, pedido.getClienteId());
+
+                    if (pedido.getEnderecoId() != null) {
+                        stmtPedido.setInt(7, pedido.getEnderecoId());
+                    } else {
+                        stmtPedido.setNull(7, Types.INTEGER);
+                    }
+
+                    try (ResultSet rs = stmtPedido.executeQuery()) {
+                        if (!rs.next()) {
+                            throw new SQLException("Não foi possível obter o id do pedido criado.");
+                        }
+                        pedidoId = rs.getInt("id_pedido");
+                    }
+                }
+
+                try (PreparedStatement stmtItem = conexao.prepareStatement(sqlItem)) {
+                    for (ItemPedido item : pedido.getItens()) {
+                        stmtItem.setInt(1, pedidoId);
+                        stmtItem.setInt(2, item.getProdutoId());
+                        stmtItem.setInt(3, item.getQuantidade());
+
+                        if (item.getPreferencias() != null && !item.getPreferencias().isBlank()) {
+                            stmtItem.setString(4, item.getPreferencias().trim());
+                        } else {
+                            stmtItem.setNull(4, Types.VARCHAR);
+                        }
+
+                        stmtItem.addBatch();
+                    }
+                    stmtItem.executeBatch();
+                }
+
+                conexao.commit();
+                return pedidoId;
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao cadastrar pedido: " + e.getMessage(), e);
+        }
+    }
 }

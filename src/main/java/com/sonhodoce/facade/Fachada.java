@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class Fachada {
 
-//    private final PedidoService pedidoService;
 //    private final PagamentoService pagamentoService;
     private final ProdutoService produtoService;
     private final ClienteService clienteService;
@@ -21,18 +20,18 @@ public class Fachada {
     private final LoginService loginService;
     private final TelefoneService telefoneService;
     private final EnderecoService enderecoService;
+    private final PedidoService pedidoService;
     
     public Fachada(
-//            PedidoService pedidoService,
 //            PagamentoService pagamentoService,
             ProdutoService produtoService,
             ClienteService clienteService,
             FuncionarioService funcionarioService,
             LoginService loginService,
             TelefoneService telefoneService,
-            EnderecoService enderecoService
+            EnderecoService enderecoService,
+            PedidoService pedidoService
             ) {
-//        this.pedidoService = pedidoService;
 //        this.pagamentoService = pagamentoService;
         this.produtoService = produtoService;
         this.clienteService = clienteService;
@@ -40,6 +39,7 @@ public class Fachada {
         this.loginService = loginService;
         this.telefoneService = telefoneService;
         this.enderecoService = enderecoService;
+        this.pedidoService = pedidoService;
     }
 
 //    // produto
@@ -158,5 +158,9 @@ public class Fachada {
 
     public List<Endereco> listarEnderecos(int usuarioId) {
         return enderecoService.listarPorUsuario(usuarioId);
+    }
+
+    public int cadastrarPedido(CadastroPedidoDTO dto) {
+        return pedidoService.cadastrar(dto);
     }
 }
