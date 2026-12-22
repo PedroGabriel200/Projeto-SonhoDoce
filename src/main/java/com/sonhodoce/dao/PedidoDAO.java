@@ -1,11 +1,14 @@
 package com.sonhodoce.dao;
 
 import com.sonhodoce.dto.CadastroPedidoDTO;
+import com.sonhodoce.dto.PedidoResumoDTO;
 import com.sonhodoce.model.ItemPedido;
 import com.sonhodoce.model.Pedido;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class PedidoDAO {
@@ -91,5 +94,40 @@ public class PedidoDAO {
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao cadastrar pedido: " + e.getMessage(), e);
         }
+    }
+
+    public List<PedidoResumoDTO> buscarPedidosPorCliente(int clienteId) {
+        String sql = """
+                SELECT p.id_pedido,
+                       p.data_pedido,
+                       p.data_entrega,
+                       p.status_pedido,
+                       COALESCE(pg.status_pagamento, 'PENDENTE') AS status_pagamento
+                FROM pedido p
+                LEFT JOIN pagamento pg ON pg.pedido_id = p.id_pedido
+                WHERE p.cliente_id = ?
+                ORDER BY p.id_pedido DESC
+            """;
+
+        List<PedidoResumoDTO> pedidos = new ArrayList<>();
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql)) {
+            statement.setInt(1, clienteId);
+            try (ResultSet rs = statement.executeQuery()) {
+                while (rs.next()) {
+                    Date dataEntrega = rs.getDate("data_entrega");
+                    pedidos.add(new PedidoResumoDTO(
+                            rs.getInt("id_pedido"),
+                            rs.getDate("data_pedido").toString(),
+                            dataEntrega != null ? dataEntrega.toString() : null,
+                            rs.getString("status_pedido"),
+                            rs.getString("status_pagamento")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar pedidos do cliente: " + e.getMessage(), e);
+        }
+        return pedidos;
     }
 }

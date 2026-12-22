@@ -2,6 +2,7 @@ package com.sonhodoce.service;
 
 import com.sonhodoce.dto.CadastroPedidoDTO;
 import com.sonhodoce.dto.ItemPedidoDTO;
+import com.sonhodoce.dto.PedidoResumoDTO;
 import com.sonhodoce.model.ItemPedido;
 import com.sonhodoce.model.Pedido;
 import com.sonhodoce.model.StatusPedido;
@@ -74,5 +75,12 @@ public class PedidoService {
         pedido.setItens(itens);
 
         return pedidoRepository.cadastrar(pedido);
+    }
+
+    public List<PedidoResumoDTO> listarPorCliente(int clienteId) {
+        if (clienteId <= 0) {
+            throw new IllegalArgumentException("Cliente inválido.");
+        }
+        return pedidoRepository.buscarPorCliente(clienteId);
     }
 }

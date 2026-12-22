@@ -163,4 +163,8 @@ public class Fachada {
     public int cadastrarPedido(CadastroPedidoDTO dto) {
         return pedidoService.cadastrar(dto);
     }
+
+    public List<PedidoResumoDTO> listarPedidosDoCliente(int clienteId) {
+        return pedidoService.listarPorCliente(clienteId);
+    }
 }

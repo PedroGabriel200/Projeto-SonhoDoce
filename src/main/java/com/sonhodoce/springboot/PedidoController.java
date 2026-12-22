@@ -34,4 +34,15 @@ public class PedidoController {
             return ResponseEntity.internalServerError().body("Erro ao cadastrar pedido: " + e.getMessage());
         }
     }
+
+    @GetMapping("/cliente/{clienteId}")
+    public ResponseEntity<?> listarPorCliente(@PathVariable("clienteId") int clienteId) {
+        try {
+            return ResponseEntity.ok(facade.listarPedidosDoCliente(clienteId));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError().body("Erro ao buscar pedidos: " + e.getMessage());
+        }
+    }
 }
