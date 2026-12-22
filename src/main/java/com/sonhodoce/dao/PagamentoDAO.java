@@ -90,7 +90,7 @@ public class PagamentoDAO implements IDAO<Pagamento, Long> {
 
         try (Connection conexao = DriverManager.getConnection(URL, USUARIO_DB, SENHA_DB);
             PreparedStatement statement = conexao.prepareStatement(sql)) {
-            
+
                 ResultSet resultSet = statement.executeQuery();
                 while (resultSet.next()) {
                     Pagamento pagamento = new Pagamento();
@@ -111,7 +111,7 @@ public class PagamentoDAO implements IDAO<Pagamento, Long> {
                 }
             }
         catch (SQLException e) {
-           throw new RuntimeException("Ocorreu um erro ao listar os pagamentos: " + e.getMessage()); 
+           throw new RuntimeException("Ocorreu um erro ao listar os pagamentos: " + e.getMessage());
         }
 
         return pagamentos;
