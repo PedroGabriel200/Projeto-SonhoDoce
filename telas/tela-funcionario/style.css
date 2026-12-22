@@ -213,7 +213,7 @@ footer > button{
 }
 
 #cadastros h3{
-    background-color: var(--cor02);
+    background-color: var(--cor03);
     border-radius: 20px 20px 0px 0px;
 }
 
@@ -244,3 +244,28 @@ h4{
     font-size: 35px;
 }
 
+#tipo{
+    margin-right: 50px;
+}
+
+#funcionarios{
+    display: flex;
+    flex-direction: column;
+}
+
+#btn-cadastrar-funcionario{
+    margin: 5px auto 30px auto;
+}
+
+#deletar-funcionario{
+    display: flex;
+    flex-direction: row;
+}
+
+#deletar-funcionario > select{
+    margin: 0px;
+}
+
+#btn-deletar-funcionario{
+    margin-left: 10px;
+}
