@@ -1,5 +1,6 @@
 package com.sonhodoce.service;
 
+import com.sonhodoce.dto.CadastroPagamentoDTO;
 import com.sonhodoce.model.Pagamento;
 import com.sonhodoce.repository.PagamentoRepository;
 
@@ -11,11 +12,13 @@ import com.sonhodoce.model.StatusPagamento;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class PagamentoService implements IService<Pagamento, Long> {
 
     private final PagamentoRepository pagamentoRepository;
+    private static final Set<String> FORMAS_VALIDAS = Set.of("pix", "especie", "credito", "debito");
 
     public PagamentoService(PagamentoRepository pagamentoRepository) {
         this.pagamentoRepository = pagamentoRepository;
@@ -83,5 +86,21 @@ public class PagamentoService implements IService<Pagamento, Long> {
         }
 
         pagamentoRepository.deletar(id);
+    }
+
+    public void registrarPago(CadastroPagamentoDTO dto) {
+        if (dto.pedidoId() <= 0) {
+            throw new IllegalArgumentException("Pedido inválido.");
+        }
+        if (dto.formaPagamento() == null || dto.formaPagamento().isBlank()) {
+            throw new IllegalArgumentException("Forma de pagamento obrigatória.");
+        }
+
+        String forma = dto.formaPagamento().trim().toLowerCase();
+        if (!FORMAS_VALIDAS.contains(forma)) {
+            throw new IllegalArgumentException("Forma de pagamento inválida: " + forma);
+        }
+
+        pagamentoRepository.registrarPagamentoPago(dto.pedidoId(), forma);
     }
 }
