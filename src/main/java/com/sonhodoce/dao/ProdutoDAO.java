@@ -1,5 +1,6 @@
 package com.sonhodoce.dao;
 
+import com.sonhodoce.exception.ProdutoEmUsoException;
 import com.sonhodoce.model.Produto;
 import com.sonhodoce.model.TipoProduto;
 import org.springframework.stereotype.Component;
@@ -9,9 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// Este DAO só acessa a tabela produto (um DAO por tabela).
 @Component
-public class ProdutoDAO implements IDAO<Produto, Long> {
+public class ProdutoDAO implements IDAO<Produto, Integer> {
 
     private static final String COLUNAS =
             "id_produto, nome_produto, tipo_produto, sabor, tamanho, categoria, valor_unitario, ativo";
@@ -59,7 +59,6 @@ public class ProdutoDAO implements IDAO<Produto, Long> {
         return listar(sql);
     }
 
-    // só os produtos que aparecem no cardápio
     public List<Produto> listarAtivos() {
         String sql = "SELECT " + COLUNAS + " FROM produto WHERE ativo = true ORDER BY id_produto";
         return listar(sql);
@@ -107,9 +106,8 @@ public class ProdutoDAO implements IDAO<Produto, Long> {
             statement.setInt(1, id);
             statement.executeUpdate();
         } catch (SQLException e) {
-            // 23503 = o produto já está em algum pedido (chave estrangeira em pedido_produto)
             if ("23503".equals(e.getSQLState())) {
-                throw new RuntimeException("O produto já está em pedidos e não pode ser apagado, desative ele");
+                throw new ProdutoEmUsoException();
             }
             throw new RuntimeException("Ocorreu um erro ao deletar o produto: " + e.getMessage());
         }
@@ -131,7 +129,7 @@ public class ProdutoDAO implements IDAO<Produto, Long> {
 
     private void preencher(PreparedStatement statement, Produto produto) throws SQLException {
         statement.setString(1, produto.getNome());
-        statement.setString(2, produto.getTipo().name().toLowerCase()); // no banco fica em minúsculo
+        statement.setString(2, produto.getTipo().name().toLowerCase());
         statement.setString(3, produto.getSabor());
         statement.setString(4, produto.getTamanho());
         statement.setString(5, produto.getCategoria());
