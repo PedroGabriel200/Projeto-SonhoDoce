@@ -358,7 +358,9 @@
         imgAdicionar.src = "media/add.png";
         imgAdicionar.alt = "Adicionar";
         botaoAdicionar.appendChild(imgAdicionar);
-        botaoAdicionar.addEventListener("click", mostrarNotificacao);
+        botaoAdicionar.addEventListener("click", function () {
+          adicionarAoCarrinho(produto);
+        });
 
         cartao.append(titulo, document.createElement("br"), icone, document.createElement("br"), preco, document.createElement("br"), botaoAdicionar);
         return cartao;
@@ -398,6 +400,27 @@
       }
 
       carregarProdutos();
+
+      function adicionarAoCarrinho(produto) {
+        const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+        const itemExistente = carrinho.find(item => item.id === produto.id);
+
+        if (itemExistente) {
+          itemExistente.quantidade += 1;
+        } else {
+          carrinho.push({
+            id: produto.id,
+            nome: produto.nome,
+            preco: Number(produto.valorUnitario),
+            tipo: produto.tipo,
+            quantidade: 1
+          });
+        }
+
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        mostrarNotificacao();
+      }
     </script>
   </main>
 </div>
