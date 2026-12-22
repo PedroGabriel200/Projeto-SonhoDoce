@@ -26,13 +26,13 @@ public class EnderecoController {
     }
 
     @GetMapping
-    public List<Endereco> listar(@PathVariable int id) {
+    public List<Endereco> listar(@PathVariable("id") int id) {
         return facade.listarEnderecos(id);
     }
 
     @PutMapping("/{enderecoId}")
     public ResponseEntity<String> atualizar(
-            @PathVariable int id,
+            @PathVariable("id") int id,
             @PathVariable int enderecoId,
             @RequestBody EnderecoDTO dto
     ) {

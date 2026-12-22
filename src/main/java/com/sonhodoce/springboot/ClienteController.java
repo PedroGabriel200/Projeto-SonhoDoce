@@ -31,7 +31,7 @@ public class ClienteController {
         }
     }
     @GetMapping("/{id}")
-    public ResponseEntity<?> buscarPorId(@PathVariable int id) {
+    public ResponseEntity<?> buscarPorId(@PathVariable("id") int id) {
         try {
             return ResponseEntity.ok(facade.buscarClientePorId(id));
         } catch (IllegalArgumentException e) {
@@ -41,7 +41,7 @@ public class ClienteController {
 
     @PutMapping("/{id}")
     public ResponseEntity<String> atualizar(
-            @PathVariable int id,
+            @PathVariable("id") int id,
             @RequestBody AtualizarClienteDTO dto
     ) {
         try {
