@@ -25,4 +25,8 @@ public class ClienteRepository {
     public Optional<Cliente> buscarPorId(int id) {
         return clienteDAO.buscarClientePorId(id);
     }
+
+    public void atualizar(int id, String nome, String email, String dataNascimento) {
+        clienteDAO.atualizarCliente(id, nome, email, dataNascimento);
+    }
 }
