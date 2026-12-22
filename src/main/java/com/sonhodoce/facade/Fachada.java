@@ -13,51 +13,44 @@ import org.springframework.stereotype.Component;
 @Component
 public class Fachada {
 
-    private final PedidoService pedidoService;
-    private final PagamentoService pagamentoService;
+//    private final PedidoService pedidoService;
+//    private final PagamentoService pagamentoService;
     private final ProdutoService produtoService;
     private final ClienteService clienteService;
     private final FuncionarioService funcionarioService;
     private final LoginService loginService;
-
-    public record ProdutoDTO(
-            String nome,
-            TipoProduto tipo,
-            String sabor,
-            String tamanho,
-            String categoria,
-            BigDecimal valorUnitario,
-            boolean ativo) {}
+    private final TelefoneService telefoneService;
+    private final EnderecoService enderecoService;
     
     public Fachada(
-            PedidoService pedidoService,
-            PagamentoService pagamentoService,
+//            PedidoService pedidoService,
+//            PagamentoService pagamentoService,
             ProdutoService produtoService,
             ClienteService clienteService,
             FuncionarioService funcionarioService,
-            LoginService loginService
+            LoginService loginService,
+            TelefoneService telefoneService,
+            EnderecoService enderecoService
             ) {
-        this.pedidoService = pedidoService;
-        this.pagamentoService = pagamentoService;
+//        this.pedidoService = pedidoService;
+//        this.pagamentoService = pagamentoService;
         this.produtoService = produtoService;
         this.clienteService = clienteService;
         this.funcionarioService = funcionarioService;
         this.loginService = loginService;
+        this.telefoneService = telefoneService;
+        this.enderecoService = enderecoService;
     }
 
-    public Usuario login(LoginDTO dto) {
-        return usuarioService.login(dto.email(), dto.senha());
-    }
-
-    // produto
-
-    public Produto cadastrarProduto(ProdutoDTO dto) {
-        return produtoService.cadastrar(dto);
-    }
-
-    public Optional<Produto> buscarProduto(Long id) {
-        return produtoService.buscarPorId(id);
-    }
+//    // produto
+//
+//    public Produto cadastrarProduto(ProdutoDTO dto) {
+//        return produtoService.cadastrar(dto);
+//    }
+//
+//    public Optional<Produto> buscarProduto(Long id) {
+//        return produtoService.buscarPorId(id);
+//    }
 
     public List<Produto> listarProdutos() {
         return produtoService.listarTodos();
@@ -67,39 +60,50 @@ public class Fachada {
     public List<Produto> listarProdutosAtivos() {
         return produtoService.listarAtivos();
     }
+//
+//    public List<Produto> listarProdutosPorTipo(TipoProduto tipo) {
+//        return produtoService.listarPorTipo(tipo);
+//    }
+//
+//    public Produto atualizarProduto(Long id, ProdutoDTO dto) {
+//        return produtoService.atualizar(id, dto);
+//    }
+//
+//    public Produto desativarProduto(Long id) {
+//        return produtoService.desativar(id);
+//    }
+//
+//    public void deletarProduto(Long id) {
+//        produtoService.deletar(id);
+//    }
+//    // pagamento
+//
+//    // criar pagamento
+//    public Pagamento criarPagamento(Pagamento pagamento) {
+//
+//        return pagamentoService.salvar(pagamento);
+//    }
+//
+//    // confirmar pagamento
+//    public Pagamento confirmarPagamento(Long id) {
+//
+//        return pagamentoService.confirmarPagamento(id);
+//    }
+//
+//    // buscar pagamento
+//    public Optional<Pagamento> buscarPagamento(Long id) {
+//        return pagamentoService.buscarPorId(id);
+//    }
 
-    public List<Produto> listarProdutosPorTipo(TipoProduto tipo) {
-        return produtoService.listarPorTipo(tipo);
-    }
-
-    public Produto atualizarProduto(Long id, ProdutoDTO dto) {
-        return produtoService.atualizar(id, dto);
-    }
-
-    public Produto desativarProduto(Long id) {
-        return produtoService.desativar(id);
-    }
-
-    public void deletarProduto(Long id) {
-        produtoService.deletar(id);
-    }
-    // pagamento
-
-    // criar pagamento
-    public Pagamento criarPagamento(Pagamento pagamento) {
-
-        return pagamentoService.salvar(pagamento);
-    }
-
-    // confirmar pagamento
-    public Pagamento confirmarPagamento(Long id) {
-
-        return pagamentoService.confirmarPagamento(id);
-    }
-
-    // buscar pagamento
-    public Optional<Pagamento> buscarPagamento(Long id) {
-        return pagamentoService.buscarPorId(id);
+    public ClienteRespostaDTO buscarClientePorId(int id) {
+        Cliente cliente = clienteService.buscarPorId(id);
+        return new ClienteRespostaDTO(
+                cliente.getId(),
+                cliente.getNome(),
+                cliente.getEmail(),
+                cliente.getCpf(),
+                cliente.getDataNascimento(),
+                cliente.isFidelizado());
     }
 
     public void cadastrarCliente(CadastroClienteDTO dto){
@@ -130,5 +134,29 @@ public class Fachada {
                 usuario.getEmail(),
                 tipo,
                 nivel);
+    }
+
+    public void cadastrarTelefone(int usuarioId, TelefoneDTO dto) {
+        telefoneService.cadastrar(usuarioId, dto);
+    }
+
+    public List<Telefone> listarTelefones(int usuarioId) {
+        return telefoneService.listarPorUsuario(usuarioId);
+    }
+
+    public void atualizarTelefone(int usuarioId, int telefoneId, TelefoneDTO dto) {
+        telefoneService.atualizar(usuarioId, telefoneId, dto);
+    }
+
+    public void atualizarEndereco(int usuarioId, int enderecoId, EnderecoDTO dto) {
+        enderecoService.atualizar(usuarioId, enderecoId, dto);
+    }
+
+    public void atualizarCliente(int id, AtualizarClienteDTO dto) {
+        clienteService.atualizar(id, dto);
+    }
+
+    public List<Endereco> listarEnderecos(int usuarioId) {
+        return enderecoService.listarPorUsuario(usuarioId);
     }
 }

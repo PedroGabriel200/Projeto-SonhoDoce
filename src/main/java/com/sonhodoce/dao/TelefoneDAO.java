@@ -2,6 +2,7 @@ package com.sonhodoce.dao;
 
 import com.sonhodoce.model.Endereco;
 import com.sonhodoce.model.Telefone;
+import org.springframework.stereotype.Component;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,6 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 public class TelefoneDAO {
     private final ConnectionFactory connectionFactory;
     public TelefoneDAO(ConnectionFactory connectionFactory){
@@ -62,5 +64,35 @@ public class TelefoneDAO {
             throw new RuntimeException("Erro ao buscar telefone por id do usuario: " + e.getMessage(), e);
         }
         return telefones;
+    }
+
+    public void atualizarTelefone(int usuarioId, int telefoneId, Telefone telefone) {
+        String sql = """
+                UPDATE telefone
+                SET ddd = ?, numero = ?, tipo = ?
+                WHERE id_telefone = ? AND usuario_id = ?
+            """;
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql)) {
+                statement.setString(1, telefone.getDdd());
+                statement.setString(2, telefone.getNumero());
+                statement.setString(3, telefone.getTipo());
+                statement.setInt(4, telefoneId);
+                statement.setInt(5, usuarioId);
+
+                int linhasAfetadas = statement.executeUpdate();
+                if (linhasAfetadas == 0) {
+                    conexao.rollback();
+                    throw new IllegalArgumentException("Telefone não encontrado para este usuário.");
+                }
+                conexao.commit();
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao atualizar telefone: " + e.getMessage(), e);
+        }
     }
 }
