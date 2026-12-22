@@ -37,4 +37,19 @@ public class ClienteController {
             return ResponseEntity.status(404).body(e.getMessage());
         }
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> atualizar(
+            @PathVariable int id,
+            @RequestBody AtualizarClienteDTO dto
+    ) {
+        try {
+            facade.atualizarCliente(id, dto);
+            return ResponseEntity.ok("Dados atualizados com sucesso.");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError().body("Erro ao atualizar dados: " + e.getMessage());
+        }
+    }
 }
