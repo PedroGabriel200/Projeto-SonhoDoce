@@ -267,6 +267,13 @@
                 tdAcao.append(btnAceitar, " ", btnRecusar);
                 tr.append(tdId, tdDataPedido, tdDataEntrega, tdAcao);
                 tbody.appendChild(tr);
+
+                btnAceitar.addEventListener("click", () => alterarStatusPedido(pedido.id, "ACEITO"));
+                btnRecusar.addEventListener("click", () => {
+                    if (confirm(`Deseja realmente cancelar o pedido ${String(pedido.id).padStart(3, "0")}?`)) {
+                        alterarStatusPedido(pedido.id, "CANCELADO");
+                    }
+                });
             });
         } catch (erro) {
             const tr = document.createElement("tr");
@@ -279,5 +286,36 @@
     }
 
     carregarPedidosPendentes();
+
+    async function alterarStatusPedido(pedidoId, novoStatus) {
+        const usuarioSalvo = sessionStorage.getItem("usuario");
+        const usuario = usuarioSalvo ? JSON.parse(usuarioSalvo) : null;
+
+        const body = {
+            statusPedido: novoStatus,
+            funcionarioId: usuario ? usuario.id : null
+        };
+
+        try {
+            const resposta = await fetch(`${API_PEDIDOS}/${pedidoId}/status`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                alert(erro || "Não foi possível atualizar o status do pedido.");
+                return;
+            }
+
+            // Recarrega a lista para remover o pedido aceito/cancelado de "Novos Pedidos"
+            carregarPedidosPendentes();
+        } catch (erro) {
+            alert("Não foi possível conectar ao servidor.");
+        }
+    }
+
+
 </script>
 </html>

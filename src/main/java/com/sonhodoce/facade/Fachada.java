@@ -171,4 +171,8 @@ public class Fachada {
     public List<PedidoResumoDTO> listarPedidosPendentes() {
         return pedidoService.listarPendentes();
     }
+
+    public void atualizarStatusPedido(int pedidoId, AtualizarStatusPedidoDTO dto) {
+        pedidoService.atualizarStatus(pedidoId, dto);
+    }
 }

@@ -3,6 +3,7 @@ package com.sonhodoce.repository;
 import com.sonhodoce.dao.PedidoDAO;
 import com.sonhodoce.dto.PedidoResumoDTO;
 import com.sonhodoce.model.Pedido;
+import com.sonhodoce.model.StatusPedido;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -26,5 +27,9 @@ public class PedidoRepository {
 
     public List<PedidoResumoDTO> buscarPendentes() {
         return pedidoDAO.buscarPedidosPendentes();
+    }
+
+    public void atualizarStatus(int pedidoId, StatusPedido statusPedido, Integer funcionarioId) {
+        pedidoDAO.atualizarStatus(pedidoId, statusPedido, funcionarioId);
     }
 }

@@ -4,6 +4,7 @@ import com.sonhodoce.dto.CadastroPedidoDTO;
 import com.sonhodoce.dto.PedidoResumoDTO;
 import com.sonhodoce.model.ItemPedido;
 import com.sonhodoce.model.Pedido;
+import com.sonhodoce.model.StatusPedido;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
@@ -163,5 +164,38 @@ public class PedidoDAO {
             throw new RuntimeException("Erro ao buscar pedidos pendentes: " + e.getMessage(), e);
         }
         return pedidos;
+    }
+
+    public void atualizarStatus(int pedidoId, StatusPedido statusPedido, Integer funcionarioId) {
+        String sql = """
+                UPDATE pedido
+                SET status_pedido = ?, funcionario_id = ?
+                WHERE id_pedido = ?
+            """;
+
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement statement = conexao.prepareStatement(sql)) {
+                statement.setString(1, statusPedido.name());
+                if (funcionarioId != null) {
+                    statement.setInt(2, funcionarioId);
+                } else {
+                    statement.setNull(2, Types.INTEGER);
+                }
+                statement.setInt(3, pedidoId);
+
+                int linhas = statement.executeUpdate();
+                if (linhas == 0) {
+                    conexao.rollback();
+                    throw new IllegalArgumentException("Pedido não encontrado.");
+                }
+                conexao.commit();
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao atualizar status do pedido: " + e.getMessage(), e);
+        }
     }
 }
