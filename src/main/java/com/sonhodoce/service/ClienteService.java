@@ -38,4 +38,23 @@ public class ClienteService {
         }
         return cliente.get();
     }
+
+    public void atualizar(int id, AtualizarClienteDTO dto) {
+        if (dto.nome() == null || dto.nome().isBlank()) {
+            throw new IllegalArgumentException("O nome é obrigatório.");
+        }
+        if (dto.email() == null || dto.email().isBlank()) {
+            throw new IllegalArgumentException("O email é obrigatório.");
+        }
+        if (dto.dataNascimento() == null || dto.dataNascimento().isBlank()) {
+            throw new IllegalArgumentException("A data de nascimento é obrigatória.");
+        }
+
+        clienteRepository.atualizar(
+                id,
+                dto.nome().trim(),
+                dto.email().trim(),
+                dto.dataNascimento().trim()
+        );
+    }
 }
