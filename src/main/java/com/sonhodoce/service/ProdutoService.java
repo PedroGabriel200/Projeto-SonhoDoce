@@ -1,6 +1,7 @@
 package com.sonhodoce.service;
 
 import com.sonhodoce.dto.ProdutoDTO;
+import com.sonhodoce.exception.ProdutoEmUsoException;
 import com.sonhodoce.model.Produto;
 import com.sonhodoce.model.TipoProduto;
 import com.sonhodoce.repository.ProdutoRepository;
@@ -11,107 +12,117 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ProdutoService{
-    //  implements IService<Produto, Long>
+public class ProdutoService implements IService<Produto, Long> {
     private final ProdutoRepository produtoRepository;
 
     public ProdutoService(ProdutoRepository produtoRepository) {
         this.produtoRepository = produtoRepository;
     }
 
-//    @Override
-//    public Produto salvar(Produto produto) {
-//        validar(produto);
-//        return produtoRepository.salvar(produto);
-//    }
+    @Override
+    public Produto salvar(Produto produto) {
+        validar(produto);
+        return produtoRepository.salvar(produto);
+    }
 
-//    @Override
-//    public Optional<Produto> buscarPorId(Long id) {
-//        validarId(id);
-//        return produtoRepository.buscarPorId(id);
-//    }
+    @Override
+    public Optional<Produto> buscarPorId(Long id) {
+        validarId(id);
+        return produtoRepository.buscarPorId(id);
+    }
 
-    //@Override
+    @Override
     public List<Produto> listarTodos() {
         return produtoRepository.listarTodos();
     }
 
-//    @Override
-//    public Produto atualizar(Long id, Produto produto) {
-//        validarId(id);
-//        validar(produto);
-//        if (produtoRepository.buscarPorId(id).isEmpty()) {
-//            throw new IllegalArgumentException("Produto não encontrado");
-//        }
-//        return produtoRepository.atualizar(id, produto);
-//    }
+    @Override
+    public Produto atualizar(Long id, Produto produto) {
+        validarId(id);
+        validar(produto);
+        if (produtoRepository.buscarPorId(id).isEmpty()) {
+            throw new IllegalArgumentException("Produto não encontrado");
+        }
+        return produtoRepository.atualizar(id, produto);
+    }
 
-//    @Override
-//    public void deletar(Long id) {
-//        validarId(id);
-//        if (produtoRepository.buscarPorId(id).isEmpty()) {
-//            throw new IllegalArgumentException("Produto não encontrado");
-//        }
-//        produtoRepository.deletar(id);
-//    }
+    @Override
+    public void deletar(Long id) {
+        validarId(id);
+        if (produtoRepository.buscarPorId(id).isEmpty()) {
+            throw new IllegalArgumentException("Produto não encontrado");
+        }
+        produtoRepository.deletar(id);
+    }
 
     public List<Produto> listarAtivos() {
         return produtoRepository.listarAtivos();
     }
 
-//    public List<Produto> listarPorTipo(TipoProduto tipo) {
-//        if (tipo == null) {
-//            throw new IllegalArgumentException("O tipo do produto é obrigatório");
-//        }
-//        return produtoRepository.listarPorTipo(tipo);
-//    }
-//
-//    // tira o produto do cardápio sem apagar (serve para produto que já está em pedido)
-//    public Produto desativar(Long id) {
-//        validarId(id);
-//        Produto produto = produtoRepository.buscarPorId(id)
-//                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
-//        produto.setAtivo(false);
-//        return produtoRepository.atualizar(id, produto);
-//    }
-//
-//    public Produto cadastrar(ProdutoDTO dto) {
-//        return salvar(converter(dto));
-//    }
-//
-//    public Produto atualizar(Long id, ProdutoDTO dto) {
-//        return atualizar(id, converter(dto));
-//    }
-//
-//    private Produto converter(ProdutoDTO dto) {
-//        if (dto == null) {
-//            throw new IllegalArgumentException("Não é permitido produto nulo");
-//        }
-//        return new Produto(0, dto.nome(), dto.tipo(), dto.sabor(), dto.tamanho(), dto.categoria(),
-//                dto.valorUnitario(), dto.ativo());
-//    }
-//
-//    private void validar(Produto produto) {
-//        if (produto == null) {
-//            throw new IllegalArgumentException("Não é permitido produto nulo");
-//        }
-//        if (produto.getNome() == null || produto.getNome().isBlank()) {
-//            throw new IllegalArgumentException("Não é permitido nome vazio");
-//        }
-//        if (produto.getNome().length() > 100) {
-//            throw new IllegalArgumentException("O nome pode ter no máximo 100 caracteres");
-//        }
-//        if (produto.getTipo() == null) {
-//            throw new IllegalArgumentException("O tipo do produto é obrigatório");
-//        }
-//        if (produto.getValorUnitario() == null || produto.getValorUnitario().compareTo(BigDecimal.ZERO) <= 0) {
-//            throw new IllegalArgumentException("O valor do produto tem que ser maior que zero");
-//        }
-//    }
-//
-//    private void validarId(Long id) {
-//        if (id == null || id <= 0) {
-//            throw new IllegalArgumentException("O id informado é inválido");
-//        }
-//    }
+    public List<Produto> listarPorTipo(TipoProduto tipo) {
+        if (tipo == null) {
+            throw new IllegalArgumentException("O tipo do produto é obrigatório");
+        }
+        return produtoRepository.listarPorTipo(tipo);
+    }
+
+    public Produto desativar(Long id) {
+        validarId(id);
+        Produto produto = produtoRepository.buscarPorId(id)
+                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
+        produto.setAtivo(false);
+        return produtoRepository.atualizar(id, produto);
+    }
+
+    public boolean remover(Long id) {
+        try {
+            deletar(id);
+            return true;
+        } catch (ProdutoEmUsoException e) {
+            desativar(id);
+            return false;
+        }
+    }
+
+    public Produto cadastrar(ProdutoDTO dto) {
+        Produto produto = converter(dto);
+        produto.setAtivo(true);
+        return salvar(produto);
+    }
+
+    public Produto atualizar(Long id, ProdutoDTO dto) {
+        return atualizar(id, converter(dto));
+    }
+
+    private Produto converter(ProdutoDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Não é permitido produto nulo");
+        }
+        return new Produto(0, dto.nome(), dto.tipo(), dto.sabor(), dto.tamanho(), dto.categoria(),
+                dto.valorUnitario(), dto.ativo());
+    }
+
+    private void validar(Produto produto) {
+        if (produto == null) {
+            throw new IllegalArgumentException("Não é permitido produto nulo");
+        }
+        if (produto.getNome() == null || produto.getNome().isBlank()) {
+            throw new IllegalArgumentException("Não é permitido nome vazio");
+        }
+        if (produto.getNome().length() > 100) {
+            throw new IllegalArgumentException("O nome pode ter no máximo 100 caracteres");
+        }
+        if (produto.getTipo() == null) {
+            throw new IllegalArgumentException("O tipo do produto é obrigatório");
+        }
+        if (produto.getValorUnitario() == null || produto.getValorUnitario().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("O valor do produto tem que ser maior que zero");
+        }
+    }
+
+    private void validarId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("O id informado é inválido");
+        }
+    }
 }

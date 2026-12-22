@@ -42,15 +42,15 @@ public class Fachada {
         this.pedidoService = pedidoService;
     }
 
-//    // produto
-//
-//    public Produto cadastrarProduto(ProdutoDTO dto) {
-//        return produtoService.cadastrar(dto);
-//    }
-//
-//    public Optional<Produto> buscarProduto(Long id) {
-//        return produtoService.buscarPorId(id);
-//    }
+    // produto
+
+    public Produto cadastrarProduto(ProdutoDTO dto) {
+        return produtoService.cadastrar(dto);
+    }
+
+    public Optional<Produto> buscarProduto(Long id) {
+        return produtoService.buscarPorId(id);
+    }
 
     public List<Produto> listarProdutos() {
         return produtoService.listarTodos();
@@ -60,22 +60,26 @@ public class Fachada {
     public List<Produto> listarProdutosAtivos() {
         return produtoService.listarAtivos();
     }
-//
-//    public List<Produto> listarProdutosPorTipo(TipoProduto tipo) {
-//        return produtoService.listarPorTipo(tipo);
-//    }
-//
-//    public Produto atualizarProduto(Long id, ProdutoDTO dto) {
-//        return produtoService.atualizar(id, dto);
-//    }
-//
-//    public Produto desativarProduto(Long id) {
-//        return produtoService.desativar(id);
-//    }
-//
-//    public void deletarProduto(Long id) {
-//        produtoService.deletar(id);
-//    }
+
+    public List<Produto> listarProdutosPorTipo(TipoProduto tipo) {
+        return produtoService.listarPorTipo(tipo);
+    }
+
+    public Produto atualizarProduto(Long id, ProdutoDTO dto) {
+        return produtoService.atualizar(id, dto);
+    }
+
+    public Produto desativarProduto(Long id) {
+        return produtoService.desativar(id);
+    }
+
+    public void deletarProduto(Long id) {
+        produtoService.deletar(id);
+    }
+
+    public boolean removerProduto(Long id) {
+        return produtoService.remover(id);
+    }
 //    // pagamento
 //
 //    // criar pagamento
