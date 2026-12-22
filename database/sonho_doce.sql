@@ -284,57 +284,11 @@ GRANT SELECT ON produto, pagamento, vw_pedido_itens, vw_pedido_resumo TO role_cl
 GRANT SELECT, INSERT ON usuario, cliente, telefone, endereco TO role_cliente;
 GRANT SELECT, INSERT ON pedido, pedido_produto TO role_cliente;
 
-INSERT INTO usuario (nome, cpf, email, dataNascimento) VALUES
-    ('Késsya Maria',   '111.111.111-01', 'kessya@sonhodoce.com.br',  '2001-03-12'),
-    ('Pedro Gabriel',  '222.222.222-02', 'pedro@sonhodoce.com.br',   '2000-08-25'),
-    ('Raí Miguel',     '333.333.333-03', 'rai@sonhodoce.com.br',     '2002-01-19'),
-    ('Geneton',        '444.444.444-04', 'geneton@sonhodoce.com.br', '2001-11-04'),
-    ('Caio Ximendes',  '555.555.555-05', 'caio@cliente.com.br',      '2002-06-30'),
-    ('Mariana Souza',  '666.666.666-06', 'mariana@cliente.com.br',   '1999-09-14');
-
-INSERT INTO funcionario (usuario_id, cargo, nivelAcesso) VALUES
-    (1, 'gerente',   'GERENTE'),
-    (2, 'gerente',   'GERENTE'),
-    (3, 'atendente', 'ATENDENTE'),
-    (4, 'atendente', 'ATENDENTE');
-
-INSERT INTO cliente (usuario_id, fidelizado) VALUES (5, true), (6, false);
-
-INSERT INTO telefone (ddd, numero, tipo, usuario_id) VALUES
-    ('81', '99111-0001', 'celular', 1), ('81', '99222-0002', 'celular', 2),
-    ('81', '99333-0003', 'celular', 3), ('81', '99444-0004', 'celular', 4),
-    ('81', '99555-0005', 'celular', 5), ('81', '99666-0006', 'celular', 6);
-
-INSERT INTO endereco (numeroCasa, logradouro, bairro, cidade, estado, usuario_id) VALUES
-    ('120', 'Av. Cláudio José Gueiros Leite', 'Pau Amarelo',  'Paulista', 'PE', 1),
-    ('45',  'Rua da Aurora',                  'Janga',        'Paulista', 'PE', 2),
-    ('310', 'Rua do Sol',                     'Centro',       'Paulista', 'PE', 3),
-    ('88',  'Av. Marechal Floriano Peixoto',  'Centro',       'Paulista', 'PE', 4),
-    ('512', 'Rua Nossa Senhora do Ó',         'Pau Amarelo',  'Paulista', 'PE', 5),
-    ('74',  'Av. Dr. Cláudio Gueiros Leite',  'Maranguape I', 'Paulista', 'PE', 6);
-
-INSERT INTO produto (nome_produto, tipo_produto, sabor, tamanho, categoria, valor_unitario) VALUES
-    ('Bolo de Chocolate com Morango',     'bolo',    'chocolate com morango', 'médio',      'bolos',   85.00),
-    ('Torta de Limão Siciliano',          'torta',   'limão siciliano',       'média',      'tortas',  65.00),
-    ('Cento de Brigadeiro Gourmet',       'doce',    'chocolate',             '100 un',     'doces',   90.00),
-    ('Cento de Coxinha de Frango',        'salgado', 'frango',                '100 un',     'salgados', 75.00),
-    ('Kit Festa Sonho Doce (20 pessoas)', 'bolo',    'variado',               '20 pessoas', 'kits',   180.00);
-
-INSERT INTO pedido (data_pedido, data_entrega, status_pedido, tipo_entrega, desconto, observacao, cliente_id, funcionario_id, endereco_id) VALUES
-    (CURRENT_DATE, CURRENT_DATE + 2, 'FINALIZADO', 'DELIVERY',       10.00, 'Entregar no endereço cadastrado em Pau Amarelo', 5, 3, 5),
-    (CURRENT_DATE, CURRENT_DATE + 4, 'EM_PREPARO', 'RETIRADA_LOCAL',  0.00, 'Retirar na loja às 16h',                         5, 4, NULL),
-    (CURRENT_DATE, CURRENT_DATE + 5, 'PENDENTE',   'DELIVERY',       15.00, NULL,                                             6, NULL, 6);
-
-INSERT INTO pedido_produto (pedido_id, produto_id, quantidade, preferencias) VALUES
-    (1, 1, 1, 'Escrever "Parabéns Caio" no topo'),
-    (1, 3, 1, NULL),
-    (2, 4, 2, NULL),
-    (2, 2, 1, NULL),
-    (3, 5, 1, 'Sem açúcar na cobertura');
-
-INSERT INTO pagamento (forma_pagamento, valor_pago, data_pagamento, status_pagamento, pedido_id) VALUES
-    ('pix',     165.00, CURRENT_DATE, 'PAGO',     1),
-    ('credito', 215.00, NULL,         'PENDENTE', 2),
-    ('especie', 165.00, NULL,         'PENDENTE', 3);
+-- INSERT INTO produto (nome_produto, tipo_produto, sabor, tamanho, categoria, valor_unitario) VALUES
+--     ('Bolo de Chocolate com Morango',     'bolo',    'chocolate com morango', 'médio',      'bolos',   85.00),
+--     ('Torta de Limão Siciliano',          'torta',   'limão siciliano',       'média',      'tortas',  65.00),
+--     ('Cento de Brigadeiro Gourmet',       'doce',    'chocolate',             '100 un',     'doces',   90.00),
+--     ('Cento de Coxinha de Frango',        'salgado', 'frango',                '100 un',     'salgados', 75.00),
+--     ('Kit Festa Sonho Doce (20 pessoas)', 'bolo',    'variado',               '20 pessoas', 'kits',   180.00);
 
 COMMIT;
