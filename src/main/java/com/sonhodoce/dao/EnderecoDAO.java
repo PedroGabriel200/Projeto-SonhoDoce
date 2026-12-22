@@ -21,7 +21,7 @@ public class EnderecoDAO {
     }
     public void cadastrarEndereco(int usuarioId, Endereco endereco){
         String sql = """
-                    INSERT INTO endereco (logradouro, numeroCasa, bairro, cidade, estado, usuario_id) VALUES (?,?,?,?,?,?)
+                    INSERT INTO endereco (logradouro, numerocasa, bairro, cidade, estado, usuario_id) VALUES (?,?,?,?,?,?)
                 """;
         try (Connection conexao = connectionFactory.getConnection()){
             conexao.setAutoCommit(false);
@@ -45,7 +45,7 @@ public class EnderecoDAO {
 
     public List<Endereco> buscarEnderecos(int usuarioId){
         String sql = """
-                    SELECT id_endereco, logradouro, numeroCasa, bairro, cidade, estado, usuario_id 
+                    SELECT id_endereco, logradouro, numerocasa, bairro, cidade, estado, usuario_id 
                     FROM endereco
                     WHERE usuario_id = ?
                 """;
@@ -58,7 +58,7 @@ public class EnderecoDAO {
                 Endereco endereco = new Endereco(
                         resultSet.getInt("id_endereco"),
                         resultSet.getString("logradouro"),
-                        resultSet.getString("numeroCasa"),
+                        resultSet.getString("numerocasa"),
                         resultSet.getString("bairro"),
                         resultSet.getString("cidade"),
                         resultSet.getString("estado"),
@@ -75,7 +75,7 @@ public class EnderecoDAO {
     public void atualizarEndereco(int usuarioId, int enderecoId, Endereco endereco) {
         String sql = """
                     UPDATE endereco
-                    SET logradouro = ?, numeroCasa = ?, bairro = ?, cidade = ?, estado = ?
+                    SET logradouro = ?, numerocasa = ?, bairro = ?, cidade = ?, estado = ?
                     WHERE id_endereco = ? AND usuario_id = ?
                 """;
         try (Connection conexao = connectionFactory.getConnection()) {

@@ -234,7 +234,7 @@
 <main>
     <div>
         <h2>Meus Pedidos</h2>
-        <table>
+        <table id="tabelaPedidos">
             <thead>
             <tr>
                 <th>id</th>
@@ -244,15 +244,8 @@
                 <th>Pagamento</th>
             </tr>
             </thead>
-
             <tbody>
-            <tr>
-                <td>001</td>
-                <td>20/10/2026</td>
-                <td>11/12/2026</td>
-                <td>FINALIZADO</td>
-                <td>PAGO</td>
-            </tr>
+            <!-- Preenchido via JavaScript -->
             </tbody>
         </table>
     </div> <br>
@@ -381,6 +374,7 @@
 <script>
     // Endereço do backend. Ajuste se o servidor estiver em outra porta ou máquina.
     const API_URL = "http://localhost:8080/api/clientes";
+    const API_PEDIDOS = "http://localhost:8080/api/pedidos";
     let enderecoAtualId = null;
     let telefoneAtualId = null;
     let dataNascimentoIso = "";
@@ -461,6 +455,50 @@
             }
         } catch (erro) {
             // Sem endereço cadastrado ou falha ao buscar: os campos ficam em branco.
+        }
+
+        try {
+            const tbodyPedidos = document.querySelector("#tabelaPedidos tbody");
+            const respostaPedidos = await fetch(`${API_PEDIDOS}/cliente/${usuario.id}`);
+
+            tbodyPedidos.innerHTML = "";
+
+            if (respostaPedidos.ok) {
+                const pedidos = await respostaPedidos.json();
+
+                if (pedidos.length === 0) {
+                    const tr = document.createElement("tr");
+                    const td = document.createElement("td");
+                    td.colSpan = 5;
+                    td.textContent = "Você ainda não fez nenhum pedido.";
+                    tr.appendChild(td);
+                    tbodyPedidos.appendChild(tr);
+                } else {
+                    pedidos.forEach(pedido => {
+                        const tr = document.createElement("tr");
+
+                        const tdId = document.createElement("td");
+                        tdId.textContent = String(pedido.id).padStart(3, "0");
+
+                        const tdDataPedido = document.createElement("td");
+                        tdDataPedido.textContent = formatarData(pedido.dataPedido);
+
+                        const tdDataEntrega = document.createElement("td");
+                        tdDataEntrega.textContent = pedido.dataEntrega ? formatarData(pedido.dataEntrega) : "-";
+
+                        const tdStatus = document.createElement("td");
+                        tdStatus.textContent = pedido.statusPedido;
+
+                        const tdPagamento = document.createElement("td");
+                        tdPagamento.textContent = pedido.statusPagamento;
+
+                        tr.append(tdId, tdDataPedido, tdDataEntrega, tdStatus, tdPagamento);
+                        tbodyPedidos.appendChild(tr);
+                    });
+                }
+            }
+        } catch (erro) {
+            // Falha ao carregar pedidos
         }
     }
 

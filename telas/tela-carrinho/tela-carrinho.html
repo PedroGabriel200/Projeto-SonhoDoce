@@ -44,42 +44,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Torta de Limão</td>
-                        <td>R$ 60,00</td>
-                        <td class="qtd">2</td>
-                        <td>
-                            <button class="btn-add">+</button>
-                            <button class="btn-rmv">-</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Pastel de forno</td>
-                        <td>R$ 1,50</td>
-                        <td class="qtd">30</td>
-                        <td>
-                            <button class="btn-add">+</button>
-                            <button class="btn-rmv">-</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Mini coxinhas</td>
-                        <td>R$ 2,00</td>
-                        <td class="qtd">30</td>
-                        <td>
-                            <button class="btn-add">+</button>
-                            <button class="btn-rmv">-</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Brigadeiros</td>
-                        <td>R$ 2,00</td>
-                        <td class="qtd">30</td>
-                        <td>
-                            <button class="btn-add">+</button>
-                            <button class="btn-rmv">-</button>
-                        </td>
-                    </tr>
+                <!-- preenchendo via javascript trazendo os produtos da tela de inicio -->
                 </tbody>
                    
                 <tfoot>
@@ -145,108 +110,260 @@
     </div>
 
     <script>
-    //calculat o valor total quando a página carregar
-    document.addEventListener('DOMContentLoaded', function() {
-    calcularTotal();
-    });
 
-    //finalizar compra
-    const modal = document.getElementById('modalFinalizar');
+        const API_CLIENTES = "http://localhost:8080/api/clientes";
+        const API_PEDIDOS = "http://localhost:8080/api/pedidos";
+        let pedidoAtualId = null;
 
-    document.getElementById('btnFinalizar').addEventListener('click', function () {
-        modal.classList.add('aberto');
-    });
+        //calculat o valor total quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+        calcularTotal();
+        });
 
-    //btn voltar
-    document.getElementById('btnVoltarModal').addEventListener('click', function () {
-        modal.classList.remove('aberto');
-    });
+        //finalizar compra
+        const modal = document.getElementById('modalFinalizar');
 
-    //btn confirmar compra
-    document.getElementById('btnConfirmar').addEventListener('click', function (){
-        let telaPedido = document.getElementById('passoPedido');
-        let telaPagamento = document.getElementById('passoPagamento');
-        let selectPagamento = document.getElementById('pagamento');
-        let formaEscolhida = document.getElementById('formaEscolhida');
+        document.getElementById('btnFinalizar').addEventListener('click', function () {
+            modal.classList.add('aberto');
+            atualizarCampoEndereco();
+            carregarEnderecosNoSelect();
+        });
 
-        telaPedido.style.display='none';
-        telaPagamento.style.display='block';
-
-        
-        formaEscolhida.textContent = selectPagamento.options[selectPagamento.selectedIndex].text;
-            })
-
-        document.getElementById('btnJaPaguei').addEventListener('click', function () {
-            document.getElementById('statusPagamento').textContent = 'PAGO';
-            document.getElementById('btnConcluir').style.display = 'inline-block';
-            this.disabled = true;
-            });
-
-        document.getElementById('btnConcluir').addEventListener('click', function () {
+        //btn voltar
+        document.getElementById('btnVoltarModal').addEventListener('click', function () {
             modal.classList.remove('aberto');
-
-            document.getElementById('passoPedido').style.display = 'block';
-            document.getElementById('passoPagamento').style.display = 'none';
-            document.getElementById('statusPagamento').textContent = 'PENDENTE';
-            document.getElementById('btnJaPaguei').disabled = false;
-            this.style.display = 'none';
         });
 
-        //Botões de add e rmv
+        //btn confirmar compra
+        document.getElementById('btnConfirmar').addEventListener('click', async function () {
+            const usuarioSalvo = sessionStorage.getItem("usuario");
+            if (!usuarioSalvo) {
+                window.location.replace("../tela-login/login_novo.html");
+                return;
+            }
 
-        const botoesAdd = document.querySelectorAll('.btn-add');
-        const botoesRmv = document.querySelectorAll('.btn-rmv');
+            const usuario = JSON.parse(usuarioSalvo);
+            const carrinho = obterCarrinho();
 
-        botoesAdd.forEach(botao => {
-            botao.addEventListener('click', function() {
-                const linha = this.closest('tr');
-                const quantidade = linha.querySelector('.qtd');
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio.");
+                return;
+            }
 
-                quantidade.innerText = Number(quantidade.innerText) + 1;
+            const tipoEntrega = document.getElementById("entrega").value;
+            const enderecoVal = document.getElementById("endereco").value;
 
-                calcularTotal();
-            });
-        });
+            const dadosPedido = {
+                clienteId: usuario.id,
+                tipoEntrega: tipoEntrega,
+                enderecoId: tipoEntrega === "DELIVERY" && enderecoVal ? Number(enderecoVal) : null,
+                dataEntrega: document.getElementById("dataDesejada").value || null,
+                observacao: document.getElementById("observacao").value.trim() || null,
+                itens: carrinho.map(item => ({
+                    produtoId: item.id,
+                    quantidade: item.quantidade,
+                    preferencias: null
+                }))
+            };
 
-        botoesRmv.forEach(botao => {
-            botao.addEventListener('click', function() {
-                const linha = this.closest('tr');
-                const quantidade = linha.querySelector('.qtd');
+            const botaoConfirmar = this;
+            botaoConfirmar.disabled = true;
 
-                if (Number(quantidade.innerText) > 0) {
-                    quantidade.innerText = Number(quantidade.innerText) - 1;
+            try {
+                const resposta = await fetch(API_PEDIDOS, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dadosPedido)
+                });
+
+                if (!resposta.ok) {
+                    const textoErro = await resposta.text();
+                    alert(textoErro || "Não foi possível confirmar o pedido.");
+                    return;
                 }
 
-                calcularTotal();
-            });
+                const resultado = await resposta.json();
+                pedidoAtualId = resultado.idPedido;
+
+                // Salva o total antes de limpar o carrinho, para exibir no passo de pagamento
+                const totalAtual = document.getElementById('total').innerText;
+
+                localStorage.removeItem("carrinho");
+                renderizarCarrinho();
+
+                document.getElementById('valor-total').innerText = totalAtual;
+
+                const telaPedido = document.getElementById('passoPedido');
+                const telaPagamento = document.getElementById('passoPagamento');
+                const selectPagamento = document.getElementById('pagamento');
+                const formaEscolhida = document.getElementById('formaEscolhida');
+
+                telaPedido.style.display = 'none';
+                telaPagamento.style.display = 'block';
+                formaEscolhida.textContent = selectPagamento.options[selectPagamento.selectedIndex].text;
+            } catch (erro) {
+                alert("Não foi possível conectar ao servidor.");
+            } finally {
+                botaoConfirmar.disabled = false;
+            }
         });
 
-        //função total
+            document.getElementById('btnJaPaguei').addEventListener('click', function () {
+                document.getElementById('statusPagamento').textContent = 'PAGO';
+                document.getElementById('btnConcluir').style.display = 'inline-block';
+                this.disabled = true;
+                });
 
-        function calcularTotal() {
-    const linhas = document.querySelectorAll('#carrinho tbody tr');
-    let total = 0;
+            document.getElementById('btnConcluir').addEventListener('click', function () {
+                modal.classList.remove('aberto');
 
-    linhas.forEach(linha => {
-        const preco = Number(
-            linha.cells[1].innerText.replace('R$', '').replace(',', '.').trim()
-        );
+                document.getElementById('passoPedido').style.display = 'block';
+                document.getElementById('passoPagamento').style.display = 'none';
+                document.getElementById('statusPagamento').textContent = 'PENDENTE';
+                document.getElementById('btnJaPaguei').disabled = false;
+                this.style.display = 'none';
+            });
 
-        const quantidade = Number(linha.querySelector('.qtd').innerText);
+        const formatadorPreco = new Intl.NumberFormat("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
 
-        total += preco * quantidade;
-    });
+        function obterCarrinho() {
+            return JSON.parse(localStorage.getItem("carrinho")) || [];
+        }
 
-    const totalFormatado = total.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    });
+        function salvarCarrinho(carrinho) {
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        }
 
-    document.getElementById('total').innerText = totalFormatado;
-    document.getElementById('valor-total').innerText = totalFormatado;
-}
+        function alterarQuantidade(produtoId, delta) {
+            let carrinho = obterCarrinho();
+            const item = carrinho.find(p => p.id === produtoId);
+            if (!item) return;
 
-calcularTotal();
+            item.quantidade += delta;
+
+            // Remove do carrinho se chegar a 0
+            if (item.quantidade <= 0) {
+                carrinho = carrinho.filter(p => p.id !== produtoId);
+            }
+
+            salvarCarrinho(carrinho);
+            renderizarCarrinho();
+        }
+
+        function renderizarCarrinho() {
+            const tbody = document.querySelector("#carrinho tbody");
+            const carrinho = obterCarrinho();
+            tbody.innerHTML = "";
+
+            if (carrinho.length === 0) {
+                const linha = document.createElement("tr");
+                const celula = document.createElement("td");
+                celula.colSpan = 4;
+                celula.textContent = "Seu carrinho está vazio.";
+                linha.appendChild(celula);
+                tbody.appendChild(linha);
+                calcularTotal(carrinho);
+                return;
+            }
+
+            carrinho.forEach(item => {
+                const tr = document.createElement("tr");
+
+                const tdNome = document.createElement("td");
+                tdNome.textContent = item.nome;
+
+                const tdPreco = document.createElement("td");
+                tdPreco.textContent = formatadorPreco.format(item.preco);
+
+                const tdQtd = document.createElement("td");
+                tdQtd.className = "qtd";
+                tdQtd.textContent = item.quantidade;
+
+                const tdAcao = document.createElement("td");
+                const btnAdd = document.createElement("button");
+                btnAdd.className = "btn-add";
+                btnAdd.textContent = "+";
+                btnAdd.addEventListener("click", () => alterarQuantidade(item.id, 1));
+
+                const btnRmv = document.createElement("button");
+                btnRmv.className = "btn-rmv";
+                btnRmv.textContent = "-";
+                btnRmv.addEventListener("click", () => alterarQuantidade(item.id, -1));
+
+                tdAcao.append(btnAdd, " ", btnRmv);
+                tr.append(tdNome, tdPreco, tdQtd, tdAcao);
+                tbody.appendChild(tr);
+            });
+
+            calcularTotal(carrinho);
+        }
+
+        function calcularTotal(carrinho = obterCarrinho()) {
+            const total = carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
+            const totalFormatado = formatadorPreco.format(total);
+
+            document.getElementById("total").innerText = totalFormatado;
+            document.getElementById("valor-total").innerText = totalFormatado;
+        }
+
+        document.addEventListener("DOMContentLoaded", renderizarCarrinho);
+
+        async function carregarEnderecosNoSelect() {
+            const selectEndereco = document.getElementById("endereco");
+            selectEndereco.innerHTML = "";
+
+            const usuarioSalvo = sessionStorage.getItem("usuario");
+            if (!usuarioSalvo) {
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "Faça login para ver seus endereços";
+                selectEndereco.appendChild(opt);
+                return;
+            }
+
+            const usuario = JSON.parse(usuarioSalvo);
+
+            try {
+                const resposta = await fetch(`${API_CLIENTES}/${usuario.id}/enderecos`);
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar endereços");
+                }
+
+                const enderecos = await resposta.json();
+
+                if (enderecos.length === 0) {
+                    const opt = document.createElement("option");
+                    opt.value = "";
+                    opt.textContent = "Nenhum endereço cadastrado";
+                    selectEndereco.appendChild(opt);
+                    return;
+                }
+
+                enderecos.forEach(endereco => {
+                    const opt = document.createElement("option");
+                    opt.value = endereco.id; // <- id_endereco pronto para enviar no pedido depois
+                    opt.textContent = `${endereco.logradouro}, ${endereco.numeroCasa} - ${endereco.bairro}, ${endereco.cidade}/${endereco.estado}`;
+                    selectEndereco.appendChild(opt);
+                });
+            } catch (erro) {
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "Não foi possível carregar os endereços";
+                selectEndereco.appendChild(opt);
+            }
+        }
+
+        // Habilita/desabilita o select conforme o tipo de entrega
+        function atualizarCampoEndereco() {
+            const tipoEntrega = document.getElementById("entrega").value;
+            const selectEndereco = document.getElementById("endereco");
+            selectEndereco.disabled = (tipoEntrega === "RETIRADA_LOCAL");
+        }
+
+        document.getElementById("entrega").addEventListener("change", atualizarCampoEndereco);
 
 
     

@@ -21,9 +21,17 @@ public class FuncionarioDAO {
                     WITH novo_usuario as (
                         INSERT INTO usuario (nome, cpf, dataNascimento, email, senhaHash, ativo) VALUES (?,?,?,?,?,?)
                         RETURNING id
+                    ),
+                    novo_funcionario AS (
+                        INSERT INTO funcionario (usuario_id, cargo, nivelAcesso)
+                        SELECT id, ?, ? FROM novo_usuario
+                    ),
+                    novo_telefone AS (
+                        INSERT INTO telefone (ddd, numero, tipo, usuario_id)
+                        SELECT '', '', '', id FROM novo_usuario
                     )
-                    INSERT INTO funcionario (usuario_id, cargo, nivelAcesso)
-                    SELECT id, ?, ? FROM novo_usuario;
+                    INSERT INTO endereco (numerocasa, logradouro, bairro, cidade, estado, usuario_id)
+                    SELECT '', '', '', '', '', id FROM novo_usuario;
                 """;
         try (Connection conexao = connectionFactory.getConnection()){
             conexao.setAutoCommit(false);

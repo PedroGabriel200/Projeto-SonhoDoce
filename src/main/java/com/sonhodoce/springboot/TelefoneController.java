@@ -21,7 +21,7 @@ public class TelefoneController {
     }
 
     @PostMapping
-    public ResponseEntity<String> cadastrar(@PathVariable int id, @RequestBody TelefoneDTO dto) {
+    public ResponseEntity<String> cadastrar(@PathVariable("id") int id, @RequestBody TelefoneDTO dto) {
         try {
             facade.cadastrarTelefone(id, dto);
             return ResponseEntity.status(201).build();
@@ -33,14 +33,14 @@ public class TelefoneController {
     }
 
     @GetMapping
-    public List<Telefone> listar(@PathVariable int id) {
+    public List<Telefone> listar(@PathVariable("id") int id) {
         return facade.listarTelefones(id);
     }
 
     @PutMapping("/{telefoneId}")
     public ResponseEntity<String> atualizar(
-            @PathVariable int id,
-            @PathVariable int telefoneId,
+            @PathVariable("id") int id,
+            @PathVariable("telefoneId") int telefoneId,
             @RequestBody TelefoneDTO dto
     ) {
         try {
