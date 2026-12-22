@@ -33,7 +33,7 @@ public class EnderecoController {
     @PutMapping("/{enderecoId}")
     public ResponseEntity<String> atualizar(
             @PathVariable("id") int id,
-            @PathVariable int enderecoId,
+            @PathVariable("enderecoId") int enderecoId,
             @RequestBody EnderecoDTO dto
     ) {
         try {

@@ -40,7 +40,7 @@ public class TelefoneController {
     @PutMapping("/{telefoneId}")
     public ResponseEntity<String> atualizar(
             @PathVariable("id") int id,
-            @PathVariable int telefoneId,
+            @PathVariable("telefoneId") int telefoneId,
             @RequestBody TelefoneDTO dto
     ) {
         try {
