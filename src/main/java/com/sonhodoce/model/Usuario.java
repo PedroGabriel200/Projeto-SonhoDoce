@@ -1,20 +1,28 @@
 package com.sonhodoce.model;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Equivalente à classe abstrata Pessoa no Diagrama 1 (Modelo de Domínio).
+ */
 public abstract class Usuario {
+    private static final BCryptPasswordEncoder PASSWORD_ENCODER = new BCryptPasswordEncoder();
+
     private int id;
     private String nome;
     private String cpf;
-    private String dataNascimento; //atencao
+    private LocalDate dataNascimento;
     private String email;
     private String senhaHash;
     private boolean ativo;
     private List<Telefone> telefones;
     private List<Endereco> enderecos;
 
-    public Usuario(int id, String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo){
+    public Usuario(int id, String nome, String cpf, LocalDate dataNascimento, String email, String senhaHash, boolean ativo) {
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
@@ -24,6 +32,15 @@ public abstract class Usuario {
         this.ativo = ativo;
         this.telefones = new ArrayList<>();
         this.enderecos = new ArrayList<>();
+    }
+
+    @Deprecated
+    public Usuario(int id, String nome, String cpf, String dataNascimento, String email, String senhaHash, boolean ativo) {
+        this(id, nome, cpf, parseData(dataNascimento), email, senhaHash, ativo);
+    }
+
+    private static LocalDate parseData(String data) {
+        return (data != null && !data.isBlank()) ? LocalDate.parse(data.trim()) : null;
     }
 
     public int getId() {
@@ -50,12 +67,17 @@ public abstract class Usuario {
         this.cpf = cpf;
     }
 
-    public String getDataNascimento() {
+    public LocalDate getDataNascimento() {
         return dataNascimento;
     }
 
-    public void setDataNascimento(String dataNascimento) {
+    public void setDataNascimento(LocalDate dataNascimento) {
         this.dataNascimento = dataNascimento;
+    }
+
+    @Deprecated
+    public void setDataNascimento(String dataNascimento) {
+        this.dataNascimento = parseData(dataNascimento);
     }
 
     public String getEmail() {
@@ -98,11 +120,10 @@ public abstract class Usuario {
         this.enderecos = enderecos;
     }
 
-    protected boolean verificarSenha(String hashSenhaFornecido){
-        if(hashSenhaFornecido.equals(this.senhaHash)){
-            return true;
-        } else {
+    public boolean verificarSenha(String senhaPlana) {
+        if (senhaPlana == null || this.senhaHash == null) {
             return false;
         }
+        return PASSWORD_ENCODER.matches(senhaPlana, this.senhaHash);
     }
 }

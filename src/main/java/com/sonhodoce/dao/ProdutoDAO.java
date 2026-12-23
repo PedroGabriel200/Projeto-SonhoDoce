@@ -129,19 +129,20 @@ public class ProdutoDAO implements IDAO<Produto, Integer> {
 
     private void preencher(PreparedStatement statement, Produto produto) throws SQLException {
         statement.setString(1, produto.getNome());
-        statement.setString(2, produto.getTipo().name().toLowerCase());
+        statement.setString(2, produto.getTipo() != null ? produto.getTipo().trim().toLowerCase() : null);
         statement.setString(3, produto.getSabor());
         statement.setString(4, produto.getTamanho());
         statement.setString(5, produto.getCategoria());
-        statement.setBigDecimal(6, produto.getValorUnitario());
+        statement.setBigDecimal(6, produto.getPreco());
         statement.setBoolean(7, produto.isAtivo());
     }
 
     private Produto montarProduto(ResultSet resultSet) throws SQLException {
+        String tipo = resultSet.getString("tipo_produto");
         return new Produto(
                 resultSet.getInt("id_produto"),
                 resultSet.getString("nome_produto"),
-                TipoProduto.valueOf(resultSet.getString("tipo_produto").toUpperCase()),
+                tipo != null ? tipo.toUpperCase() : null,
                 resultSet.getString("sabor"),
                 resultSet.getString("tamanho"),
                 resultSet.getString("categoria"),

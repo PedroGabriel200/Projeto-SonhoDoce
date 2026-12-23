@@ -23,7 +23,11 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, usuario.getNome());
             statement.setString(2, usuario.getCpf());
-            statement.setString(3, usuario.getDataNascimento());
+            if (usuario.getDataNascimento() != null) {
+                statement.setDate(3, java.sql.Date.valueOf(usuario.getDataNascimento()));
+            } else {
+                statement.setNull(3, Types.DATE);
+            }
             statement.setString(4, usuario.getEmail());
             statement.setString(5, usuario.getSenhaHash());
             statement.setBoolean(6, usuario.isAtivo());
@@ -76,15 +80,17 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
                 return Optional.empty();
             }
             Usuario usuario;
+            java.sql.Date dataNascSql = resultSet.getDate("dataNascimento");
+            java.time.LocalDate dataNasc = dataNascSql != null ? dataNascSql.toLocalDate() : null;
             resultSet.getInt("cliente_id");
             if(!resultSet.wasNull()){
-                usuario = new Cliente(resultSet.getInt("cliente_id"),resultSet.getString("nome"),resultSet.getString("cpf"),resultSet.getString("dataNascimento"),resultSet.getString("email"),resultSet.getString("senhaHash"),resultSet.getBoolean("ativo"),resultSet.getBoolean("fidelizado"));
+                usuario = new Cliente(resultSet.getInt("cliente_id"),resultSet.getString("nome"),resultSet.getString("cpf"),dataNasc,resultSet.getString("email"),resultSet.getString("senhaHash"),resultSet.getBoolean("ativo"),resultSet.getBoolean("fidelizado"));
             } else {
                 resultSet.getInt("funcionario_id");
                 if(resultSet.wasNull()){
                     throw new RuntimeException("O Usuário"+ id +" pesquisado não é Cliente nem Funcionário");
                 }
-                usuario = new Funcionario(resultSet.getInt("funcionario_id"),resultSet.getString("nome"),resultSet.getString("cpf"),resultSet.getString("dataNascimento"),resultSet.getString("email"),resultSet.getString("senhaHash"),resultSet.getBoolean("ativo"),resultSet.getString("cargo"),NivelAcesso.valueOf(resultSet.getString("NivelAcesso")));
+                usuario = new Funcionario(resultSet.getInt("funcionario_id"),resultSet.getString("nome"),resultSet.getString("cpf"),dataNasc,resultSet.getString("email"),resultSet.getString("senhaHash"),resultSet.getBoolean("ativo"),resultSet.getString("cargo"),NivelAcesso.valueOf(resultSet.getString("NivelAcesso")));
             }
             usuario.setId(resultSet.getInt("id"));
             usuario.setTelefones(telefoneDAO.listarPorUsuario(usuario.getId()));
@@ -124,7 +130,11 @@ public class UsuarioDAO implements IDAO<Usuario, Long> {
             PreparedStatement statement = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             statement.setString(1, usuario.getNome());
             statement.setString(2, usuario.getCpf());
-            statement.setString(3, usuario.getDataNascimento());
+            if (usuario.getDataNascimento() != null) {
+                statement.setDate(3, java.sql.Date.valueOf(usuario.getDataNascimento()));
+            } else {
+                statement.setNull(3, Types.DATE);
+            }
             statement.setString(4, usuario.getEmail());
             statement.setString(5, usuario.getSenhaHash());
             statement.setBoolean(6, usuario.isAtivo());

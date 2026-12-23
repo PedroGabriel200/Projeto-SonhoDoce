@@ -98,7 +98,8 @@ public class ProdutoService implements IService<Produto, Integer> {
         if (dto == null) {
             throw new IllegalArgumentException("Não é permitido produto nulo");
         }
-        return new Produto(0, dto.nome(), dto.tipo(), dto.sabor(), dto.tamanho(), dto.categoria(),
+        String tipo = dto.tipo() != null ? dto.tipo().name() : null;
+        return new Produto(0, dto.nome(), tipo, dto.sabor(), dto.tamanho(), dto.categoria(),
                 dto.valorUnitario(), dto.ativo());
     }
 
@@ -112,10 +113,10 @@ public class ProdutoService implements IService<Produto, Integer> {
         if (produto.getNome().length() > 100) {
             throw new IllegalArgumentException("O nome pode ter no máximo 100 caracteres");
         }
-        if (produto.getTipo() == null) {
+        if (produto.getTipo() == null || produto.getTipo().isBlank()) {
             throw new IllegalArgumentException("O tipo do produto é obrigatório");
         }
-        if (produto.getValorUnitario() == null || produto.getValorUnitario().compareTo(BigDecimal.ZERO) <= 0) {
+        if (produto.getPreco() == null || produto.getPreco().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor do produto tem que ser maior que zero");
         }
     }

@@ -1,22 +1,56 @@
 package com.sonhodoce.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
     private int id;
-    private String dataPedido;       // "yyyy-MM-dd"
-    private String dataEntrega;      // "yyyy-MM-dd" (pode ser null)
+    private LocalDate dataPedido;
+    private LocalDate dataEntrega;
     private StatusPedido statusPedido;
     private TipoEntrega tipoEntrega;
     private BigDecimal valorTotal;
     private BigDecimal desconto;
     private String observacao;
+    private Cliente cliente;
+    private Funcionario funcionario;
+    private Endereco endereco;
+    private Pagamento pagamento;
     private int clienteId;
-    private Integer funcionarioId;   // Integer porque pode ser null
-    private Integer enderecoId;      // Integer porque pode ser null (RETIRADA_LOCAL)
+    private Integer funcionarioId;
+    private Integer enderecoId;
     private List<ItemPedido> itens;
 
+    public Pedido(
+            int id,
+            LocalDate dataPedido,
+            LocalDate dataEntrega,
+            StatusPedido statusPedido,
+            TipoEntrega tipoEntrega,
+            BigDecimal valorTotal,
+            BigDecimal desconto,
+            String observacao,
+            Cliente cliente,
+            Funcionario funcionario,
+            Endereco endereco
+    ) {
+        this.id = id;
+        this.dataPedido = dataPedido;
+        this.dataEntrega = dataEntrega;
+        this.statusPedido = statusPedido;
+        this.tipoEntrega = tipoEntrega;
+        this.valorTotal = valorTotal;
+        this.desconto = desconto;
+        this.observacao = observacao;
+        setCliente(cliente);
+        setFuncionario(funcionario);
+        setEndereco(endereco);
+        this.itens = new ArrayList<>();
+    }
+
+    @Deprecated
     public Pedido(
             int id,
             String dataPedido,
@@ -31,8 +65,8 @@ public class Pedido {
             Integer enderecoId
     ) {
         this.id = id;
-        this.dataPedido = dataPedido;
-        this.dataEntrega = dataEntrega;
+        this.dataPedido = parseData(dataPedido);
+        this.dataEntrega = parseData(dataEntrega);
         this.statusPedido = statusPedido;
         this.tipoEntrega = tipoEntrega;
         this.valorTotal = valorTotal;
@@ -41,6 +75,41 @@ public class Pedido {
         this.clienteId = clienteId;
         this.funcionarioId = funcionarioId;
         this.enderecoId = enderecoId;
+        this.itens = new ArrayList<>();
+    }
+
+    private static LocalDate parseData(String data) {
+        return (data != null && !data.isBlank()) ? LocalDate.parse(data.trim()) : null;
+    }
+
+    public void adicionarItem(Produto produto, int qtd, String pref) {
+        if (produto == null) {
+            throw new IllegalArgumentException("Produto não pode ser nulo.");
+        }
+        if (this.itens == null) {
+            this.itens = new ArrayList<>();
+        }
+        this.itens.add(new ItemPedido(produto, qtd, produto.getPreco(), pref));
+    }
+
+    public void removerItem(ItemPedido item) {
+        if (this.itens != null) {
+            this.itens.remove(item);
+        }
+    }
+
+    public BigDecimal calcularValorTotal() {
+        BigDecimal soma = BigDecimal.ZERO;
+        if (this.itens != null) {
+            for (ItemPedido item : this.itens) {
+                if (item != null) {
+                    soma = soma.add(item.calcularSubtotal());
+                }
+            }
+        }
+        BigDecimal desc = this.desconto != null ? this.desconto : BigDecimal.ZERO;
+        BigDecimal total = soma.subtract(desc);
+        return total.compareTo(BigDecimal.ZERO) < 0 ? BigDecimal.ZERO : total;
     }
 
     public int getId() {
@@ -51,20 +120,30 @@ public class Pedido {
         this.id = id;
     }
 
-    public String getDataPedido() {
+    public LocalDate getDataPedido() {
         return dataPedido;
     }
 
-    public void setDataPedido(String dataPedido) {
+    public void setDataPedido(LocalDate dataPedido) {
         this.dataPedido = dataPedido;
     }
 
-    public String getDataEntrega() {
+    @Deprecated
+    public void setDataPedido(String dataPedido) {
+        this.dataPedido = parseData(dataPedido);
+    }
+
+    public LocalDate getDataEntrega() {
         return dataEntrega;
     }
 
-    public void setDataEntrega(String dataEntrega) {
+    public void setDataEntrega(LocalDate dataEntrega) {
         this.dataEntrega = dataEntrega;
+    }
+
+    @Deprecated
+    public void setDataEntrega(String dataEntrega) {
+        this.dataEntrega = parseData(dataEntrega);
     }
 
     public StatusPedido getStatusPedido() {
@@ -107,8 +186,45 @@ public class Pedido {
         this.observacao = observacao;
     }
 
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+        if (cliente != null) {
+            this.clienteId = cliente.getId();
+        }
+    }
+
+    public Funcionario getFuncionario() {
+        return funcionario;
+    }
+
+    public void setFuncionario(Funcionario funcionario) {
+        this.funcionario = funcionario;
+        this.funcionarioId = funcionario != null ? funcionario.getId() : null;
+    }
+
+    public Endereco getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
+        this.enderecoId = endereco != null ? endereco.getId() : null;
+    }
+
+    public Pagamento getPagamento() {
+        return pagamento;
+    }
+
+    public void setPagamento(Pagamento pagamento) {
+        this.pagamento = pagamento;
+    }
+
     public int getClienteId() {
-        return clienteId;
+        return cliente != null ? cliente.getId() : clienteId;
     }
 
     public void setClienteId(int clienteId) {
@@ -116,7 +232,7 @@ public class Pedido {
     }
 
     public Integer getFuncionarioId() {
-        return funcionarioId;
+        return funcionario != null ? funcionario.getId() : funcionarioId;
     }
 
     public void setFuncionarioId(Integer funcionarioId) {
@@ -124,7 +240,7 @@ public class Pedido {
     }
 
     public Integer getEnderecoId() {
-        return enderecoId;
+        return endereco != null ? endereco.getId() : enderecoId;
     }
 
     public void setEnderecoId(Integer enderecoId) {

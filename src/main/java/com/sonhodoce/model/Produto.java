@@ -1,30 +1,45 @@
 package com.sonhodoce.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.math.BigDecimal;
 
 public class Produto {
     private int id;
     private String nome;
-    private TipoProduto tipo;
+    private String tipo;
     private String sabor;
     private String tamanho;
     private String categoria;
-    private BigDecimal valorUnitario;
+    private BigDecimal preco;
     private boolean ativo;
 
     public Produto() {
     }
 
-    public Produto(int id, String nome, TipoProduto tipo, String sabor, String tamanho, String categoria,
-            BigDecimal valorUnitario, boolean ativo) {
+    public Produto(int id, String nome, String tipo, String sabor, String tamanho, String categoria,
+            BigDecimal preco, boolean ativo) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
         this.sabor = sabor;
         this.tamanho = tamanho;
         this.categoria = categoria;
-        this.valorUnitario = valorUnitario;
+        this.preco = preco;
         this.ativo = ativo;
+    }
+
+    @Deprecated
+    public Produto(int id, String nome, TipoProduto tipo, String sabor, String tamanho, String categoria,
+            BigDecimal valorUnitario, boolean ativo) {
+        this(id, nome, tipo != null ? tipo.name() : null, sabor, tamanho, categoria, valorUnitario, ativo);
+    }
+
+    public void atualizarPreco(BigDecimal novoPreco) {
+        if (novoPreco == null || novoPreco.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("O preço não pode ser nulo ou negativo.");
+        }
+        this.preco = novoPreco;
     }
 
     public int getId() {
@@ -43,12 +58,23 @@ public class Produto {
         this.nome = nome;
     }
 
-    public TipoProduto getTipo() {
+    public String getTipo() {
         return tipo;
     }
 
-    public void setTipo(TipoProduto tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
+    }
+
+    @Deprecated
+    @JsonIgnore
+    public TipoProduto getTipoEnum() {
+        return (tipo != null && !tipo.isBlank()) ? TipoProduto.valueOf(tipo.trim().toUpperCase()) : null;
+    }
+
+    @Deprecated
+    public void setTipo(TipoProduto tipo) {
+        this.tipo = tipo != null ? tipo.name() : null;
     }
 
     public String getSabor() {
@@ -75,12 +101,22 @@ public class Produto {
         this.categoria = categoria;
     }
 
-    public BigDecimal getValorUnitario() {
-        return valorUnitario;
+    public BigDecimal getPreco() {
+        return preco;
     }
 
+    public void setPreco(BigDecimal preco) {
+        this.preco = preco;
+    }
+
+    @Deprecated
+    public BigDecimal getValorUnitario() {
+        return preco;
+    }
+
+    @Deprecated
     public void setValorUnitario(BigDecimal valorUnitario) {
-        this.valorUnitario = valorUnitario;
+        this.preco = valorUnitario;
     }
 
     public boolean isAtivo() {
