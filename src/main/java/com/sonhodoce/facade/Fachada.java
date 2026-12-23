@@ -121,6 +121,14 @@ public class Fachada {
         funcionarioService.cadastrar(dto);
     }
 
+    public List<FuncionarioResumoDTO> listarFuncionarios() {
+        return funcionarioService.listarAtivos();
+    }
+
+    public boolean removerFuncionario(int id) {
+        return funcionarioService.remover(id);
+    }
+
     public LoginRespostaDTO login(LoginDTO dto) {
         Usuario usuario = loginService.realizarLogin(dto.email(), dto.senha());
         String tipo;
@@ -177,6 +185,10 @@ public class Fachada {
 
     public List<PedidoResumoDTO> listarPedidosPendentes() {
         return pedidoService.listarPendentes();
+    }
+
+    public List<PedidoResumoDTO> listarPedidosAprovados() {
+        return pedidoService.listarAprovados();
     }
 
     public void atualizarStatusPedido(int pedidoId, AtualizarStatusPedidoDTO dto) {

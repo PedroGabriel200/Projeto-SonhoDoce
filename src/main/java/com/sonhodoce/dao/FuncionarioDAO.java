@@ -1,5 +1,6 @@
 package com.sonhodoce.dao;
 
+import com.sonhodoce.dto.FuncionarioResumoDTO;
 import com.sonhodoce.model.Funcionario;
 import com.sonhodoce.model.NivelAcesso;
 import org.springframework.stereotype.Component;
@@ -8,6 +9,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -85,6 +88,90 @@ public class FuncionarioDAO {
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao buscar funcionario por email: " + e.getMessage(), e);
+        }
+    }
+
+    public List<FuncionarioResumoDTO> listarFuncionariosAtivos() {
+        String sql = """
+                SELECT u.id, u.nome, f.cargo, f.nivelAcesso
+                FROM usuario u
+                JOIN funcionario f ON f.usuario_id = u.id
+                WHERE u.ativo = true
+                ORDER BY u.nome ASC
+                """;
+        List<FuncionarioResumoDTO> funcionarios = new ArrayList<>();
+        try (Connection conexao = connectionFactory.getConnection();
+             PreparedStatement statement = conexao.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            while (rs.next()) {
+                funcionarios.add(new FuncionarioResumoDTO(
+                        rs.getInt("id"),
+                        rs.getString("nome"),
+                        rs.getString("cargo"),
+                        rs.getString("nivelAcesso")
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao listar funcionários: " + e.getMessage(), e);
+        }
+        return funcionarios;
+    }
+
+    public boolean removerFuncionario(int id) {
+        String sqlExiste = "SELECT 1 FROM funcionario WHERE usuario_id = ?";
+        String sqlTemPedido = "SELECT 1 FROM pedido WHERE funcionario_id = ? LIMIT 1";
+        String sqlDesativar = "UPDATE usuario SET ativo = false WHERE id = ?";
+
+        try (Connection conexao = connectionFactory.getConnection()) {
+            conexao.setAutoCommit(false);
+            try {
+                try (PreparedStatement stmtExiste = conexao.prepareStatement(sqlExiste)) {
+                    stmtExiste.setInt(1, id);
+                    try (ResultSet rs = stmtExiste.executeQuery()) {
+                        if (!rs.next()) {
+                            conexao.rollback();
+                            throw new IllegalArgumentException("Funcionário não encontrado.");
+                        }
+                    }
+                }
+
+                boolean possuiPedidos;
+                try (PreparedStatement stmtPedido = conexao.prepareStatement(sqlTemPedido)) {
+                    stmtPedido.setInt(1, id);
+                    try (ResultSet rs = stmtPedido.executeQuery()) {
+                        possuiPedidos = rs.next();
+                    }
+                }
+
+                if (possuiPedidos) {
+                    try (PreparedStatement stmtDesativar = conexao.prepareStatement(sqlDesativar)) {
+                        stmtDesativar.setInt(1, id);
+                        stmtDesativar.executeUpdate();
+                    }
+                    conexao.commit();
+                    return false;
+                }
+
+                String[] comandosDelete = {
+                        "DELETE FROM telefone WHERE usuario_id = ?",
+                        "DELETE FROM endereco WHERE usuario_id = ?",
+                        "DELETE FROM funcionario WHERE usuario_id = ?",
+                        "DELETE FROM usuario WHERE id = ?"
+                };
+                for (String cmd : comandosDelete) {
+                    try (PreparedStatement stmt = conexao.prepareStatement(cmd)) {
+                        stmt.setInt(1, id);
+                        stmt.executeUpdate();
+                    }
+                }
+                conexao.commit();
+                return true;
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao remover funcionário: " + e.getMessage(), e);
         }
     }
 }

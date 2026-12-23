@@ -1,10 +1,13 @@
 package com.sonhodoce.service;
 
 import com.sonhodoce.dto.CadastroFuncionarioDTO;
+import com.sonhodoce.dto.FuncionarioResumoDTO;
 import com.sonhodoce.model.Funcionario;
 import com.sonhodoce.repository.FuncionarioRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class FuncionarioService {
@@ -28,5 +31,16 @@ public class FuncionarioService {
                 dto.nivelAcesso()
         );
         funcionarioRepository.cadastrar(funcionario);
+    }
+
+    public List<FuncionarioResumoDTO> listarAtivos() {
+        return funcionarioRepository.listarAtivos();
+    }
+
+    public boolean remover(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Funcionário inválido.");
+        }
+        return funcionarioRepository.remover(id);
     }
 }

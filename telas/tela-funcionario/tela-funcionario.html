@@ -14,7 +14,7 @@
 </head>
 <body>
     <header id="inicio">
-        <button>Sair</button>
+        <button id="btn-sair">Sair</button>
         
     </header>
 
@@ -42,7 +42,7 @@
 
 
         <section>
-            <table>
+            <table id="tabelaPedidosAprovados">
                 <caption id="aprovado">Pedidos Aprovados</caption>
                 <thead>
                     <tr>
@@ -53,21 +53,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>001</td>
-                        <td>01/12/2026</td>
-                        <td>28/12/226</td>
-                        <td>
-                            <select name="status-pedido" class="status-pedido">
-                            <option value="ACEITO">Aceito</option>
-                            <option value="EM_PREPARO">Em preparo</option>
-                            <option value="PRONTO">Pronto</option>
-                            <option value="EM_ENTREGA">Em entrega</option>
-                            <option value="FINALIZADO">Finalizado</option>
-                            <option value="CANCELADO">Cancelado</option>
-                        </select>
-                        </td>
-                    </tr>
+                <!-- Preenchido via JavaScript -->
                 </tbody>
             </table>
         </section>
@@ -148,11 +134,10 @@
 
                 <h5>Deletar Funcionário</h5>
                     <div id="deletar-funcionario">
-                        <select name="deletar-funcionario" id="deletar-funcionario">
-                            <option value="#" selected >Selecionar</option>
-                            <option value="joao">João</option>
+                        <select name="deletar-funcionario" id="select-deletar-funcionario">
+                            <option value="" selected>Selecionar</option>
                         </select>
-                        <button id="btn-deletar-funcionario">Deletar</button>
+                        <button type="button" id="btn-deletar-funcionario">Deletar</button>
                     </div>
                         
             </div>
@@ -261,12 +246,88 @@
                 return;
             }
 
-            // Recarrega a lista para remover o pedido aceito/cancelado de "Novos Pedidos"
+            // Recarrega as listas para manter "Novos Pedidos" e "Pedidos Aprovados" sincronizados
             carregarPedidosPendentes();
+            carregarPedidosAprovados();
         } catch (erro) {
             alert("Não foi possível conectar ao servidor.");
+            carregarPedidosAprovados();
         }
     }
+
+    const STATUS_PEDIDO_OPCOES = [
+        { valor: "ACEITO", label: "Aceito" },
+        { valor: "EM_PREPARO", label: "Em preparo" },
+        { valor: "PRONTO", label: "Pronto" },
+        { valor: "EM_ENTREGA", label: "Em entrega" },
+        { valor: "FINALIZADO", label: "Finalizado" },
+        { valor: "CANCELADO", label: "Cancelado" }
+    ];
+
+    async function carregarPedidosAprovados() {
+        const tbody = document.querySelector("#tabelaPedidosAprovados tbody");
+        tbody.innerHTML = "";
+
+        try {
+            const resposta = await fetch(`${API_PEDIDOS}/aprovados`);
+            if (!resposta.ok) {
+                throw new Error("Erro " + resposta.status);
+            }
+
+            const pedidos = await resposta.json();
+
+            if (pedidos.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 4;
+                td.textContent = "Nenhum pedido aprovado no momento.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            pedidos.forEach(pedido => {
+                const tr = document.createElement("tr");
+
+                const tdId = document.createElement("td");
+                tdId.textContent = String(pedido.id).padStart(3, "0");
+
+                const tdDataPedido = document.createElement("td");
+                tdDataPedido.textContent = formatarData(pedido.dataPedido);
+
+                const tdDataEntrega = document.createElement("td");
+                tdDataEntrega.textContent = formatarData(pedido.dataEntrega);
+
+                const tdStatus = document.createElement("td");
+                const select = document.createElement("select");
+                select.name = "status-pedido";
+                select.className = "status-pedido";
+
+                STATUS_PEDIDO_OPCOES.forEach(op => {
+                    const option = document.createElement("option");
+                    option.value = op.valor;
+                    option.textContent = op.label;
+                    select.appendChild(option);
+                });
+
+                select.value = pedido.statusPedido;
+                select.addEventListener("change", () => alterarStatusPedido(pedido.id, select.value));
+
+                tdStatus.appendChild(select);
+                tr.append(tdId, tdDataPedido, tdDataEntrega, tdStatus);
+                tbody.appendChild(tr);
+            });
+        } catch (erro) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 4;
+            td.textContent = "Não foi possível carregar os pedidos aprovados.";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
+    }
+
+    carregarPedidosAprovados();
 
 
     const API_PRODUTOS = "http://localhost:8080/api/produtos";
@@ -314,7 +375,7 @@
     const select = document.getElementById("pesquisar-produto");
 
     try {
-        const resposta = await fetch(`${API_PRODUTOS}/todos`);
+        const resposta = await fetch(API_PRODUTOS);
 
         if (!resposta.ok) {
             throw new Error("Não foi possível buscar os produtos.");
@@ -379,7 +440,109 @@
         }
     });
 
+    //funcionários
+    const API_FUNCIONARIOS = "http://localhost:8080/api/funcionarios";
 
+    function obterUsuarioLogado() {
+        const usuarioSalvo = sessionStorage.getItem("usuario");
+        return usuarioSalvo ? JSON.parse(usuarioSalvo) : null;
+    }
+
+    function validarGerente(acao) {
+        const usuario = obterUsuarioLogado();
+        if (!usuario || usuario.tipo !== "FUNCIONARIO" || usuario.nivelAcesso !== "GERENTE") {
+            alert(`Apenas gerentes podem ${acao}.`);
+            return false;
+        }
+        return true;
+    }
+
+    document.getElementById("btn-cadastrar-funcionario").addEventListener("click", function() {
+        if (!validarGerente("cadastrar funcionários")) {
+            return;
+        }
+        window.location.href = "../tela-cadastro/cadastro_funcionario.html";
+    });
+
+    async function carregarFuncionarios() {
+        const select = document.getElementById("select-deletar-funcionario");
+
+        try {
+            const resposta = await fetch(API_FUNCIONARIOS);
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível buscar os funcionários.");
+            }
+
+            const funcionarios = await resposta.json();
+
+            select.innerHTML = '<option value="">Selecionar</option>';
+
+            funcionarios.forEach(funcionario => {
+                const opcao = document.createElement("option");
+                opcao.value = funcionario.id;
+                opcao.textContent = funcionario.cargo
+                    ? `${funcionario.nome} (${funcionario.cargo})`
+                    : funcionario.nome;
+                select.appendChild(opcao);
+            });
+
+            if (funcionarios.length === 0) {
+                select.innerHTML = '<option value="">Nenhum funcionário cadastrado</option>';
+            }
+        } catch (erro) {
+            console.error(erro);
+            select.innerHTML = '<option value="">Erro ao carregar funcionários</option>';
+        }
+    }
+
+    carregarFuncionarios();
+
+    document.getElementById("btn-deletar-funcionario").addEventListener("click", async function() {
+        if (!validarGerente("deletar funcionários")) {
+            return;
+        }
+
+        const select = document.getElementById("select-deletar-funcionario");
+        const id = select.value;
+
+        if (!id) {
+            alert("Selecione um funcionário.");
+            return;
+        }
+
+        const usuario = obterUsuarioLogado();
+        if (usuario && Number(id) === usuario.id) {
+            alert("Você não pode deletar o próprio usuário logado.");
+            return;
+        }
+
+        if (!confirm("Deseja realmente deletar este funcionário?")) {
+            return;
+        }
+
+        try {
+            const resposta = await fetch(`${API_FUNCIONARIOS}/${id}`, {
+                method: "DELETE"
+            });
+
+            const texto = await resposta.text();
+            if (!resposta.ok) {
+                throw new Error(texto || "Não foi possível deletar o funcionário.");
+            }
+
+            alert(texto || "Funcionário deletado com sucesso!");
+            carregarFuncionarios();
+        } catch (erro) {
+            alert("Erro ao deletar funcionário: " + erro.message);
+        }
+    });
+
+    //botão sair
+    document.getElementById("btn-sair").addEventListener("click", function() {
+        sessionStorage.removeItem("usuario");
+        window.location.replace("../tela-login/login_novo.html");
+    });
 
 </script>
 </html>

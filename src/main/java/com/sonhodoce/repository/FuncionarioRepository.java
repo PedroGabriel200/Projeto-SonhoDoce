@@ -1,9 +1,11 @@
 package com.sonhodoce.repository;
 
 import com.sonhodoce.dao.FuncionarioDAO;
+import com.sonhodoce.dto.FuncionarioResumoDTO;
 import com.sonhodoce.model.Funcionario;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -20,5 +22,13 @@ public class FuncionarioRepository {
 
     public Optional<Funcionario> buscarPorEmail(String email) {
         return funcionarioDAO.buscarFuncionarioPorEmail(email);
+    }
+
+    public List<FuncionarioResumoDTO> listarAtivos() {
+        return funcionarioDAO.listarFuncionariosAtivos();
+    }
+
+    public boolean remover(int id) {
+        return funcionarioDAO.removerFuncionario(id);
     }
 }

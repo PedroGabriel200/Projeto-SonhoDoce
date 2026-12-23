@@ -144,7 +144,25 @@ public class PedidoDAO {
                 WHERE p.status_pedido = 'PENDENTE'
                 ORDER BY p.data_entrega ASC NULLS LAST, p.id_pedido ASC
             """;
+        return buscarPedidosPorConsulta(sql, "Erro ao buscar pedidos pendentes");
+    }
 
+    public List<PedidoResumoDTO> buscarPedidosAprovados() {
+        String sql = """
+                SELECT p.id_pedido,
+                       p.data_pedido,
+                       p.data_entrega,
+                       p.status_pedido,
+                       COALESCE(pg.status_pagamento, 'PENDENTE') AS status_pagamento
+                FROM pedido p
+                LEFT JOIN pagamento pg ON pg.pedido_id = p.id_pedido
+                WHERE p.status_pedido <> 'PENDENTE'
+                ORDER BY p.data_entrega ASC NULLS LAST, p.id_pedido DESC
+            """;
+        return buscarPedidosPorConsulta(sql, "Erro ao buscar pedidos aprovados");
+    }
+
+    private List<PedidoResumoDTO> buscarPedidosPorConsulta(String sql, String mensagemErro) {
         List<PedidoResumoDTO> pedidos = new ArrayList<>();
         try (Connection conexao = connectionFactory.getConnection();
              PreparedStatement statement = conexao.prepareStatement(sql);
@@ -161,7 +179,7 @@ public class PedidoDAO {
                 ));
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar pedidos pendentes: " + e.getMessage(), e);
+            throw new RuntimeException(mensagemErro + ": " + e.getMessage(), e);
         }
         return pedidos;
     }

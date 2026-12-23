@@ -56,6 +56,15 @@ public class PedidoController {
         }
     }
 
+    @GetMapping("/aprovados")
+    public ResponseEntity<?> listarAprovados() {
+        try {
+            return ResponseEntity.ok(facade.listarPedidosAprovados());
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError().body("Erro ao buscar pedidos aprovados: " + e.getMessage());
+        }
+    }
+
     @PutMapping("/{id}/status")
     public ResponseEntity<String> atualizarStatus(
             @PathVariable("id") int id,

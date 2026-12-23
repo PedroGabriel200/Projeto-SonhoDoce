@@ -89,6 +89,10 @@ public class PedidoService {
         return pedidoRepository.buscarPendentes();
     }
 
+    public List<PedidoResumoDTO> listarAprovados() {
+        return pedidoRepository.buscarAprovados();
+    }
+
     public void atualizarStatus(int pedidoId, AtualizarStatusPedidoDTO dto) {
         if (pedidoId <= 0) {
             throw new IllegalArgumentException("Pedido inválido.");

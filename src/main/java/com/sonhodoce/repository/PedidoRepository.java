@@ -29,6 +29,10 @@ public class PedidoRepository {
         return pedidoDAO.buscarPedidosPendentes();
     }
 
+    public List<PedidoResumoDTO> buscarAprovados() {
+        return pedidoDAO.buscarPedidosAprovados();
+    }
+
     public void atualizarStatus(int pedidoId, StatusPedido statusPedido, Integer funcionarioId) {
         pedidoDAO.atualizarStatus(pedidoId, statusPedido, funcionarioId);
     }
