@@ -232,7 +232,10 @@ public class Pedido {
     }
 
     public Integer getFuncionarioId() {
-        return funcionario != null ? funcionario.getId() : funcionarioId;
+        if (funcionario != null) {
+            return funcionario.getId();
+        }
+        return funcionarioId;
     }
 
     public void setFuncionarioId(Integer funcionarioId) {
@@ -240,7 +243,10 @@ public class Pedido {
     }
 
     public Integer getEnderecoId() {
-        return endereco != null ? endereco.getId() : enderecoId;
+        if (endereco != null) {
+            return endereco.getId();
+        }
+        return enderecoId;
     }
 
     public void setEnderecoId(Integer enderecoId) {
