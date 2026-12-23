@@ -5,14 +5,31 @@ import java.math.BigDecimal;
 public class ItemPedido {
     private int pedidoId;
     private int produtoId;
+    private Produto produto;
     private int quantidade;
-    private BigDecimal precoNaCompra;
+    private BigDecimal precoUnitario;
     private String preferencias;
 
+    public ItemPedido(Produto produto, int quantidade, BigDecimal precoUnitario, String preferencias) {
+        this.produto = produto;
+        this.produtoId = produto != null ? produto.getId() : 0;
+        this.quantidade = quantidade;
+        this.precoUnitario = precoUnitario;
+        this.preferencias = preferencias;
+    }
+
+    @Deprecated
     public ItemPedido(int produtoId, int quantidade, String preferencias) {
         this.produtoId = produtoId;
         this.quantidade = quantidade;
         this.preferencias = preferencias;
+    }
+
+    public BigDecimal calcularSubtotal() {
+        if (precoUnitario == null) {
+            return BigDecimal.ZERO;
+        }
+        return precoUnitario.multiply(BigDecimal.valueOf(quantidade));
     }
 
     public int getPedidoId() {
@@ -23,8 +40,17 @@ public class ItemPedido {
         this.pedidoId = pedidoId;
     }
 
+    public Produto getProduto() {
+        return produto;
+    }
+
+    public void setProduto(Produto produto) {
+        this.produto = produto;
+        this.produtoId = produto != null ? produto.getId() : 0;
+    }
+
     public int getProdutoId() {
-        return produtoId;
+        return produto != null ? produto.getId() : produtoId;
     }
 
     public void setProdutoId(int produtoId) {
@@ -39,12 +65,22 @@ public class ItemPedido {
         this.quantidade = quantidade;
     }
 
-    public BigDecimal getPrecoNaCompra() {
-        return precoNaCompra;
+    public BigDecimal getPrecoUnitario() {
+        return precoUnitario;
     }
 
+    public void setPrecoUnitario(BigDecimal precoUnitario) {
+        this.precoUnitario = precoUnitario;
+    }
+
+    @Deprecated
+    public BigDecimal getPrecoNaCompra() {
+        return precoUnitario;
+    }
+
+    @Deprecated
     public void setPrecoNaCompra(BigDecimal precoNaCompra) {
-        this.precoNaCompra = precoNaCompra;
+        this.precoUnitario = precoNaCompra;
     }
 
     public String getPreferencias() {

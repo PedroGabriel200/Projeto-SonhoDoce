@@ -12,16 +12,58 @@ import com.sonhodoce.repository.PedidoRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
-public class PedidoService {
+public class PedidoService implements IService<Pedido, Integer> {
 
     private final PedidoRepository pedidoRepository;
 
     public PedidoService(PedidoRepository pedidoRepository) {
         this.pedidoRepository = pedidoRepository;
+    }
+
+    @Override
+    public Pedido salvar(Pedido entidade) {
+        if (entidade == null) {
+            throw new IllegalArgumentException("Pedido não pode ser nulo.");
+        }
+        return pedidoRepository.salvar(entidade);
+    }
+
+    @Override
+    public Optional<Pedido> buscarPorId(Integer id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Pedido inválido.");
+        }
+        return pedidoRepository.buscarPorId(id);
+    }
+
+    @Override
+    public List<Pedido> listarTodos() {
+        return pedidoRepository.listarTodos();
+    }
+
+    @Override
+    public Pedido atualizar(Integer id, Pedido entidade) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Pedido inválido.");
+        }
+        if (entidade == null) {
+            throw new IllegalArgumentException("Pedido não pode ser nulo.");
+        }
+        return pedidoRepository.atualizar(id, entidade);
+    }
+
+    @Override
+    public void deletar(Integer id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Pedido inválido.");
+        }
+        pedidoRepository.deletar(id);
     }
 
     public int cadastrar(CadastroPedidoDTO dto) {
@@ -60,19 +102,25 @@ public class PedidoService {
             ));
         }
 
+        LocalDate dataEntrega = (dto.dataEntrega() != null && !dto.dataEntrega().isBlank())
+                ? LocalDate.parse(dto.dataEntrega().trim())
+                : null;
+
         Pedido pedido = new Pedido(
                 0,
                 null, // data_pedido vem do DEFAULT CURRENT_DATE no banco
-                dto.dataEntrega(),
+                dataEntrega,
                 StatusPedido.PENDENTE,
                 tipoEntrega,
                 BigDecimal.ZERO, // valor_total é calculado pela trigger
                 BigDecimal.ZERO,
                 dto.observacao(),
-                dto.clienteId(),
                 null,
-                enderecoId
+                null,
+                null
         );
+        pedido.setClienteId(dto.clienteId());
+        pedido.setEnderecoId(enderecoId);
         pedido.setItens(itens);
 
         return pedidoRepository.cadastrar(pedido);

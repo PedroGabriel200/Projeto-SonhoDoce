@@ -1,5 +1,7 @@
 package com.sonhodoce.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -10,6 +12,8 @@ public class Pagamento {
     private LocalDate dataPagamento;
     private StatusPagamento status;
     private int pedidoId;
+    @JsonIgnore
+    private Pedido pedido;
 
     public Pagamento() {
 
@@ -66,10 +70,22 @@ public class Pagamento {
     }
 
     public int getPedidoId() {
-        return pedidoId;
+        return pedido != null ? pedido.getId() : pedidoId;
     }
 
     public void setPedidoId(int pedidoId) {
         this.pedidoId = pedidoId;
+    }
+
+    @JsonIgnore
+    public Pedido getPedido() {
+        return pedido;
+    }
+
+    public void setPedido(Pedido pedido) {
+        this.pedido = pedido;
+        if (pedido != null) {
+            this.pedidoId = pedido.getId();
+        }
     }
 }

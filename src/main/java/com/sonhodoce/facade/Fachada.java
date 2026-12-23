@@ -22,6 +22,7 @@ public class Fachada {
     private final EnderecoService enderecoService;
     private final PedidoService pedidoService;
     private final PagamentoService pagamentoService;
+    private final UsuarioService usuarioService;
     
     public Fachada(
 //            PagamentoService pagamentoService,
@@ -32,7 +33,8 @@ public class Fachada {
             TelefoneService telefoneService,
             EnderecoService enderecoService,
             PedidoService pedidoService,
-            PagamentoService pagamentoService
+            PagamentoService pagamentoService,
+            UsuarioService usuarioService
             ) {
 //        this.pagamentoService = pagamentoService;
         this.produtoService = produtoService;
@@ -43,6 +45,7 @@ public class Fachada {
         this.enderecoService = enderecoService;
         this.pedidoService = pedidoService;
         this.pagamentoService = pagamentoService;
+        this.usuarioService = usuarioService;
     }
 
     // produto
@@ -109,7 +112,7 @@ public class Fachada {
                 cliente.getNome(),
                 cliente.getEmail(),
                 cliente.getCpf(),
-                cliente.getDataNascimento(),
+                cliente.getDataNascimento() != null ? cliente.getDataNascimento().toString() : null,
                 cliente.isFidelizado());
     }
 
@@ -197,5 +200,25 @@ public class Fachada {
 
     public void registrarPagamentoPago(CadastroPagamentoDTO dto) {
         pagamentoService.registrarPago(dto);
+    }
+
+    public Usuario salvarUsuario(Usuario usuario) {
+        return usuarioService.salvar(usuario);
+    }
+
+    public Optional<Usuario> buscarUsuarioPorId(Long id) {
+        return usuarioService.buscarPorId(id);
+    }
+
+    public List<Usuario> listarUsuarios() {
+        return usuarioService.listarTodos();
+    }
+
+    public Usuario atualizarUsuario(Long id, Usuario usuario) {
+        return usuarioService.atualizar(id, usuario);
+    }
+
+    public void deletarUsuario(Long id) {
+        usuarioService.deletar(id);
     }
 }
